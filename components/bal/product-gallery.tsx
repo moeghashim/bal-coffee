@@ -73,7 +73,8 @@ export function ProductGallery({
           <Image
             src={current.src}
             alt={current.alt}
-            fill
+            width={current.width}
+            height={current.height}
             sizes="(max-width: 768px) calc(100vw - 32px), 560px"
             priority
             fetchPriority="high"

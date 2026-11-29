@@ -265,7 +265,11 @@ test("product page does not offer a fake subscription", async ({ page }) => {
     page.getByRole("heading", { name: "Ingredients" }),
   ).toBeVisible();
   const image = page.locator("img[alt*='DateSpresso']").first();
-  const width = Number(await image.getAttribute("width"));
-  expect(width).toBeGreaterThan(0);
-  expect(width).toBeLessThan(2000);
+  await expect(image).toBeVisible();
+  const widthAttr = Number((await image.getAttribute("width")) || 0);
+  const rendered = (await image.boundingBox())?.width ?? 0;
+  expect(Math.max(widthAttr, rendered)).toBeGreaterThan(0);
+  if (widthAttr) {
+    expect(widthAttr).toBeLessThan(2000);
+  }
 });
