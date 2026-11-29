@@ -66,3 +66,18 @@ for (const slug of productSlugs) {
     ).toBeVisible();
   });
 }
+
+test("the sample product URL redirects to the homepage sample section", async ({
+  page,
+  request,
+}) => {
+  const redirect = await request.get("/products/sample", { maxRedirects: 0 });
+  expect(redirect.status()).toBe(308);
+  expect(redirect.headers().location ?? "").toMatch(/#sample/);
+  const response = await page.goto("/products/sample");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page).toHaveURL(/\/#sample$/);
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Try a 20g sample first" }),
+  ).toBeVisible();
+});

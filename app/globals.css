@@ -4,7 +4,7 @@
   --cream-3: #faf6ef;
   --ink: #2a1f17;
   --ink-2: #4a3a2c;
-  --ink-soft: #6b5a48;
+  --ink-soft: #5a4a3b;
   --terra: #c1583a;
   --terra-deep: #a3472d;
   --olive: #4d4d33;
@@ -118,7 +118,10 @@ input {
 #about,
 #sample,
 #subscription,
-#contact {
+#contact,
+#wholesale,
+#careers,
+#orders {
   scroll-margin-top: 88px;
 }
 
@@ -573,8 +576,8 @@ input {
     padding-bottom: 4px;
   }
   .bal-product-main-visual {
-    aspect-ratio: 16 / 9 !important;
-    max-height: 220px;
+    aspect-ratio: 4 / 5 !important;
+    max-height: 52vh;
   }
   .bal-product-thumbs {
     gap: 8px !important;
@@ -1959,5 +1962,186 @@ input {
 
   .bal-shop-card-top h3 {
     font-size: 24px;
+  }
+}
+
+/* UX quick wins: pack-shot gallery, sticky bars, contrast, wrapping */
+
+.bal-products-shop {
+  padding: 36px 56px 48px;
+}
+
+.bal-product-main-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(77, 56, 36, 0.16);
+  aspect-ratio: 4 / 5;
+  background: var(--cream-2);
+}
+
+.bal-product-main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.bal-product-badge {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 232, 0.7);
+  background: rgba(50, 24, 13, 0.82);
+  color: #fff4e8;
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.bal-product-thumbs {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 12px;
+}
+
+.bal-product-thumb {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(77, 56, 36, 0.18);
+  background: var(--cream-3);
+  aspect-ratio: 1.35 / 1;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.bal-product-thumb-selected {
+  border: 2px solid #32180d;
+}
+
+.bal-product-thumb-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bal-product-shipping-line {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.bal-product-merchant-facts {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.bal-sticky-atc,
+.bal-cart-checkout-bar {
+  display: none;
+}
+
+.bal-footer-heading {
+  white-space: nowrap;
+}
+
+main p a,
+main li a,
+.bal-shop-lead a,
+.bal-shop-shipping a,
+.bal-product-shipping-line a,
+.bal-product-details a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .bal-product-detail-section {
+    padding-bottom: 96px !important;
+  }
+
+  .bal-sticky-atc {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 80;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(244, 239, 230, 0.96);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+
+  .bal-sticky-atc-price {
+    font-size: 22px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .bal-sticky-atc-button form {
+    margin-top: 0 !important;
+  }
+
+  .bal-sticky-atc-button p,
+  .bal-sticky-atc-button a {
+    display: none;
+  }
+
+  .bal-cart-page {
+    padding-bottom: 108px !important;
+  }
+
+  .bal-cart-checkout-inline {
+    display: none !important;
+  }
+
+  .bal-cart-checkout-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 80;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(244, 239, 230, 0.96);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+
+  .bal-cart-checkout-bar-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .bal-cart-checkout-bar-total {
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .bal-products-grid {
+    grid-template-columns: 1fr !important;
   }
 }

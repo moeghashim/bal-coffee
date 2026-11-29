@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { AddToCartButton } from "components/bal/add-to-cart-button";
 import { getFeaturedProducts } from "lib/catalog";
+import { HOMEPAGE_SHIPPING_LINE } from "lib/commerce/bag-shipping";
 import { bagCardPhotos, bagTasteLines } from "lib/homepage-media";
 import { getProduct } from "lib/products";
 
@@ -67,10 +68,7 @@ export async function ShopBags() {
           );
         })}
       </div>
-      <p className="bal-shop-shipping">
-        US shipping: $9.99 for one bag, $12.99 for 2 or more. Most orders arrive
-        in 2–5 business days.
-      </p>
+      <p className="bal-shop-shipping">{HOMEPAGE_SHIPPING_LINE}</p>
     </section>
   );
 }

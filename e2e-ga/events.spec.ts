@@ -97,7 +97,9 @@ test("GA4 loads and ecommerce events fire with the measurement id", async ({
   expect(cart.items?.[0]?.quantity).toBe(2);
   expect(JSON.stringify(cart)).not.toMatch(/@/);
 
-  const checkout = page.getByRole("link", { name: /proceed to checkout/i });
+  const checkout = page
+    .getByRole("link", { name: /proceed to checkout/i })
+    .locator("visible=true");
   await expect(checkout).toBeVisible();
   const href = await checkout.getAttribute("href");
   expect(href).toBeTruthy();

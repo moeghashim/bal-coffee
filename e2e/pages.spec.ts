@@ -99,8 +99,16 @@ test("footer points at real pages and hides unknown socials", async ({
     page.getByRole("link", { name: "Shipping & Delivery" }),
   ).toHaveAttribute("href", "/shipping");
   await expect(
-    page.getByRole("link", { name: "Returns & Exchanges" }),
+    page.getByRole("link", { name: "Returns", exact: true }),
   ).toHaveAttribute("href", "/returns");
+  await expect(page.getByRole("link", { name: "Wholesale" })).toHaveAttribute(
+    "href",
+    "/contact#wholesale",
+  );
+  await expect(page.getByRole("link", { name: "Careers" })).toHaveAttribute(
+    "href",
+    "/contact#careers",
+  );
   await expect(page.getByRole("link", { name: "Contact Us" })).toHaveAttribute(
     "href",
     "/contact",

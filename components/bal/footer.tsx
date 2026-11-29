@@ -30,8 +30,8 @@ const linkColumns: {
     links: [
       { label: "Our Story", href: "/about" },
       { label: "Our Process", href: "/#process" },
-      { label: "Wholesale", href: "/contact" },
-      { label: "Careers", href: "/contact" },
+      { label: "Wholesale", href: "/contact#wholesale" },
+      { label: "Careers", href: "/contact#careers" },
     ],
   },
   {
@@ -39,7 +39,7 @@ const linkColumns: {
     links: [
       { label: "FAQ", href: "/faq" },
       { label: "Shipping & Delivery", href: "/shipping" },
-      { label: "Returns & Exchanges", href: "/returns" },
+      { label: "Returns", href: "/returns" },
       { label: "Track Your Order", href: "/contact#orders" },
       { label: "Contact Us", href: "/contact" },
     ],
@@ -251,7 +251,7 @@ export function Footer() {
         {linkColumns.map((col) => (
           <div key={col.title}>
             <div
-              className="mono"
+              className="mono bal-footer-heading"
               style={{
                 fontSize: 10,
                 letterSpacing: "0.22em",
@@ -332,7 +332,7 @@ export function Footer() {
               className="mono"
               style={{
                 padding: "12px 20px",
-                background: "#77783a",
+                background: "#4d4d33",
                 color: "#fff4e8",
                 fontSize: 11,
                 letterSpacing: 0,

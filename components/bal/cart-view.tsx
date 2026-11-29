@@ -12,6 +12,10 @@ import { ProductMedia } from "components/bal/product-media";
 import { GaViewCart } from "components/bal/ga-events";
 import { useCart, useCartForm, type CartLine } from "lib/commerce/cart-client";
 import { cartLinesToGaItems, trackCheckoutClick } from "lib/ga";
+import {
+  bagShippingLabel,
+  totalWithBagShipping,
+} from "lib/commerce/bag-shipping";
 import { formatPrice } from "lib/commerce/money";
 import { getProductByShopifyHandle, type Product } from "lib/products";
 import {
@@ -123,8 +127,9 @@ function EmptyCartPanel() {
           borderRadius: 6,
           background: "#32180d",
           color: "#fff4e8",
-          fontSize: 11,
+          fontSize: 13,
           letterSpacing: 0,
+          whiteSpace: "nowrap",
         }}
       >
         Shop products
@@ -423,9 +428,6 @@ function OrderSummary() {
   const subtotal = useCart((state) => state.data.cost?.subtotalAmount) as
     | Money
     | undefined;
-  const total = useCart((state) => state.data.cost?.totalAmount) as
-    | Money
-    | undefined;
   const checkoutUrl = useCart((state) => state.data.checkoutUrl) as
     | string
     | null
@@ -437,8 +439,8 @@ function OrderSummary() {
     (sum, line) => (isSampleCartLine(line) ? sum : sum + (line.quantity ?? 0)),
     0,
   );
-  const bagShipping =
-    bagQuantity >= 2 ? "$12.99" : bagQuantity >= 1 ? "$9.99" : null;
+  const bagShipping = bagShippingLabel(bagQuantity);
+  const total = totalWithBagShipping(subtotal, bagQuantity);
   const tooManySamples = cartExceedsSampleLimit(lines);
   const canCheckout = Boolean(checkoutUrl) && !tooManySamples;
 
@@ -555,7 +557,7 @@ function OrderSummary() {
           if (!checkoutUrl) return;
           trackCheckoutClick(cartLinesToGaItems(lines));
         }}
-        className="mono"
+        className="mono bal-cart-checkout-inline"
         style={{
           marginTop: 28,
           display: "flex",
@@ -574,6 +576,45 @@ function OrderSummary() {
         Proceed to Checkout
       </a>
       <PaymentBadges />
+      <div className="bal-cart-checkout-bar">
+        <div>
+          <p className="mono bal-cart-checkout-bar-label">Total</p>
+          <p className="serif bal-cart-checkout-bar-total">
+            {total ? formatPrice(total, { withCents: true }) : "—"}
+          </p>
+        </div>
+        <a
+          href={canCheckout ? checkoutUrl || "#" : "#"}
+          aria-disabled={canCheckout ? undefined : true}
+          onClick={(event) => {
+            if (!canCheckout) {
+              event.preventDefault();
+              return;
+            }
+            if (!checkoutUrl) return;
+            trackCheckoutClick(cartLinesToGaItems(lines));
+          }}
+          className="mono"
+          style={{
+            display: "flex",
+            minHeight: 48,
+            minWidth: 180,
+            padding: "0 18px",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: 9,
+            background: "#32180d",
+            color: "#fff4e8",
+            fontSize: 13,
+            letterSpacing: 0,
+            whiteSpace: "nowrap",
+            pointerEvents: canCheckout ? undefined : "none",
+            opacity: canCheckout ? 1 : 0.6,
+          }}
+        >
+          Proceed to Checkout
+        </a>
+      </div>
     </aside>
   );
 }

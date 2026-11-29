@@ -175,7 +175,7 @@ export function ProductCard({
                 alignItems: "center",
                 justifyContent: "center",
                 width: "100%",
-                minHeight: 36,
+                minHeight: 44,
                 padding: "9px 14px",
                 border: "1px solid #32180d",
                 borderRadius: 5,
