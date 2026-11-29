@@ -7,6 +7,7 @@ import { Nav } from "components/bal/nav";
 import { Process } from "components/bal/process";
 import { SampleSection } from "components/bal/sample-section";
 import { ShopBags } from "components/bal/shop-bags";
+import { ResearchStrip } from "components/bal/research-strip";
 import { TrustStrip } from "components/bal/trust-strip";
 import { pageMetadata, pageSeo } from "lib/seo";
 
@@ -24,6 +25,7 @@ export default async function HomePage() {
       <FactsTicker />
       <ShopBags />
       <TrustStrip />
+      <ResearchStrip />
       <SampleSection />
       <Process />
       <Founder />

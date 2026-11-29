@@ -1643,6 +1643,8 @@ input {
   @supports (animation-timeline: view()) {
     .bal-shop,
     .bal-trust,
+    .bal-research,
+    .bal-sample,
     .bal-process,
     .bal-founder,
     .bal-subscription {
@@ -1662,6 +1664,8 @@ input {
   .bal-ticker-viewport,
   .bal-shop,
   .bal-trust,
+  .bal-research,
+  .bal-sample,
   .bal-process,
   .bal-founder,
   .bal-subscription,
@@ -1778,6 +1782,101 @@ input {
   height: auto;
 }
 
+/* Research-backed seed facts, with visible source links. */
+.bal-research {
+  padding: 64px 56px 56px;
+  background: var(--cream-3);
+}
+
+.bal-research-intro {
+  max-width: 1280px;
+  margin: 0 auto 28px;
+}
+
+.bal-research-title {
+  margin-top: 10px;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.bal-research-lead {
+  margin-top: 12px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.bal-research-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bal-research-card {
+  padding: 22px 22px 20px;
+  border: 1px solid rgba(77, 56, 36, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 252, 246, 0.92);
+}
+
+.bal-research-card-title {
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.bal-research-card-body {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.bal-research-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+
+.bal-research-card > .bal-research-source {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+.bal-research-source {
+  font-family: var(--font-inter-tight), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bal-research-source:hover,
+.bal-research-source:focus-visible {
+  color: var(--terra-deep);
+}
+
+.bal-research-note {
+  max-width: 1280px;
+  margin: 22px auto 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.bal-research-note .bal-research-source {
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
 @media (max-width: 1024px) {
   .bal-hero {
     padding: 24px 24px 40px !important;
@@ -1807,6 +1906,15 @@ input {
 
   .bal-sample-photo {
     order: 3;
+  }
+
+  .bal-research {
+    padding: 48px 24px 44px;
+  }
+
+  .bal-research-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .bal-shop {

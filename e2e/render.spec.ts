@@ -38,6 +38,20 @@ test("homepage renders with nav and hero", async ({ page }) => {
     page.getByRole("heading", { level: 2, name: "Try a 20g sample first" }),
   ).toBeVisible();
   await expect(
+    page.getByRole("heading", { level: 2, name: "Why date seeds" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Source: Al-Farsi & Lee, 2008" }),
+  ).toHaveAttribute("href", "https://pubmed.ncbi.nlm.nih.gov/18949591/");
+  await expect(
+    page.getByText("73.1 g of dietary fiber per 100 g of seeds"),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "reduce the global area suitable for coffee by about 50% across emission scenarios",
+    ),
+  ).toBeVisible();
+  await expect(
     page.getByRole("heading", {
       level: 2,
       name: "The perfect end to your day",
