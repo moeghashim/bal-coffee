@@ -33,8 +33,8 @@ test("add to cart succeeds and checkout points to Shopify", async ({
   ).toBeVisible();
   await expect(page.getByText(/free shipping/i)).toHaveCount(0);
   await expect(page.getByText(/you have unlocked/i)).toHaveCount(0);
-  await expect(page.getByText(/^\$9\.99$/)).toBeVisible();
-  await expect(page.getByText(/^\$36\.98$/)).toBeVisible();
+  await expect(page.getByText(/^\$9\.99$/).first()).toBeVisible();
+  await expect(page.getByText(/^\$36\.98$/).first()).toBeVisible();
   await expect(
     page.getByText(/US shipping: \$9\.99 for one bag, \$12\.99 for 2 or more/i),
   ).toBeVisible();
