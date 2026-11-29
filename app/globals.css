@@ -7,6 +7,7 @@
   --ink-soft: #33261c;
   --terra: #c1583a;
   --terra-deep: #a3472d;
+  --terra-sample: #5a2416;
   --olive: #4d4d33;
   --olive-deep: #3d3d28;
   --line: rgba(42, 31, 23, 0.18);
@@ -1720,7 +1721,7 @@ input {
 
 /* Sample section: copy, lifestyle pour, then the picker. */
 .bal-sample {
-  background: var(--terra);
+  background: var(--terra-sample);
   color: var(--cream);
   padding: 44px 56px;
 }
@@ -1749,7 +1750,7 @@ input {
   margin-top: 10px;
   font-size: 13.5px;
   line-height: 1.55;
-  color: rgba(244, 239, 230, 0.9);
+  color: var(--cream);
   max-width: 520px;
 }
 
