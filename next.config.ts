@@ -18,6 +18,11 @@ export default {
         destination: "/products",
         permanent: true,
       },
+      {
+        source: "/products/sample",
+        destination: "/#sample",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

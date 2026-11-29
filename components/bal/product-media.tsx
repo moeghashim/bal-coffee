@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ProductVisual } from "components/bal/product-visual";
+import { bagCardPhotos } from "lib/homepage-media";
 import { shopifyImageUrl, shopifyLayoutSize } from "lib/images";
 import { productImageAlt, type Product } from "lib/products";
 import type { ShopifyImage } from "lib/shopify";
@@ -28,6 +29,31 @@ export function ProductMedia({
   sizes,
   targetWidth,
 }: ProductMediaProps) {
+  const pack = !image ? bagCardPhotos[product.slug] : undefined;
+  if (pack) {
+    return (
+      <Image
+        src={pack.src}
+        alt={pack.alt}
+        width={fill ? undefined : pack.width}
+        height={fill ? undefined : pack.height}
+        fill={fill}
+        sizes={sizes ?? (compact ? COMPACT_SIZES : NON_COMPACT_SIZES)}
+        priority={priority}
+        fetchPriority={priority ? "high" : "low"}
+        style={{
+          display: "block",
+          position: fill ? "absolute" : undefined,
+          inset: fill ? 0 : undefined,
+          width: fill ? undefined : "100%",
+          height: fill ? undefined : "100%",
+          objectFit: "cover",
+          objectPosition: "center",
+        }}
+      />
+    );
+  }
+
   const productImage = image || product.images?.[0];
 
   if (!productImage?.url) {

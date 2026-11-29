@@ -1,3 +1,4 @@
+import { PDP_SHIPPING_LINE } from "lib/commerce/bag-shipping";
 import {
   BRAND_NAME,
   CONDITION_LABEL,
@@ -7,7 +8,17 @@ import {
 } from "lib/merchant-listing";
 import type { Product } from "lib/products";
 
-export function ProductFacts({ product }: { product: Product }) {
+export function ProductShippingNote() {
+  return (
+    <p className="bal-product-shipping-line">
+      {PDP_SHIPPING_LINE} <a href="/shipping">Shipping</a>
+      {" · "}
+      <a href="/returns">Returns</a>
+    </p>
+  );
+}
+
+export function ProductMerchantFacts({ product }: { product: Product }) {
   const weight = weightLabel(product.weight, product.weightUnit);
   const gtin = gtinFromBarcode(product.barcode);
   const facts = [
@@ -21,29 +32,18 @@ export function ProductFacts({ product }: { product: Product }) {
   ].filter((fact): fact is string => Boolean(fact));
 
   return (
+    <div className="bal-product-facts">
+      <p className="bal-product-merchant-facts">{facts.join(" · ")}</p>
+    </div>
+  );
+}
+
+/** @deprecated Prefer ProductShippingNote + ProductMerchantFacts. */
+export function ProductFacts({ product }: { product: Product }) {
+  return (
     <div className="bal-product-facts" style={{ marginTop: 12 }}>
-      <p style={{ fontSize: 14, lineHeight: 1.5, color: "var(--ink)" }}>
-        {facts.join(" · ")}
-      </p>
-      <p
-        style={{
-          marginTop: 8,
-          fontSize: 13,
-          lineHeight: 1.5,
-          color: "var(--ink-soft)",
-        }}
-      >
-        US shipping: $9.99 for one bag, $12.99 for 2 or more. Ships in 1–2
-        business days; most orders arrive in 2–5 business days. All sales are
-        final.{" "}
-        <a href="/shipping" style={{ color: "var(--ink)" }}>
-          Shipping
-        </a>
-        {" · "}
-        <a href="/returns" style={{ color: "var(--ink)" }}>
-          Returns
-        </a>
-      </p>
+      <ProductMerchantFacts product={product} />
+      <ProductShippingNote />
     </div>
   );
 }

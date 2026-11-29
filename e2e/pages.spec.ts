@@ -99,8 +99,16 @@ test("footer points at real pages and hides unknown socials", async ({
     page.getByRole("link", { name: "Shipping & Delivery" }),
   ).toHaveAttribute("href", "/shipping");
   await expect(
-    page.getByRole("link", { name: "Returns & Exchanges" }),
+    page.getByRole("link", { name: "Returns", exact: true }),
   ).toHaveAttribute("href", "/returns");
+  await expect(page.getByRole("link", { name: "Wholesale" })).toHaveAttribute(
+    "href",
+    "/contact#wholesale",
+  );
+  await expect(page.getByRole("link", { name: "Careers" })).toHaveAttribute(
+    "href",
+    "/contact#careers",
+  );
   await expect(page.getByRole("link", { name: "Contact Us" })).toHaveAttribute(
     "href",
     "/contact",
@@ -232,7 +240,9 @@ test("product page does not offer a fake subscription", async ({ page }) => {
   await expect(page.getByText(/free shipping/i)).toHaveCount(0);
   await expect(
     page
-      .getByText(/US shipping: \$9\.99 for one bag, \$12\.99 for 2 or more/i)
+      .getByText(
+        /US shipping:? \$9\.99 for one bag, \$12\.99 for 2(\+| or more)/i,
+      )
       .first(),
   ).toBeVisible();
   const canonical = page.locator('link[rel="canonical"]');
@@ -255,7 +265,11 @@ test("product page does not offer a fake subscription", async ({ page }) => {
     page.getByRole("heading", { name: "Ingredients" }),
   ).toBeVisible();
   const image = page.locator("img[alt*='DateSpresso']").first();
-  const width = Number(await image.getAttribute("width"));
-  expect(width).toBeGreaterThan(0);
-  expect(width).toBeLessThan(2000);
+  await expect(image).toBeVisible();
+  const widthAttr = Number((await image.getAttribute("width")) || 0);
+  const rendered = (await image.boundingBox())?.width ?? 0;
+  expect(Math.max(widthAttr, rendered)).toBeGreaterThan(0);
+  if (widthAttr) {
+    expect(widthAttr).toBeLessThan(2000);
+  }
 });

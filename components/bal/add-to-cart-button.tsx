@@ -37,12 +37,13 @@ function SubmitButton({
       className="mono"
       style={{
         width: "100%",
-        minHeight: compact ? 36 : 40,
-        padding: compact ? "9px 14px" : "12px 16px",
+        minHeight: 44,
+        padding: "12px 16px",
         border: "1px solid #32180d",
         borderRadius: 5,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: 0,
+        whiteSpace: "nowrap",
         background: pending ? "#6e594a" : "#32180d",
         color: "#fff4e8",
         opacity: disabled ? 0.75 : 1,
@@ -115,9 +116,9 @@ function AddToCartForm({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "32px 1fr 32px",
+              gridTemplateColumns: "44px 1fr 44px",
               alignItems: "center",
-              minHeight: 40,
+              minHeight: 44,
               border: "1px solid rgba(77,56,36,0.22)",
               borderRadius: 6,
               overflow: "hidden",

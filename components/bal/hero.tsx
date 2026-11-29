@@ -15,7 +15,8 @@ export function Hero() {
           </p>
           <p className="bal-hero-meta">
             12 oz bags, $26.99. US shipping: $9.99 for one bag, $12.99 for 2 or
-            more.
+            more. Ships in 1–2 business days; most orders arrive in 2–5 business
+            days.
           </p>
           <div className="bal-hero-buttons">
             <a href="#shop" className="mono bal-btn bal-btn-solid">

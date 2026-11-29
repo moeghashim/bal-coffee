@@ -21,14 +21,16 @@ export default async function HomePage() {
   return (
     <>
       <Nav />
-      <Hero />
-      <FactsTicker />
-      <ShopBags />
-      <TrustStrip />
-      <ResearchStrip />
-      <SampleSection />
-      <Process />
-      <Founder />
+      <main>
+        <Hero />
+        <FactsTicker />
+        <ShopBags />
+        <TrustStrip />
+        <ResearchStrip />
+        <SampleSection />
+        <Process />
+        <Founder />
+      </main>
       <Footer />
       <Grain />
     </>

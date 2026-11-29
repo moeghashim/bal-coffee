@@ -57,19 +57,30 @@ export default function ContactPage() {
           .
         </p>
         <h2
+          id="wholesale"
           className="serif"
           style={{ fontSize: 22, marginTop: 32, color: "var(--ink)" }}
         >
-          Wholesale and careers
+          Wholesale
         </h2>
         <p style={{ marginTop: 12 }}>
           Use the same email and tell us what you have in mind. We don&apos;t
-          have a separate wholesale portal or jobs board. Product questions are
-          in the{" "}
+          have a separate wholesale portal. Product questions are in the{" "}
           <a href="/faq" style={{ color: "var(--terra-deep)" }}>
             FAQ
           </a>
           .
+        </p>
+        <h2
+          id="careers"
+          className="serif"
+          style={{ fontSize: 22, marginTop: 32, color: "var(--ink)" }}
+        >
+          Careers
+        </h2>
+        <p style={{ marginTop: 12 }}>
+          Write to the same address and tell us what you have in mind. We
+          don&apos;t have a separate jobs board.
         </p>
       </PageShell>
     </>
