@@ -200,7 +200,7 @@ export const whereToStart: RichText[] = [
 
 export const homeLink: RichText = [
   "Looking for a ",
-  { href: "/", label: "caffeine-free coffee alternative" },
+  { href: "/coffee-alternatives", label: "caffeine-free coffee alternative" },
   " for every day? That's what BAL makes.",
 ];
 

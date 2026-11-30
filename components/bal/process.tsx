@@ -214,6 +214,7 @@ export function Process() {
               <a href="/date-seed-coffee-vs-coffee">
                 Date seed coffee vs coffee
               </a>
+              <a href="/coffee-alternatives">Coffee alternatives</a>
             </div>
           </div>
           <div

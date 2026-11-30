@@ -345,6 +345,83 @@ test("gift guide is indexable and uses approved shipping copy", async ({
   ).toHaveAttribute("href", "/caffeine-free-coffee-gift-guide");
 });
 
+test("coffee alternatives page is indexable and uses approved shipping copy", async ({
+  page,
+  request,
+}) => {
+  const response = await page.goto("/coffee-alternatives");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page).toHaveTitle(
+    "Caffeine-Free Coffee Alternatives Compared | BAL",
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Caffeine-free coffee alternatives compared: date seed coffee, chicory, dandelion, grains, carob and rooibos. See caffeine, taste, brew methods and acidity.",
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /\/coffee-alternatives$/,
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Caffeine-free coffee alternatives: an honest comparison",
+  );
+  await expect(
+    page
+      .getByText(
+        "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+      )
+      .first(),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "US shipping is $9.99 for one bag, $12.99 for 2 or more bags. Those rates are US-only.",
+      )
+      .first(),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "International shipping is charged at the carrier's actual cost, calculated at checkout.",
+      )
+      .first(),
+  ).toBeVisible();
+  await expect(page.getByText("judy@")).toHaveCount(0);
+  await expect(page.getByText(/free shipping/i)).toHaveCount(0);
+  await expect(page.getByText(/\borganic\b/i)).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Frequently asked questions" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Is decaf coffee caffeine-free?",
+    }),
+  ).toBeVisible();
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join("\n");
+  expect(jsonLd).toContain('"@type":"WebPage"');
+  expect(jsonLd).toContain('"@type":"Article"');
+  expect(jsonLd).toContain('"@type":"BreadcrumbList"');
+  expect(jsonLd).toContain('"@type":"FAQPage"');
+  expect(jsonLd).toContain("/coffee-alternatives#webpage");
+  expect(jsonLd).not.toContain('"@type":"Product"');
+  expect(jsonLd).not.toContain("judy@");
+  expect(jsonLd).toContain(
+    "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+  );
+  const hero = page.getByRole("img", {
+    name: "A prepared cup of DateSpresso date seed coffee beside the bag, a pitcher of milk, and dates",
+  });
+  await expect(hero).toBeVisible();
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain("/coffee-alternatives");
+  await expect(
+    page.getByRole("link", { name: "Coffee alternatives" }).first(),
+  ).toHaveAttribute("href", "/coffee-alternatives");
+});
+
 test("llms.txt is plain text with approved claims and no judy@", async ({
   request,
 }) => {
