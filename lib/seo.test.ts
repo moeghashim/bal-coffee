@@ -65,6 +65,13 @@ const pageSeo = {
   "eastern-brew": {
     title: "Eastern Brew | Turkish-Style Coffee, Caffeine-Free | BAL",
   },
+  giftGuide: {
+    primary: "caffeine-free gift for coffee lovers",
+    title: "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+    description:
+      "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+    h1: "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+  },
 } as const;
 
 const forbidden =
@@ -130,6 +137,10 @@ test("approved titles are the strings shipped in lib/seo.ts", () => {
     pageSeo.datespresso.title,
     pageSeo.groundate.title,
     pageSeo["eastern-brew"].title,
+    pageSeo.giftGuide.title,
+    pageSeo.giftGuide.description,
+    pageSeo.giftGuide.h1,
+    pageSeo.giftGuide.primary,
   ]) {
     assert.equal(seoSource.includes(value), true, value);
   }
@@ -267,4 +278,25 @@ test("landing JSON-LD is WebPage, breadcrumb, item list, and FAQ only", () => {
   assert.equal(serialized.includes("aggregateRating"), false);
   assert.equal(serialized.includes('"@type":"Product"'), false);
   assert.equal(serialized.includes('"@type":"Review"'), false);
+});
+
+test("gift guide title and description stay within snippet limits", () => {
+  assert.equal(
+    pageSeo.giftGuide.title,
+    "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+  );
+  assert.equal(pageSeo.giftGuide.title.length, 55);
+  assert.equal(
+    pageSeo.giftGuide.description,
+    "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+  );
+  assert.equal(pageSeo.giftGuide.description.length, 154);
+  assert.equal(
+    pageSeo.giftGuide.h1,
+    "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+  );
+  assert.equal(
+    pageSeo.giftGuide.primary,
+    "caffeine-free gift for coffee lovers",
+  );
 });

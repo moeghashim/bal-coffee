@@ -665,6 +665,44 @@ input {
   color: var(--terra-deep);
 }
 
+.bal-content-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.bal-content-hero-media,
+.bal-gift-bag-media {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 252, 246, 0.6);
+  border: 1px solid rgba(77, 56, 36, 0.12);
+}
+
+.bal-content-hero-image,
+.bal-gift-bag-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bal-gift-bag-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.bal-gift-bag-grid.is-reversed .bal-gift-bag-media {
+  order: 2;
+}
+
 @media (max-width: 1024px) {
   .bal-landing-pad {
     padding-left: 24px !important;
@@ -672,6 +710,14 @@ input {
   }
   .bal-landing-facts {
     grid-template-columns: 1fr 1fr !important;
+  }
+  .bal-content-hero-grid,
+  .bal-gift-bag-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .bal-gift-bag-grid.is-reversed .bal-gift-bag-media {
+    order: 0;
   }
 }
 
