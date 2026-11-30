@@ -12,6 +12,7 @@ import {
   formatPhrase,
   gtinFromBarcode,
   merchantReturnPolicy,
+  offerShippingDetails,
   organizationCommerceFields,
   RETURN_NOT_PERMITTED,
   schemaPrice,
@@ -75,9 +76,6 @@ const INVENTED = [
   "aggregateRating",
   "organic",
   "free shipping",
-  "shippingDetails",
-  "shippingRate",
-  "OfferShippingDetails",
 ];
 
 test("return policy is not permitted in the US and has no fee or method", () => {
@@ -92,6 +90,26 @@ test("return policy is not permitted in the US and has no fee or method", () => 
   assert.equal(JSON.stringify(policy).includes("merchantReturnDays"), false);
   assert.equal(JSON.stringify(policy).includes("returnFees"), false);
   assert.equal(JSON.stringify(policy).includes("returnMethod"), false);
+});
+
+test("offer shipping details are US-only with both bag rates and business-day windows", () => {
+  const details = offerShippingDetails();
+  assert.equal(details.length, 2);
+  assert.equal(details[0]?.shippingDestination.addressCountry, "US");
+  assert.equal(details[1]?.shippingDestination.addressCountry, "US");
+  assert.equal(details[0]?.shippingRate.value, "9.99");
+  assert.equal(details[1]?.shippingRate.value, "12.99");
+  assert.equal(details[0]?.shippingRate.currency, "USD");
+  assert.equal(details[0]?.deliveryTime.handlingTime.minValue, 1);
+  assert.equal(details[0]?.deliveryTime.handlingTime.maxValue, 2);
+  assert.equal(details[0]?.deliveryTime.transitTime.minValue, 2);
+  assert.equal(details[0]?.deliveryTime.transitTime.maxValue, 5);
+  assert.equal(details[0]?.deliveryTime.handlingTime.unitCode, "DAY");
+  const serialized = JSON.stringify(details);
+  assert.equal(JSON.parse(serialized).length, 2);
+  assert.equal(serialized.includes("addressCountry"), true);
+  assert.equal(serialized.includes('"CA"'), false);
+  assert.equal(serialized.includes("free shipping"), false);
 });
 
 test("organization JSON-LD carries the return policy and no shipping rate", () => {
@@ -128,7 +146,7 @@ test("product JSON-LD uses live price, stock, size, and weight without invented 
   assert.equal(offers.availability, "https://schema.org/InStock");
   assert.equal(offers.itemCondition, "https://schema.org/NewCondition");
   assert.equal(offers.priceValidUntil, undefined);
-  assert.equal(offers.shippingDetails, undefined);
+  assert.deepEqual(offers.shippingDetails, offerShippingDetails());
   assert.deepEqual(offers.hasMerchantReturnPolicy, merchantReturnPolicy(SITE));
   assert.match(String(data.description), /espresso-style/);
   assert.equal(String(data.description).includes("SEO description"), false);
@@ -167,7 +185,7 @@ test("out of stock, a blank SKU, and a bad barcode stay out of the markup", () =
   assert.equal(JSON.stringify(data).includes("priceValidUntil"), false);
 });
 
-test("a real SKU is kept and a price range does not gain a shipping rate", () => {
+test("a real SKU is kept and a price range still carries US shipping details", () => {
   const data = productJsonLd(
     coffee({
       sku: "BAL-ESP-12",
@@ -199,7 +217,7 @@ test("a real SKU is kept and a price range does not gain a shipping rate", () =>
   assert.equal(offers["@type"], "AggregateOffer");
   assert.equal(offers.lowPrice, "26.99");
   assert.equal(offers.highPrice, "48.00");
-  assert.equal(offers.shippingDetails, undefined);
+  assert.deepEqual(offers.shippingDetails, offerShippingDetails());
   assert.deepEqual(offers.hasMerchantReturnPolicy, merchantReturnPolicy(SITE));
   assert.equal(offers.itemCondition, "https://schema.org/NewCondition");
 });
@@ -219,11 +237,11 @@ test("product script JSON-LD parses and carries merchant fields for each bag", (
     const payload = JSON.stringify(data).replace(/</g, "\\u003c");
     const parsed = JSON.parse(payload) as {
       offers: {
+        shippingDetails: ReturnType<typeof offerShippingDetails>;
         hasMerchantReturnPolicy: ReturnType<typeof merchantReturnPolicy>;
       };
     };
-    assert.equal("shippingDetails" in parsed.offers, false, slug);
-    assert.equal(payload.includes("shippingRate"), false, slug);
+    assert.deepEqual(parsed.offers.shippingDetails, offerShippingDetails());
     assert.equal(payload.includes("8.00"), false, slug);
     assert.deepEqual(
       parsed.offers.hasMerchantReturnPolicy,
@@ -231,6 +249,10 @@ test("product script JSON-LD parses and carries merchant fields for each bag", (
     );
     assert.equal(payload.includes("free shipping"), false, slug);
     assert.equal(payload.includes("merchantReturnDays"), false, slug);
+    assert.equal(payload.includes('"addressCountry":"US"'), true, slug);
+    assert.equal(payload.includes('"addressCountry":"CA"'), false, slug);
+    assert.equal(payload.includes('"9.99"'), true, slug);
+    assert.equal(payload.includes('"12.99"'), true, slug);
   }
 });
 
@@ -287,11 +309,7 @@ test("sitemap entries always have lastModified and skip noindex paths", () => {
       ?.lastModified,
     "2026-11-27",
   );
-  for (const path of [
-    "/date-seed-coffee-vs-coffee",
-    "/how-to-make-date-seed-coffee",
-    "/caffeine-free-latte",
-  ]) {
+  for (const path of ["/date-seed-coffee-vs-coffee", "/caffeine-free-latte"]) {
     assert.equal(
       entries.find((entry) => entry.url.endsWith(path))?.lastModified,
       "2026-11-27",
@@ -299,12 +317,23 @@ test("sitemap entries always have lastModified and skip noindex paths", () => {
     );
   }
   assert.equal(
+    entries.find((entry) => entry.url.endsWith("/how-to-make-date-seed-coffee"))
+      ?.lastModified,
+    "2026-11-29",
+  );
+  assert.equal(
+    entries.find((entry) =>
+      entry.url.endsWith("/caffeine-free-coffee-gift-guide"),
+    )?.lastModified,
+    "2026-11-29",
+  );
+  assert.equal(
     entries.find((entry) => entry.url.endsWith("/returns"))?.lastModified,
     "2026-11-16",
   );
   assert.equal(
     entries.find((entry) => entry.url.endsWith("/shipping"))?.lastModified,
-    "2026-11-27",
+    "2026-11-29",
   );
   assert.equal(
     entries.some((entry) => entry.url.endsWith("/cart")),

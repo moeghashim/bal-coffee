@@ -12,7 +12,7 @@ export default function ShippingPage() {
     <PageShell
       eyebrow="Help"
       title="Shipping & delivery"
-      intro="US shipping: $9.99 for one bag, $12.99 for 2 or more."
+      intro="US shipping: $9.99 for one bag, $12.99 for 2 or more. International shipping is charged at the carrier's actual cost at checkout."
     >
       <h2 className="serif" style={{ fontSize: 26, color: "var(--ink)" }}>
         Shipping rates
@@ -32,9 +32,11 @@ export default function ShippingPage() {
       </h2>
       <p style={{ marginTop: 12 }}>
         BAL is an online-only company based in Houston, Texas. We ship date seed
-        coffee to addresses across the United States. Bags ship in 1–2 business
-        days; most orders arrive in 2–5 business days. Checkout confirms the
-        methods available for your address.
+        coffee to addresses across the United States and internationally. For US
+        orders, bags ship in 1–2 business days; most orders arrive in 2–5
+        business days. International shipping is charged at the carrier&apos;s
+        actual cost, calculated at checkout. There is no flat international
+        rate. Checkout confirms the methods and cost for your address.
       </p>
       <h2
         className="serif"

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ReactNode } from "react";
 import {
   richPlain,
@@ -103,6 +104,7 @@ export function ContentHero({
   title,
   intro,
   actions,
+  image,
 }: {
   crumbs: readonly { name: string; path: string }[];
   eyebrow: string;
@@ -113,6 +115,12 @@ export function ContentHero({
     label: string;
     variant?: "solid" | "outline";
   }[];
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }) {
   return (
     <section
@@ -147,63 +155,80 @@ export function ContentHero({
             );
           })}
         </nav>
-        <p
-          className="mono"
-          style={{
-            marginTop: 28,
-            fontSize: 10,
-            letterSpacing: "0.24em",
-            textTransform: "uppercase",
-            color: "var(--ink-soft)",
-          }}
-        >
-          {eyebrow}
-        </p>
-        <h1
-          className="serif"
-          style={{
-            marginTop: 14,
-            maxWidth: 760,
-            fontSize: "clamp(36px, 4.6vw, 58px)",
-            lineHeight: 1.05,
-            fontWeight: 500,
-            color: "var(--ink)",
-          }}
-        >
-          {title}
-        </h1>
-        <p
-          style={{
-            marginTop: 22,
-            maxWidth: 680,
-            fontSize: 18,
-            lineHeight: 1.6,
-            color: "var(--ink-2)",
-          }}
-        >
-          {intro}
-        </p>
-        {actions.length > 0 ? (
-          <div
-            className="bal-landing-actions"
-            style={{
-              marginTop: 28,
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 14,
-            }}
-          >
-            {actions.map((action) => (
-              <CtaLink
-                key={action.href + action.label}
-                href={action.href}
-                variant={action.variant ?? "solid"}
+        <div className={image ? "bal-content-hero-grid" : undefined}>
+          <div>
+            <p
+              className="mono"
+              style={{
+                marginTop: 28,
+                fontSize: 10,
+                letterSpacing: "0.24em",
+                textTransform: "uppercase",
+                color: "var(--ink-soft)",
+              }}
+            >
+              {eyebrow}
+            </p>
+            <h1
+              className="serif"
+              style={{
+                marginTop: 14,
+                maxWidth: 760,
+                fontSize: "clamp(36px, 4.6vw, 58px)",
+                lineHeight: 1.05,
+                fontWeight: 500,
+                color: "var(--ink)",
+              }}
+            >
+              {title}
+            </h1>
+            <p
+              style={{
+                marginTop: 22,
+                maxWidth: 680,
+                fontSize: 18,
+                lineHeight: 1.6,
+                color: "var(--ink-2)",
+              }}
+            >
+              {intro}
+            </p>
+            {actions.length > 0 ? (
+              <div
+                className="bal-landing-actions"
+                style={{
+                  marginTop: 28,
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 14,
+                }}
               >
-                {action.label}
-              </CtaLink>
-            ))}
+                {actions.map((action) => (
+                  <CtaLink
+                    key={action.href + action.label}
+                    href={action.href}
+                    variant={action.variant ?? "solid"}
+                  >
+                    {action.label}
+                  </CtaLink>
+                ))}
+              </div>
+            ) : null}
           </div>
-        ) : null}
+          {image ? (
+            <div className="bal-content-hero-media">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                sizes="(max-width: 900px) calc(100vw - 32px), 46vw"
+                priority
+                className="bal-content-hero-image"
+              />
+            </div>
+          ) : null}
+        </div>
       </div>
     </section>
   );

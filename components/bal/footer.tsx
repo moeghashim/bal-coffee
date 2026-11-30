@@ -23,6 +23,14 @@ const linkColumns: {
         href: "/date-seed-coffee-vs-coffee",
       },
       { label: "Caffeine-free latte", href: "/caffeine-free-latte" },
+      {
+        label: "Caffeine-free gift guide",
+        href: "/caffeine-free-coffee-gift-guide",
+      },
+      {
+        label: "Coffee alternatives",
+        href: "/coffee-alternatives",
+      },
     ],
   },
   {

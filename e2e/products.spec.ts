@@ -30,7 +30,7 @@ test("products page lists the live catalog", async ({ page }) => {
   const response = await page.goto("/products");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "Shop Date Seed Coffee | Espresso, Drip & Cezve, $26.99",
+    "Shop BAL Coffee | DateSpresso, GrounDate & Eastern Brew",
   );
   await expect(
     page.getByRole("heading", { name: "Shop date seed coffee", level: 1 }),

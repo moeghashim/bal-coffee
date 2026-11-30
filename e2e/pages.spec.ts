@@ -138,6 +138,7 @@ const freeShippingRoutes = [
   "/date-seed-coffee-vs-coffee",
   "/how-to-make-date-seed-coffee",
   "/caffeine-free-latte",
+  "/caffeine-free-coffee-gift-guide",
   "/products/datespresso",
   "/products/groundate",
   "/products/eastern-brew",
@@ -272,4 +273,173 @@ test("product page does not offer a fake subscription", async ({ page }) => {
   if (widthAttr) {
     expect(widthAttr).toBeLessThan(2000);
   }
+});
+
+test("gift guide is indexable and uses approved shipping copy", async ({
+  page,
+  request,
+}) => {
+  const response = await page.goto("/caffeine-free-coffee-gift-guide");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page).toHaveTitle(
+    "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /\/caffeine-free-coffee-gift-guide$/,
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+  );
+  await expect(
+    page
+      .getByText(
+        "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+      )
+      .first(),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText("US shipping is $9.99 for one bag, $12.99 for 2 or more bags.")
+      .first(),
+  ).toBeVisible();
+  await expect(page.getByText("judy@")).toHaveCount(0);
+  await expect(page.getByText(/2–3 business days/)).toHaveCount(0);
+  await expect(page.getByText(/calculated at checkout/i)).toHaveCount(0);
+  await expect(page.getByText(/free shipping/i)).toHaveCount(0);
+  await expect(page.getByText(/\borganic\b/i)).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Frequently asked questions" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Is date seed coffee the same as decaf coffee?",
+    }),
+  ).toBeVisible();
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join("\n");
+  expect(jsonLd).toContain('"@type":"WebPage"');
+  expect(jsonLd).toContain('"@type":"Article"');
+  expect(jsonLd).toContain('"@type":"BreadcrumbList"');
+  expect(jsonLd).toContain('"@type":"FAQPage"');
+  expect(jsonLd).toContain("/caffeine-free-coffee-gift-guide#webpage");
+  expect(jsonLd).not.toContain('"@type":"Product"');
+  expect(jsonLd).not.toContain("judy@");
+  expect(jsonLd).toContain(
+    "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+  );
+  const hero = page.getByRole("img", {
+    name: "Three BAL date seed coffee bags, DateSpresso, GrounDate and Eastern Brew, with dates in front",
+  });
+  await expect(hero).toBeVisible();
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain("/caffeine-free-coffee-gift-guide");
+  await expect(
+    page.getByRole("link", { name: "Caffeine-free gift guide" }).first(),
+  ).toHaveAttribute("href", "/caffeine-free-coffee-gift-guide");
+});
+
+test("coffee alternatives page is indexable and uses approved shipping copy", async ({
+  page,
+  request,
+}) => {
+  const response = await page.goto("/coffee-alternatives");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page).toHaveTitle(
+    "Caffeine-Free Coffee Alternatives Compared | BAL",
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Caffeine-free coffee alternatives compared: date seed coffee, chicory, dandelion, grains, carob and rooibos. See caffeine, taste, brew methods and acidity.",
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /\/coffee-alternatives$/,
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Caffeine-free coffee alternatives: an honest comparison",
+  );
+  await expect(
+    page
+      .getByText(
+        "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+      )
+      .first(),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "US shipping is $9.99 for one bag, $12.99 for 2 or more bags. Those rates are US-only.",
+      )
+      .first(),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "International shipping is charged at the carrier's actual cost, calculated at checkout.",
+      )
+      .first(),
+  ).toBeVisible();
+  await expect(page.getByText("judy@")).toHaveCount(0);
+  await expect(page.getByText(/free shipping/i)).toHaveCount(0);
+  await expect(page.getByText(/\borganic\b/i)).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Frequently asked questions" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Is decaf coffee caffeine-free?",
+    }),
+  ).toBeVisible();
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join("\n");
+  expect(jsonLd).toContain('"@type":"WebPage"');
+  expect(jsonLd).toContain('"@type":"Article"');
+  expect(jsonLd).toContain('"@type":"BreadcrumbList"');
+  expect(jsonLd).toContain('"@type":"FAQPage"');
+  expect(jsonLd).toContain("/coffee-alternatives#webpage");
+  expect(jsonLd).not.toContain('"@type":"Product"');
+  expect(jsonLd).not.toContain("judy@");
+  expect(jsonLd).toContain(
+    "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+  );
+  const hero = page.getByRole("img", {
+    name: "A prepared cup of DateSpresso date seed coffee beside the bag, a pitcher of milk, and dates",
+  });
+  await expect(hero).toBeVisible();
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain("/coffee-alternatives");
+  await expect(
+    page
+      .locator("footer")
+      .getByRole("link", { name: "Coffee alternatives", exact: true }),
+  ).toHaveAttribute("href", "/coffee-alternatives");
+});
+
+test("llms.txt is plain text with approved claims and no judy@", async ({
+  request,
+}) => {
+  const response = await request.get("/llms.txt");
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()["content-type"] ?? "").toMatch(/text\/plain/);
+  const body = await response.text();
+  expect(body).toContain("info@balcoffee.com");
+  expect(body).not.toContain("judy@");
+  expect(body).toContain("https://www.balcoffee.com/products/datespresso");
+  expect(body).toContain("https://www.balcoffee.com/products/eastern-brew");
+  expect(body).toContain("https://www.balcoffee.com/#sample");
+  expect(body).toMatch(/US shipping is \$9\.99/);
+  expect(body).toMatch(/\$12\.99/);
+  expect(body).toMatch(/Those rates are US-only/);
+  expect(body).toMatch(/carrier's actual cost, calculated at checkout/);
+  expect(body).not.toMatch(/free shipping/i);
+  expect(body).not.toMatch(/\borganic\b/i);
 });

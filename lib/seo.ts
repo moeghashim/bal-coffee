@@ -14,16 +14,16 @@ export { productJsonLd } from "./product-json-ld";
 
 /**
  * One primary intent per URL so the pages do not compete for the same query.
- * /date-seed-coffee owns "date seed coffee". The homepage owns the broader
- * caffeine-free coffee alternative. /products is the shop page. /faq is
- * support. Each coffee title starts with DateSpresso, GrounDate, or Eastern
- * Brew and then names the brew method.
+ * /date-seed-coffee owns "date seed coffee". /coffee-alternatives owns the
+ * comparison of caffeine-free coffee alternatives. The homepage is the brand
+ * page. /products is the shop page. /faq is support. Each coffee title starts
+ * with DateSpresso, GrounDate, or Eastern Brew and then names the brew method.
  */
 export const pageSeo = {
   home: {
     primary: "BAL Coffee; caffeine-free coffee alternative",
     intent:
-      "Brand page for the caffeine-free coffee alternative. The date seed coffee explainer lives on /date-seed-coffee.",
+      "Brand page for BAL Coffee. The caffeine-free coffee alternatives comparison lives on /coffee-alternatives. The date seed coffee explainer lives on /date-seed-coffee.",
     title: "BAL Coffee | Caffeine-Free Coffee Alternative from Houston",
     description:
       "A naturally caffeine-free coffee alternative roasted from 100% date seeds. Acid-free, no additives, three 12 oz bags. Shipped from Houston, TX.",
@@ -50,9 +50,9 @@ export const pageSeo = {
     primary: "how to make date seed coffee",
     intent:
       "Brewing steps for each grind. Amounts that are not printed on the bag stay as adjust to taste.",
-    title: "How to Make Date Seed Coffee: Step-by-Step Brews | BAL",
+    title: "How to Make Date Seed Coffee at Home | Espresso to Cezve",
     description:
-      "How to make date seed coffee at home: espresso, drip, French press, pour-over, cold brew, or a cezve. The right grind for each method, step by step.",
+      "Yes, you can make date seed coffee at home. Brew roasted date seeds with espresso, drip, French press, pour-over, cold brew, or a cezve.",
     h1: "How to make date seed coffee, step by step",
   },
   caffeineFreeLatte: {
@@ -64,12 +64,30 @@ export const pageSeo = {
       "Make a caffeine-free latte at home, hot or iced, with DateSpresso. No coffee beans and no caffeine. No espresso machine? A GrounDate option is included.",
     h1: "How to make a caffeine-free latte at home",
   },
+  giftGuide: {
+    primary: "caffeine-free gift for coffee lovers",
+    intent:
+      "Help shoppers pick a caffeine-free date seed coffee gift by how the person brews.",
+    title: "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+    description:
+      "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+    h1: "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+  },
+  coffeeAlternatives: {
+    primary: "caffeine-free coffee alternatives",
+    intent:
+      "Compare caffeine-free coffee alternatives honestly, show where date seed coffee fits, and send shoppers to the matching bag.",
+    title: "Caffeine-Free Coffee Alternatives Compared | BAL",
+    description:
+      "Caffeine-free coffee alternatives compared: date seed coffee, chicory, dandelion, grains, carob and rooibos. See caffeine, taste, brew methods and acidity.",
+    h1: "Caffeine-free coffee alternatives: an honest comparison",
+  },
   products: {
     primary: "buy date seed coffee",
     intent: "Shop the three bags by brew method.",
-    title: "Shop Date Seed Coffee | Espresso, Drip & Cezve, $26.99",
+    title: "Shop BAL Coffee | DateSpresso, GrounDate & Eastern Brew",
     description:
-      "Three 12 oz bags of date seed coffee, $26.99 each. Espresso, drip and French press, or Turkish-style. Naturally caffeine-free, acid-free, no additives.",
+      "Shop BAL Coffee: DateSpresso, GrounDate, and Eastern Brew. Three 12 oz bags, $26.99 each. Naturally caffeine-free, acid-free, 100% date seeds.",
   },
   datespresso: {
     primary: "date seed espresso alternative",
