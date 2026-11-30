@@ -34,6 +34,7 @@ Three 12 oz bags, $26.99 each. Every bag is 100% date seeds, acid-free, naturall
 - [How to make a caffeine-free latte](${LLMS_ORIGIN}/caffeine-free-latte)
 - [Date seed coffee vs coffee](${LLMS_ORIGIN}/date-seed-coffee-vs-coffee)
 - [Caffeine-free gift guide](${LLMS_ORIGIN}/caffeine-free-coffee-gift-guide)
+- [Caffeine-free coffee alternatives](${LLMS_ORIGIN}/coffee-alternatives)
 
 ## Shipping
 
@@ -70,6 +71,7 @@ export const LLMS_LINK_PATHS = [
   "/caffeine-free-latte",
   "/date-seed-coffee-vs-coffee",
   "/caffeine-free-coffee-gift-guide",
+  "/coffee-alternatives",
   "/shipping",
   "/returns",
   "/about",

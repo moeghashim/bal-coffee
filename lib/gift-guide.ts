@@ -268,4 +268,7 @@ export const closeBody: RichText = [
   SHIPPING_RATES,
   " ",
   SHIPPING_TIMING,
+  " For a wider look at caffeine-free options, see our ",
+  { href: "/coffee-alternatives", label: "coffee alternatives comparison" },
+  ".",
 ];

@@ -27,6 +27,10 @@ const linkColumns: {
         label: "Caffeine-free gift guide",
         href: "/caffeine-free-coffee-gift-guide",
       },
+      {
+        label: "Coffee alternatives",
+        href: "/coffee-alternatives",
+      },
     ],
   },
   {

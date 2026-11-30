@@ -14,16 +14,16 @@ export { productJsonLd } from "./product-json-ld";
 
 /**
  * One primary intent per URL so the pages do not compete for the same query.
- * /date-seed-coffee owns "date seed coffee". The homepage owns the broader
- * caffeine-free coffee alternative. /products is the shop page. /faq is
- * support. Each coffee title starts with DateSpresso, GrounDate, or Eastern
- * Brew and then names the brew method.
+ * /date-seed-coffee owns "date seed coffee". /coffee-alternatives owns the
+ * comparison of caffeine-free coffee alternatives. The homepage is the brand
+ * page. /products is the shop page. /faq is support. Each coffee title starts
+ * with DateSpresso, GrounDate, or Eastern Brew and then names the brew method.
  */
 export const pageSeo = {
   home: {
     primary: "BAL Coffee; caffeine-free coffee alternative",
     intent:
-      "Brand page for the caffeine-free coffee alternative. The date seed coffee explainer lives on /date-seed-coffee.",
+      "Brand page for BAL Coffee. The caffeine-free coffee alternatives comparison lives on /coffee-alternatives. The date seed coffee explainer lives on /date-seed-coffee.",
     title: "BAL Coffee | Caffeine-Free Coffee Alternative from Houston",
     description:
       "A naturally caffeine-free coffee alternative roasted from 100% date seeds. Acid-free, no additives, three 12 oz bags. Shipped from Houston, TX.",
@@ -72,6 +72,15 @@ export const pageSeo = {
     description:
       "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
     h1: "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+  },
+  coffeeAlternatives: {
+    primary: "caffeine-free coffee alternatives",
+    intent:
+      "Compare caffeine-free coffee alternatives honestly, show where date seed coffee fits, and send shoppers to the matching bag.",
+    title: "Caffeine-Free Coffee Alternatives Compared | BAL",
+    description:
+      "Caffeine-free coffee alternatives compared: date seed coffee, chicory, dandelion, grains, carob and rooibos. See caffeine, taste, brew methods and acidity.",
+    h1: "Caffeine-free coffee alternatives: an honest comparison",
   },
   products: {
     primary: "buy date seed coffee",

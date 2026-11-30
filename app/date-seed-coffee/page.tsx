@@ -370,6 +370,10 @@ export default async function DateSeedCoffeePage() {
             <a href="/date-seed-coffee-vs-coffee" style={linkStyle}>
               date seed coffee compares with regular coffee
             </a>
+            , or how it sits among other{" "}
+            <a href="/coffee-alternatives" style={linkStyle}>
+              caffeine-free coffee alternatives
+            </a>
             .
           </p>
         </Prose>

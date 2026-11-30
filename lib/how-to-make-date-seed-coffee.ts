@@ -227,7 +227,7 @@ export const closing: RichText[] = [
   ],
   [
     "Looking for a ",
-    { href: "/", label: "caffeine-free coffee alternative" },
+    { href: "/coffee-alternatives", label: "caffeine-free coffee alternative" },
     " for every day? That's what BAL makes.",
   ],
 ];
