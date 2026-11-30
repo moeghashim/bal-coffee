@@ -169,11 +169,11 @@ test("date seed coffee landing page is indexable", async ({
   const response = await page.goto("/date-seed-coffee");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "Date Pit Coffee & Date Seed Coffee, Caffeine-Free | BAL",
+    "Buy Date Seed Coffee (Date Pit Coffee), Caffeine-Free | BAL",
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Date pit coffee and date seed coffee are the same drink: roasted date seeds, naturally caffeine-free and acid-free. A 12 oz bag is $26.99. Three grinds.",
+    "Buy roasted date seed coffee online: 100% date seeds, naturally caffeine-free and acid-free. 12 oz bags, $26.99, espresso to Turkish-style. Ships across the US.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -202,6 +202,28 @@ test("date seed coffee landing page is indexable", async ({
     page.getByText("1:4 ratio (1 part GrounDate grounds to 4 parts water)"),
   ).toBeVisible();
   await expect(page.getByText("one heaping teaspoon")).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "Where to buy date seed coffee in the US",
+    }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText(
+        "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+      )
+      .first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "how to roast date seeds" }),
+  ).toHaveAttribute(
+    "href",
+    "/how-to-make-date-seed-coffee#roast-date-seeds-at-home",
+  );
+  await expect(
+    page.getByRole("link", { name: "sample offer" }),
+  ).toHaveAttribute("href", "/#sample");
   await expect(page.getByText(/what our customers say/i)).toHaveCount(0);
   await expect(page.getByText(/\borganic\b/i)).toHaveCount(0);
   await expect(page.getByText(/best seller/i)).toHaveCount(0);
@@ -223,6 +245,60 @@ test("date seed coffee landing page is indexable", async ({
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBeTruthy();
   expect(await sitemap.text()).toContain("/date-seed-coffee");
+});
+
+test("how-to page answers roasting at home and links out to sources", async ({
+  page,
+}) => {
+  const response = await page.goto("/how-to-make-date-seed-coffee");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page).toHaveTitle(
+    "How to Make Date Seed Coffee: Roast Pits or Brew a Bag | BAL",
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "How to make date seed coffee, step by step",
+  );
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "Can you roast date seeds for coffee at home?",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/BAL does not publish its roast settings/),
+  ).toBeVisible();
+  await expect(page.getByText(/350–400°F/)).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 3, name: "Roasting at home vs a bag" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Closed Loop Cooking" }),
+  ).toHaveAttribute(
+    "href",
+    "https://closedloopcooking.com/caffeine-free-date-seed-coffee/",
+  );
+  await expect(page.getByRole("link", { name: "PlantYou" })).toHaveAttribute(
+    "href",
+    "https://plantyou.com/date-seed-coffee/",
+  );
+  await expect(
+    page.getByRole("link", { name: "Tasting Table" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.tastingtable.com/1588489/roast-date-seeds-coffee/",
+  );
+  await expect(
+    page.getByRole("link", { name: "Green Prophet" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.greenprophet.com/2025/08/brew-a-cup-of-delicious-date-seed-coffee/",
+  );
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join("\n");
+  expect(jsonLd).toContain("How do you roast date seeds for coffee?");
+  expect(jsonLd).toContain("How many date pits make a cup?");
+  expect(jsonLd).toContain("not BAL's roast settings");
 });
 
 test("café drinks stay hidden", async ({ page }) => {
