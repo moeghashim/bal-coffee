@@ -46,9 +46,9 @@ const pageSeo = {
   },
   products: {
     primary: "buy date seed coffee",
-    title: "Shop Date Seed Coffee | Espresso, Drip & Cezve, $26.99",
+    title: "Shop BAL Coffee | DateSpresso, GrounDate & Eastern Brew",
     description:
-      "Three 12 oz bags of date seed coffee, $26.99 each. Espresso, drip and French press, or Turkish-style. Naturally caffeine-free, acid-free, no additives.",
+      "Shop BAL Coffee: DateSpresso, GrounDate, and Eastern Brew. Three 12 oz bags, $26.99 each. Naturally caffeine-free, acid-free, 100% date seeds.",
   },
   faq: {
     title: "BAL Coffee FAQ: Orders, Shipping, Caffeine & Brewing",
@@ -182,14 +182,14 @@ test("home, shop, and faq titles are retargeted and product titles stay", () => 
 
   assert.equal(
     pageSeo.products.title,
-    "Shop Date Seed Coffee | Espresso, Drip & Cezve, $26.99",
+    "Shop BAL Coffee | DateSpresso, GrounDate & Eastern Brew",
   );
-  assert.equal(pageSeo.products.title.length, 54);
+  assert.equal(pageSeo.products.title.length, 55);
   assert.equal(
     pageSeo.products.description,
-    "Three 12 oz bags of date seed coffee, $26.99 each. Espresso, drip and French press, or Turkish-style. Naturally caffeine-free, acid-free, no additives.",
+    "Shop BAL Coffee: DateSpresso, GrounDate, and Eastern Brew. Three 12 oz bags, $26.99 each. Naturally caffeine-free, acid-free, 100% date seeds.",
   );
-  assert.equal(pageSeo.products.description.length, 151);
+  assert.equal(pageSeo.products.description.length, 142);
   assert.equal(pageSeo.products.primary, "buy date seed coffee");
 
   assert.equal(

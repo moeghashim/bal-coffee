@@ -27,7 +27,7 @@ const forbidden =
 
 const titles = [
   ["Decaf vs Caffeine-Free: Date Seed Coffee vs Coffee", 50],
-  ["How to Make Date Seed Coffee: Step-by-Step Brews | BAL", 54],
+  ["How to Make Date Seed Coffee at Home | Espresso to Cezve", 56],
   ["Caffeine-Free Latte at Home: Hot, Iced, No Machine | BAL", 56],
 ] as const;
 
@@ -37,8 +37,8 @@ const descriptions = [
     144,
   ],
   [
-    "How to make date seed coffee at home: espresso, drip, French press, pour-over, cold brew, or a cezve. The right grind for each method, step by step.",
-    148,
+    "Yes, you can make date seed coffee at home. Brew roasted date seeds with espresso, drip, French press, pour-over, cold brew, or a cezve.",
+    136,
   ],
   [
     "Make a caffeine-free latte at home, hot or iced, with DateSpresso. No coffee beans and no caffeine. No espresso machine? A GrounDate option is included.",

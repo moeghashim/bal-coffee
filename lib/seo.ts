@@ -50,9 +50,9 @@ export const pageSeo = {
     primary: "how to make date seed coffee",
     intent:
       "Brewing steps for each grind. Amounts that are not printed on the bag stay as adjust to taste.",
-    title: "How to Make Date Seed Coffee: Step-by-Step Brews | BAL",
+    title: "How to Make Date Seed Coffee at Home | Espresso to Cezve",
     description:
-      "How to make date seed coffee at home: espresso, drip, French press, pour-over, cold brew, or a cezve. The right grind for each method, step by step.",
+      "Yes, you can make date seed coffee at home. Brew roasted date seeds with espresso, drip, French press, pour-over, cold brew, or a cezve.",
     h1: "How to make date seed coffee, step by step",
   },
   caffeineFreeLatte: {
@@ -76,9 +76,9 @@ export const pageSeo = {
   products: {
     primary: "buy date seed coffee",
     intent: "Shop the three bags by brew method.",
-    title: "Shop Date Seed Coffee | Espresso, Drip & Cezve, $26.99",
+    title: "Shop BAL Coffee | DateSpresso, GrounDate & Eastern Brew",
     description:
-      "Three 12 oz bags of date seed coffee, $26.99 each. Espresso, drip and French press, or Turkish-style. Naturally caffeine-free, acid-free, no additives.",
+      "Shop BAL Coffee: DateSpresso, GrounDate, and Eastern Brew. Three 12 oz bags, $26.99 each. Naturally caffeine-free, acid-free, 100% date seeds.",
   },
   datespresso: {
     primary: "date seed espresso alternative",

@@ -6,14 +6,20 @@
  * window, fee, or method.
  *
  * 12 oz bags have Standard Shipping (USPS Ground Advantage) from Houston, TX
- * 77043: $9.99 for one bag, $12.99 when the discounted merchandise total is
- * $53.98 or more (2 bags at full price). Priority Mail is a paid upgrade.
- * Google's merchant listing docs require shippingRate on OfferShippingDetails.
- * This markup still does not publish shippingDetails or a flat rate, so
- * Merchant Center remains the source for feed shipping.
+ * 77043: $9.99 for one bag, $12.99 for 2 or more bags. Those rates are
+ * US-only. International shipping is charged at the carrier's actual cost,
+ * calculated at checkout, so it is omitted here: OfferShippingDetails needs
+ * a fixed shippingRate, and inventing an international figure would be
+ * false. Priority Mail is a paid US upgrade and is also omitted.
+ *
+ * OfferShippingDetails has no official quantity-tier field, so US rates are
+ * two destination-US entries (1 bag, then 2 or more). Google may ignore the
+ * name; the values still have to match the live shipping policy.
  * Do not invent merchantReturnDays, returnFees, returnMethod, or
  * priceValidUntil.
  */
+
+import { BAG_SHIPPING_MULTI, BAG_SHIPPING_ONE } from "./commerce/bag-shipping";
 
 export const RETURN_NOT_PERMITTED =
   "https://schema.org/MerchantReturnNotPermitted";
@@ -40,6 +46,59 @@ const WEIGHT_UNITS: Record<string, { unitCode: string; suffix: string }> = {
   OUNCES: { unitCode: "ONZ", suffix: "oz" },
   POUNDS: { unitCode: "LBR", suffix: "lb" },
 };
+
+const US_SHIPPING_DESTINATION = {
+  "@type": "DefinedRegion" as const,
+  addressCountry: "US",
+};
+
+const US_DELIVERY_TIME = {
+  "@type": "ShippingDeliveryTime" as const,
+  handlingTime: {
+    "@type": "QuantitativeValue" as const,
+    minValue: 1,
+    maxValue: 2,
+    unitCode: "DAY",
+  },
+  transitTime: {
+    "@type": "QuantitativeValue" as const,
+    minValue: 2,
+    maxValue: 5,
+    unitCode: "DAY",
+  },
+  businessDays: {
+    "@type": "OpeningHoursSpecification" as const,
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  },
+};
+
+function usShippingRate(amount: number) {
+  return {
+    "@type": "MonetaryAmount" as const,
+    value: amount.toFixed(2),
+    currency: "USD",
+  };
+}
+
+/** US bag rates only. International is calculated at checkout, so it is omitted. */
+export function offerShippingDetails() {
+  return [
+    {
+      "@type": "OfferShippingDetails" as const,
+      name: "US standard shipping, 1 bag",
+      shippingDestination: US_SHIPPING_DESTINATION,
+      shippingRate: usShippingRate(BAG_SHIPPING_ONE),
+      deliveryTime: US_DELIVERY_TIME,
+    },
+    {
+      "@type": "OfferShippingDetails" as const,
+      name: "US standard shipping, 2 or more bags",
+      shippingDestination: US_SHIPPING_DESTINATION,
+      shippingRate: usShippingRate(BAG_SHIPPING_MULTI),
+      deliveryTime: US_DELIVERY_TIME,
+    },
+  ];
+}
 
 export function merchantReturnPolicy(siteUrl: string) {
   const origin = siteUrl.replace(/\/$/, "");

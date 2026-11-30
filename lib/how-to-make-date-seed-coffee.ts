@@ -26,7 +26,7 @@ export const crumbs = [
 ] as const;
 
 export const intro =
-  "To make date seed coffee, brew roasted, ground date seeds the same way you brew coffee, using the grind made for your method. Use an espresso grind (DateSpresso) in an espresso machine, a drip grind (GrounDate) in a traditional coffee machine, pour-over or as cold brew, and a fine grind (Eastern Brew) in a cezve or dallah. Date seed coffee brews a little lighter in color than coffee, so judge it by taste.";
+  "You can make date seed coffee at home by brewing roasted, ground date seeds the same way you brew coffee, using the grind made for your method. Use an espresso grind (DateSpresso) in an espresso machine, a drip grind (GrounDate) in a traditional coffee machine, pour-over or as cold brew, and a fine grind (Eastern Brew) in a cezve or dallah. Date seed coffee brews a little lighter in color than coffee, so judge it by taste.";
 
 export const heroActions = [
   { href: "/products", label: "Find your bag", variant: "solid" },
