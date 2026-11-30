@@ -28,7 +28,7 @@ function sampleTitle(offer: SampleOffer) {
 
 function textColor(tone: Tone, soft = false) {
   if (tone === "dark") {
-    return soft ? "rgba(244,239,230,0.9)" : "var(--cream)";
+    return "var(--cream)";
   }
   return soft ? "var(--ink-2)" : "var(--ink)";
 }
@@ -160,7 +160,6 @@ function TryAllSamples({
           border: `1px solid ${tone === "dark" ? "var(--cream)" : "#32180d"}`,
           background: "transparent",
           color: textColor(tone),
-          opacity: running ? 0.7 : 1,
         }}
       >
         {label}
@@ -318,7 +317,7 @@ export function SamplePicker({ offers }: { offers: SampleOffer[] }) {
           marginTop: 10,
           fontSize: 13,
           lineHeight: 1.5,
-          color: "rgba(244,239,230,0.9)",
+          color: "var(--cream)",
         }}
       >
         {selected.blend} is {selected.grind}.
