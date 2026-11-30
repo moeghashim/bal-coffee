@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import * as latte from "./caffeine-free-latte.ts";
+import * as gift from "./gift-guide.ts";
 import * as howTo from "./how-to-make-date-seed-coffee.ts";
 import * as vs from "./date-seed-coffee-vs-coffee.ts";
 import {
@@ -198,9 +199,11 @@ test("FAQ JSON-LD matches the visible FAQ copy", () => {
   assertFaqMatches(vs.faqs);
   assertFaqMatches(howTo.faqs);
   assertFaqMatches(latte.faqs);
+  assertFaqMatches(gift.faqs);
   assert.equal(vs.faqs.length, 5);
   assert.equal(howTo.faqs.length, 6);
   assert.equal(latte.faqs.length, 5);
+  assert.equal(gift.faqs.length, 5);
 });
 
 test("HowTo JSON-LD matches the visible brew and latte steps", () => {
@@ -351,4 +354,143 @@ test("page files render the same copy the schema is built from", () => {
   assert.match(productPage, /href="\/how-to-make-date-seed-coffee"/);
   assert.match(productPage, /how to make date seed coffee/);
   assert.match(productPage, /href="\/date-seed-coffee"/);
+});
+
+test("gift guide titles and meta stay within the snippet limits", () => {
+  const seoSource = read("./seo.ts");
+  const title = "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL";
+  const description =
+    "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.";
+  assert.equal(title.length, 55);
+  assert.equal(title.length <= 60, true);
+  assert.equal(description.length, 154);
+  assert.equal(description.length <= 160, true);
+  assert.equal(seoSource.includes(title), true);
+  assert.equal(seoSource.includes(description), true);
+  assert.equal(
+    seoSource.includes(
+      "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+    ),
+    true,
+  );
+});
+
+test("gift guide copy uses the approved contact and shipping wording", () => {
+  const serialized = JSON.stringify(gift);
+  assert.equal(serialized.includes("judy@"), false);
+  assert.equal(serialized.includes("judy@balcoffee.com"), false);
+  assert.equal(serialized.includes("info@balcoffee.com"), true);
+  assert.equal(
+    serialized.includes(
+      "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+    ),
+    true,
+  );
+  assert.equal(
+    serialized.includes(
+      "US shipping is $9.99 for one bag, $12.99 for 2 or more bags.",
+    ),
+    true,
+  );
+  assert.equal(serialized.includes("2–3 business days"), false);
+  assert.equal(serialized.includes("2-3 business days"), false);
+  assert.equal(serialized.includes("calculated at checkout"), false);
+  assert.equal(/\borganic\b|free shipping/i.test(serialized), false);
+  assert.equal(
+    /pregnan|blood sugar|antioxidant|weight loss|cholesterol|reflux|prebiotic|digestion|\bgut\b|energy boost|heart disease/i.test(
+      serialized,
+    ),
+    false,
+  );
+  assert.equal(/\breviews?\b/i.test(serialized), false);
+});
+
+test("gift guide schema is article, webpage, breadcrumb, and FAQ", () => {
+  const page = {
+    name: "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+    description:
+      "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+    path: gift.path,
+  };
+  const webpage = webPageJsonLd(url, {
+    ...page,
+    about: "Caffeine-free coffee gift guide",
+  });
+  const article = articleJsonLd(url, page);
+  const crumbs = breadcrumbJsonLd(
+    gift.crumbs.map((crumb) => ({
+      name: crumb.name,
+      url: crumb.path === "/" ? url : `${url}${crumb.path}`,
+    })),
+  );
+  const faq = assertFaqMatches(gift.faqs);
+
+  assert.equal(webpage["@id"], `${url}${gift.path}#webpage`);
+  assert.equal(webpage.url, `${url}${gift.path}`);
+  assert.equal(article["@type"], "Article");
+  assert.equal(article.headline, page.name);
+  assert.equal(article.mainEntityOfPage, `${url}${gift.path}`);
+  assert.equal(crumbs.itemListElement.at(-1)?.item, `${url}${gift.path}`);
+  assert.deepEqual(
+    crumbs.itemListElement.map((item) => item.name),
+    ["Home", "Date seed coffee", "Gift guide"],
+  );
+
+  const serialized = JSON.stringify({ webpage, article, crumbs, faq });
+  assert.equal(serialized.includes('"@type":"Product"'), false);
+  assert.equal(serialized.includes('"@type":"Review"'), false);
+  assert.equal(serialized.includes("aggregateRating"), false);
+  assert.equal(serialized.includes("judy@"), false);
+  assert.equal(
+    serialized.includes(
+      "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+    ),
+    true,
+  );
+});
+
+test("gift guide page renders the same copy the schema is built from", () => {
+  const source = read("../app/caffeine-free-coffee-gift-guide/page.tsx");
+  assert.match(source, /articleJsonLd/);
+  assert.match(source, /faqPageJsonLd\(faqs\)/);
+  assert.match(source, /<ContentFaq faqs=\{faqs\}/);
+  assert.match(source, /webPageJsonLd/);
+  assert.match(source, /breadcrumbJsonLd/);
+  assert.doesNotMatch(source, /use client/);
+  assert.doesNotMatch(source, /productJsonLd|aggregateRating|CustomerReviews/);
+  assert.equal(source.includes("judy@"), false);
+
+  for (const faq of gift.faqs) {
+    assert.equal(source.includes(faq.question), false);
+    assert.equal(source.includes(faq.answer), false);
+  }
+
+  const sitemap = read("../lib/sitemap-entries.ts");
+  assert.equal(sitemap.includes(`"${gift.path}"`), true);
+  const footer = read("../components/bal/footer.tsx");
+  assert.match(footer, /href: "\/caffeine-free-coffee-gift-guide"/);
+
+  const hrefs = [
+    "/products/datespresso",
+    "/products/groundate",
+    "/products/eastern-brew",
+    "/products",
+    "/date-seed-coffee",
+    "/how-to-make-date-seed-coffee",
+    "/caffeine-free-latte",
+    "/date-seed-coffee-vs-coffee",
+    "/shipping",
+    "/returns",
+  ];
+  const copy = JSON.stringify(gift);
+  for (const href of hrefs) {
+    assert.equal(copy.includes(`"${href}"`) || copy.includes(href), true, href);
+    const appPath =
+      href === "/products"
+        ? "../app/products/page.tsx"
+        : href.startsWith("/products/")
+          ? "../app/products/[slug]/page.tsx"
+          : `../app${href}/page.tsx`;
+    assert.equal(read(appPath).length > 0, true, appPath);
+  }
 });

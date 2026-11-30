@@ -64,6 +64,15 @@ export const pageSeo = {
       "Make a caffeine-free latte at home, hot or iced, with DateSpresso. No coffee beans and no caffeine. No espresso machine? A GrounDate option is included.",
     h1: "How to make a caffeine-free latte at home",
   },
+  giftGuide: {
+    primary: "caffeine-free gift for coffee lovers",
+    intent:
+      "Help shoppers pick a caffeine-free date seed coffee gift by how the person brews.",
+    title: "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+    description:
+      "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+    h1: "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+  },
   products: {
     primary: "buy date seed coffee",
     intent: "Shop the three bags by brew method.",

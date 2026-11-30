@@ -138,6 +138,7 @@ const freeShippingRoutes = [
   "/date-seed-coffee-vs-coffee",
   "/how-to-make-date-seed-coffee",
   "/caffeine-free-latte",
+  "/caffeine-free-coffee-gift-guide",
   "/products/datespresso",
   "/products/groundate",
   "/products/eastern-brew",
@@ -272,4 +273,74 @@ test("product page does not offer a fake subscription", async ({ page }) => {
   if (widthAttr) {
     expect(widthAttr).toBeLessThan(2000);
   }
+});
+
+test("gift guide is indexable and uses approved shipping copy", async ({
+  page,
+  request,
+}) => {
+  const response = await page.goto("/caffeine-free-coffee-gift-guide");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page).toHaveTitle(
+    "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /\/caffeine-free-coffee-gift-guide$/,
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+  );
+  await expect(
+    page
+      .getByText(
+        "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+      )
+      .first(),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByText("US shipping is $9.99 for one bag, $12.99 for 2 or more bags.")
+      .first(),
+  ).toBeVisible();
+  await expect(page.getByText("judy@")).toHaveCount(0);
+  await expect(page.getByText(/2–3 business days/)).toHaveCount(0);
+  await expect(page.getByText(/calculated at checkout/i)).toHaveCount(0);
+  await expect(page.getByText(/free shipping/i)).toHaveCount(0);
+  await expect(page.getByText(/\borganic\b/i)).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Frequently asked questions" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Is date seed coffee the same as decaf coffee?",
+    }),
+  ).toBeVisible();
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join("\n");
+  expect(jsonLd).toContain('"@type":"WebPage"');
+  expect(jsonLd).toContain('"@type":"Article"');
+  expect(jsonLd).toContain('"@type":"BreadcrumbList"');
+  expect(jsonLd).toContain('"@type":"FAQPage"');
+  expect(jsonLd).toContain("/caffeine-free-coffee-gift-guide#webpage");
+  expect(jsonLd).not.toContain('"@type":"Product"');
+  expect(jsonLd).not.toContain("judy@");
+  expect(jsonLd).toContain(
+    "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+  );
+  const hero = page.getByRole("img", {
+    name: "Three BAL date seed coffee bags, DateSpresso, GrounDate and Eastern Brew, with dates in front",
+  });
+  await expect(hero).toBeVisible();
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain("/caffeine-free-coffee-gift-guide");
+  await expect(
+    page.getByRole("link", { name: "Caffeine-free gift guide" }).first(),
+  ).toHaveAttribute("href", "/caffeine-free-coffee-gift-guide");
 });
