@@ -344,3 +344,23 @@ test("gift guide is indexable and uses approved shipping copy", async ({
     page.getByRole("link", { name: "Caffeine-free gift guide" }).first(),
   ).toHaveAttribute("href", "/caffeine-free-coffee-gift-guide");
 });
+
+test("llms.txt is plain text with approved claims and no judy@", async ({
+  request,
+}) => {
+  const response = await request.get("/llms.txt");
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()["content-type"] ?? "").toMatch(/text\/plain/);
+  const body = await response.text();
+  expect(body).toContain("info@balcoffee.com");
+  expect(body).not.toContain("judy@");
+  expect(body).toContain("https://www.balcoffee.com/products/datespresso");
+  expect(body).toContain("https://www.balcoffee.com/products/eastern-brew");
+  expect(body).toContain("https://www.balcoffee.com/#sample");
+  expect(body).toMatch(/US shipping is \$9\.99/);
+  expect(body).toMatch(/\$12\.99/);
+  expect(body).toMatch(/Those rates are US-only/);
+  expect(body).toMatch(/carrier's actual cost, calculated at checkout/);
+  expect(body).not.toMatch(/free shipping/i);
+  expect(body).not.toMatch(/\borganic\b/i);
+});

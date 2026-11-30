@@ -125,9 +125,11 @@ const questions: { id: string; question: string; answer: ReactNode }[] = [
     answer: (
       <>
         US shipping is $9.99 for one 12 oz bag, and $12.99 for 2 or more, by
-        USPS Ground Advantage, shown before you pay. Priority Mail is available
-        at checkout as a paid faster option. Bags ship in 1–2 business days;
-        most orders arrive in 2–5 business days. See{" "}
+        USPS Ground Advantage, shown before you pay. Those rates are US-only.
+        International shipping is charged at the carrier&apos;s actual cost,
+        calculated at checkout. Priority Mail is available at checkout as a paid
+        faster US option. Bags ship in 1–2 business days; most orders arrive in
+        2–5 business days. See{" "}
         <a href="/shipping" style={{ color: "var(--terra-deep)" }}>
           shipping and delivery
         </a>{" "}
@@ -145,7 +147,7 @@ const questions: { id: string; question: string; answer: ReactNode }[] = [
     id: "where",
     question: "Where does BAL ship?",
     answer:
-      "BAL is an online-only company based in Houston, Texas. We sell and ship to addresses across the United States. Checkout shows the methods available for your address.",
+      "BAL is an online-only company based in Houston, Texas. We ship to addresses across the United States and internationally. US shipping is $9.99 for one bag, $12.99 for 2 or more. International shipping is charged at the carrier's actual cost, calculated at checkout. Checkout shows the methods and cost for your address.",
   },
   {
     id: "track",

@@ -70,7 +70,9 @@ export default async function ProductsPage() {
                 color: "var(--ink-2)",
               }}
             >
-              Three 12 oz bags, $26.99, each ground for a different brew. Read{" "}
+              BAL Coffee sells three 12 oz bags of date seed coffee, $26.99
+              each: DateSpresso for espresso, GrounDate for drip and French
+              press, and Eastern Brew for a cezve. Read{" "}
               <a href="/date-seed-coffee">what date seed coffee is</a> and how
               each grind brews.
             </p>
