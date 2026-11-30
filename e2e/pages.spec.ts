@@ -267,7 +267,7 @@ test("how-to page answers roasting at home and links out to sources", async ({
   await expect(
     page.getByText(/BAL does not publish its roast settings/),
   ).toBeVisible();
-  await expect(page.getByText(/350–400°F/)).toBeVisible();
+  await expect(page.getByText(/350–400°F/).first()).toBeVisible();
   await expect(
     page.getByRole("heading", { level: 3, name: "Roasting at home vs a bag" }),
   ).toBeVisible();
