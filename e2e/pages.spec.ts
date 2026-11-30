@@ -418,7 +418,9 @@ test("coffee alternatives page is indexable and uses approved shipping copy", as
   expect(sitemap.ok()).toBeTruthy();
   expect(await sitemap.text()).toContain("/coffee-alternatives");
   await expect(
-    page.getByRole("link", { name: "Coffee alternatives" }).first(),
+    page
+      .locator("footer")
+      .getByRole("link", { name: "Coffee alternatives", exact: true }),
   ).toHaveAttribute("href", "/coffee-alternatives");
 });
 
