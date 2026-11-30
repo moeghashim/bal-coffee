@@ -40,6 +40,7 @@ function SampleAddButton({ offer }: { offer: SampleOffer }) {
       compact
       label={`Add a 20g ${offer.blend} sample`}
       product={{
+        productId: offer.productId,
         merchandiseId: offer.merchandiseId,
         handle: "sample",
         title: sampleTitle(offer),
@@ -139,7 +140,8 @@ function TryAllSamples({
           const items = missing
             .map((offer) =>
               toGaItem({
-                itemId: offer.merchandiseId,
+                productId: offer.productId,
+                variantId: offer.merchandiseId,
                 itemName: sampleTitle(offer),
                 price: offer.amount,
                 quantity: 1,

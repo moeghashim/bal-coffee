@@ -61,12 +61,14 @@ export default async function PrivacyPage() {
             Analytics and cookies
           </h2>
           <p style={{ marginTop: 12 }}>
-            When analytics is turned on, this site uses Google Analytics 4.
-            Google Analytics sets cookies and receives information about the
-            pages and products you view, items you add to the cart, and when you
-            start checkout. It does not receive your name, email address,
-            shipping address, or payment details from this site. Orders are
-            completed on Shopify checkout.
+            When analytics is turned on, this site uses Google Analytics 4 and
+            related Google advertising and measurement tags, including Google
+            Ads and Merchant Center. These set cookies and receive information
+            about the pages and products you view, items you add to the cart,
+            and when you start checkout. They do not receive your name, email
+            address, shipping address, or payment details from this site. Orders
+            are completed on Shopify checkout. In regions where a consent banner
+            is shown, advertising and analytics cookies wait for your choice.
           </p>
         </>
       ) : null}

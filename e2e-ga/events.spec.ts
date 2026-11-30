@@ -71,6 +71,7 @@ test("GA4 loads and ecommerce events fire with the measurement id", async ({
   expectItem(viewed.items?.[0]);
   expect(JSON.stringify(viewed)).not.toMatch(/@/);
   const viewedId = viewed.items?.[0]?.item_id;
+  expect(viewedId).toMatch(/^shopify_US_\d+_\d+$/);
 
   await page.getByRole("button", { name: "Increase quantity" }).click();
   await page
@@ -84,6 +85,7 @@ test("GA4 loads and ecommerce events fire with the measurement id", async ({
   expect(added.items?.[0]?.item_id).toBe(viewedId);
   expect(added.items?.[0]?.quantity).toBe(2);
   expect(added.items?.[0]?.currency).toBe("USD");
+  expect(added.transport_type).toBe("beacon");
   expect(JSON.stringify(added)).not.toMatch(/@/);
 
   await page.goto("/cart");

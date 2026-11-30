@@ -2,22 +2,28 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import { afterEach, test } from "node:test";
 import {
+  CONSENT_DENIED_REGIONS,
   cartLinesToGaItems,
   ecommerceParams,
   gaMeasurementId,
   gtagBootstrapSource,
+  isShopifyGaItemId,
   shouldShowAnalyticsNote,
+  shopifyConsentToGtag,
+  shopifyGaItemId,
+  shopifyGidNumber,
   textMentionsAnalyticsOrCookies,
   toGaItem,
   trackCheckoutClick,
   trackEcommerce,
+  updateGtagConsent,
   type GaItem,
 } from "./ga.ts";
 
 const MEASUREMENT_ID = "G-TESTBAL01";
 
 const item: GaItem = {
-  item_id: "gid://shopify/ProductVariant/1",
+  item_id: "shopify_US_3_9",
   item_name: "DateSpresso",
   price: 27,
   quantity: 1,
@@ -53,6 +59,10 @@ function queuedEvents() {
         items?: GaItem[];
         transport_type?: string;
         event_callback?: unknown;
+        ad_storage?: string;
+        analytics_storage?: string;
+        region?: string[];
+        wait_for_update?: number;
       },
     };
   });
@@ -79,27 +89,79 @@ test("measurement id is absent unless the env var is a GA4 id", () => {
   assert.equal(gaMeasurementId(), MEASUREMENT_ID);
 });
 
-test("ecommerce items carry id, name, price, quantity, and USD", () => {
+test("Shopify item ids match the checkout Google channel form", () => {
+  assert.equal(
+    shopifyGidNumber("gid://shopify/Product/9064424407339"),
+    "9064424407339",
+  );
+  assert.equal(
+    shopifyGidNumber("gid://shopify/ProductVariant/48624762913067"),
+    "48624762913067",
+  );
+  assert.equal(shopifyGidNumber("48624762913067"), "48624762913067");
+  assert.equal(
+    shopifyGidNumber("gid://shopify/ProductVariant/DateSpresso"),
+    undefined,
+  );
+  assert.equal(
+    shopifyGaItemId(
+      "gid://shopify/Product/9064424407339",
+      "gid://shopify/ProductVariant/48624762913067",
+    ),
+    "shopify_US_9064424407339_48624762913067",
+  );
+  assert.equal(
+    shopifyGaItemId("gid://shopify/Product/1", undefined),
+    undefined,
+  );
+  assert.equal(isShopifyGaItemId("shopify_US_3_9"), true);
+  assert.equal(isShopifyGaItemId("gid://shopify/ProductVariant/9"), false);
+});
+
+test("ecommerce items carry the Shopify Google id, name, price, quantity, and USD", () => {
   assert.equal(toGaItem({ itemName: "DateSpresso", price: 27 }), null);
+  assert.equal(
+    toGaItem({
+      itemId: "gid://shopify/ProductVariant/9",
+      itemName: "DateSpresso",
+      price: 27,
+    }),
+    null,
+  );
   assert.deepEqual(
     toGaItem({
-      itemId: "variant-1",
+      productId: "gid://shopify/Product/3",
+      variantId: "gid://shopify/ProductVariant/9",
       itemName: "DateSpresso",
       price: "27.005",
       quantity: 2,
     }),
     {
-      item_id: "variant-1",
+      item_id: "shopify_US_3_9",
       item_name: "DateSpresso",
       price: 27.01,
       quantity: 2,
       currency: "USD",
     },
   );
+  assert.deepEqual(
+    toGaItem({
+      itemId: "shopify_US_3_9",
+      itemName: "DateSpresso",
+      price: 27,
+    }),
+    {
+      item_id: "shopify_US_3_9",
+      item_name: "DateSpresso",
+      price: 27,
+      quantity: 1,
+      currency: "USD",
+    },
+  );
 
   const params = ecommerceParams([
     {
-      item_id: "variant-1",
+      item_id: "shopify_US_3_9",
       item_name: "DateSpresso",
       price: 27,
       quantity: 2,
@@ -118,7 +180,7 @@ test("ecommerce items carry id, name, price, quantity, and USD", () => {
   ]);
 });
 
-test("cart lines map to items without customer fields", () => {
+test("cart lines map to Shopify Google item ids without customer fields", () => {
   const items = cartLinesToGaItems([
     {
       quantity: 2,
@@ -130,9 +192,16 @@ test("cart lines map to items without customer fields", () => {
       cost: { amountPerQuantity: { amount: "24.00" } },
     },
     { quantity: 1, merchandise: { title: "Missing id" } },
+    {
+      quantity: 1,
+      merchandise: {
+        id: "gid://shopify/ProductVariant/8",
+        title: "No product id",
+      },
+    },
   ]);
   assert.equal(items.length, 1);
-  assert.equal(items[0]?.item_id, "gid://shopify/ProductVariant/9");
+  assert.equal(items[0]?.item_id, "shopify_US_3_9");
   assert.equal(items[0]?.item_name, "GrounDate");
   assert.equal(items[0]?.price, 24);
   assert.equal(items[0]?.quantity, 2);
@@ -145,6 +214,15 @@ test("events do not touch dataLayer when the measurement id is unset", () => {
   assert.equal(trackEcommerce("add_to_cart", [item]), false);
   assert.equal(trackEcommerce("view_cart", []), false);
   assert.equal(trackCheckoutClick([item]), false);
+  assert.equal(
+    updateGtagConsent({
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+    }),
+    false,
+  );
   assert.deepEqual(queuedEvents(), []);
 });
 
@@ -167,18 +245,29 @@ test("events queue on dataLayer when the measurement id is set", () => {
     assert.equal(event.command, "event");
     assert.equal(event.params.currency, "USD");
     assert.equal(JSON.stringify(event.params).includes("@"), false);
-    assert.equal("transport_type" in event.params, false);
   }
+  assert.equal(events[0]?.params.transport_type, undefined);
+  assert.equal(events[1]?.params.transport_type, "beacon");
+  assert.equal(events[2]?.params.transport_type, undefined);
   assert.equal(events[2]?.params.items?.length, 0);
 
   const queued = queuedEvents();
   assert.deepEqual(
     queued.map((event) => event.command),
-    ["js", "config", "event", "event", "event"],
+    ["consent", "consent", "js", "config", "event", "event", "event"],
   );
-  assert.ok(queued[0]?.name instanceof Date);
-  assert.equal(queued[1]?.name, MEASUREMENT_ID);
+  assert.equal(queued[0]?.name, "default");
+  assert.equal(queued[0]?.params.analytics_storage, "granted");
+  assert.equal(queued[1]?.name, "default");
+  assert.equal(queued[1]?.params.analytics_storage, "denied");
+  assert.ok(queued[1]?.params.region?.includes("GB"));
+  assert.ok(queued[1]?.params.region?.includes("DE"));
+  assert.ok(queued[1]?.params.region?.includes("CH"));
+  assert.equal(queued[1]?.params.wait_for_update, 500);
+  assert.ok(queued[2]?.name instanceof Date);
+  assert.equal(queued[3]?.name, MEASUREMENT_ID);
   assert.equal(queued.filter((event) => event.command === "config").length, 1);
+  assert.equal(queued.filter((event) => event.command === "consent").length, 2);
 });
 
 test("checkout_click queues beacon params and does not navigate", () => {
@@ -218,7 +307,7 @@ test("checkout_click queues beacon params and does not navigate", () => {
   );
 });
 
-test("bootstrap config is not repeated when an event is queued", () => {
+test("bootstrap sets consent defaults before config, and events do not repeat them", () => {
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = MEASUREMENT_ID;
   const win = installWindow();
   vm.runInNewContext(gtagBootstrapSource(MEASUREMENT_ID), { window: win });
@@ -229,16 +318,18 @@ test("bootstrap config is not repeated when an event is queued", () => {
   const queued = queuedEvents();
   assert.deepEqual(
     queued.map((event) => event.command),
-    ["js", "config", "event", "event", "event"],
+    ["consent", "consent", "js", "config", "event", "event", "event"],
   );
-  assert.equal(queued[1]?.name, MEASUREMENT_ID);
+  assert.equal(queued[3]?.name, MEASUREMENT_ID);
   assert.deepEqual(
     ecommerceEvents().map((event) => event.name),
     ["view_item", "add_to_cart", "checkout_click"],
   );
+  const added = ecommerceEvents().find((event) => event.name === "add_to_cart");
   const checkout = ecommerceEvents().find(
     (event) => event.name === "checkout_click",
   );
+  assert.equal(added?.params.transport_type, "beacon");
   assert.equal(checkout?.params.transport_type, "beacon");
   assert.equal(checkout?.params.currency, "USD");
   assert.equal(
@@ -247,6 +338,62 @@ test("bootstrap config is not repeated when an event is queued", () => {
     ),
     false,
   );
+  const source = gtagBootstrapSource(MEASUREMENT_ID);
+  const consentAt = source.indexOf("gtag('consent','default'");
+  const configAt = source.indexOf(
+    `gtag('config',${JSON.stringify(MEASUREMENT_ID)})`,
+  );
+  assert.ok(consentAt >= 0 && consentAt < configAt);
+  for (const region of CONSENT_DENIED_REGIONS) {
+    assert.ok(source.includes(`"${region}"`), region);
+  }
+});
+
+test("Shopify consent maps analytics and marketing without inventing a grant", () => {
+  assert.deepEqual(shopifyConsentToGtag({ analytics: true, marketing: true }), {
+    ad_storage: "granted",
+    ad_user_data: "granted",
+    ad_personalization: "granted",
+    analytics_storage: "granted",
+  });
+  assert.deepEqual(
+    shopifyConsentToGtag({
+      analytics: true,
+      marketing: true,
+      saleOfData: false,
+    }),
+    {
+      ad_storage: "granted",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "granted",
+    },
+  );
+  assert.deepEqual(shopifyConsentToGtag({}), {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+  });
+});
+
+test("consent updates queue after the default and do not navigate", () => {
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = MEASUREMENT_ID;
+  installWindow();
+  assert.equal(
+    updateGtagConsent({
+      ad_storage: "granted",
+      ad_user_data: "granted",
+      ad_personalization: "granted",
+      analytics_storage: "granted",
+    }),
+    true,
+  );
+  const updates = queuedEvents().filter(
+    (event) => event.command === "consent" && event.name === "update",
+  );
+  assert.equal(updates.length, 1);
+  assert.equal(updates[0]?.params.analytics_storage, "granted");
 });
 
 test("checkout_click is a no-op before the document exists", () => {

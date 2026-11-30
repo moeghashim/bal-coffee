@@ -362,7 +362,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
       ) : null}
       {gaMeasurementId() ? (
         <GaViewItem
-          itemId={product.merchandiseId || product.productId}
+          productId={product.productId}
+          variantId={product.merchandiseId}
           itemName={product.name}
           price={product.priceAmount}
         />
@@ -446,6 +447,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <div className="bal-product-add-to-cart">
                     <AddToCartButton
                       product={{
+                        productId: product.productId,
                         merchandiseId: product.merchandiseId,
                         handle: product.shopifyHandle,
                         title: product.name,
@@ -852,6 +854,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </section>
         <StickyProductAtc
           product={{
+            productId: product.productId,
             merchandiseId: product.merchandiseId,
             handle: product.shopifyHandle,
             title: product.name,
