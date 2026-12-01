@@ -4,7 +4,10 @@ import { Footer } from "components/bal/footer";
 import { Grain } from "components/bal/grain";
 import { Nav } from "components/bal/nav";
 import { getProducts } from "lib/catalog";
+import { cartIsEmptyOnServer } from "lib/commerce/cart-bootstrap";
 import type { Metadata } from "next";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Cart",
@@ -155,7 +158,10 @@ function CartHeroArt() {
 }
 
 export default async function CartPage() {
-  const products = await getProducts();
+  const [products, emptyOnServer] = await Promise.all([
+    getProducts(),
+    cartIsEmptyOnServer(),
+  ]);
 
   return (
     <>
@@ -217,7 +223,7 @@ export default async function CartPage() {
               </p>
             </div>
 
-            <CartContents products={products} />
+            <CartContents products={products} emptyOnServer={emptyOnServer} />
 
             <BenefitsStrip />
           </div>

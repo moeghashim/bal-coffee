@@ -10,8 +10,8 @@ const benefits = [
     icon: "seed",
   },
   {
-    title: "Ships in the US",
-    body: "From Houston to addresses across the United States.",
+    title: "Ships in 1–2 business days",
+    body: "Most orders arrive in 2–5 business days.",
     icon: "earth",
   },
 ];
