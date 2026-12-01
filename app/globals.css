@@ -1800,6 +1800,16 @@ input {
   max-width: 520px;
 }
 
+.bal-sample button:disabled {
+  opacity: 1;
+}
+
+.bal-sample button:focus-visible,
+.bal-sample a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
 .bal-sample-photo {
   margin: 0;
   border-radius: 8px;
@@ -2192,5 +2202,69 @@ main li a,
 
   .bal-products-grid {
     grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .bal-page-shell {
+    padding: 64px 24px 96px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .bal-page-shell {
+    padding: 40px 20px 72px !important;
+  }
+
+  .bal-page-shell-title {
+    font-size: clamp(32px, 9vw, 44px) !important;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Cart suggestions: portrait bag, same crop as the shop cards, full names.
+   Phones keep the compact row that already shows the label. */
+@media (min-width: 641px) {
+  .bal-cart-related-grid .bal-product-card-horizontal {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0;
+  }
+
+  .bal-cart-related-grid .bal-product-card-horizontal > a {
+    aspect-ratio: 4 / 5 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .bal-cart-related-grid .bal-product-card-horizontal > a img {
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+
+  .bal-cart-related-grid .bal-product-card-horizontal > div {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .bal-cart-related-grid .bal-product-card-horizontal > div p {
+    max-width: none !important;
+  }
+
+  .bal-cart-related-grid .bal-product-card-horizontal h2,
+  .bal-cart-related-grid .bal-product-card-horizontal h3,
+  .bal-cart-related-grid .bal-product-card-horizontal h2 a,
+  .bal-cart-related-grid .bal-product-card-horizontal h3 a {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    font-size: 26px !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
   }
 }

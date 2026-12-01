@@ -37,6 +37,7 @@ import {
 import { bagCardPhotos } from "lib/homepage-media";
 import { isSampleHandle } from "lib/sample";
 import { productImageAlt } from "lib/products";
+import { shopperDescriptionLines, shopperIngredients } from "lib/shopper-copy";
 import { baseUrl } from "lib/utils";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -324,12 +325,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
       : [undefined, undefined, undefined, undefined];
   const heading = seo?.h1 ?? product.name;
   const hasLongName = heading.length > 42;
-  const descriptionLines =
+  const descriptionLines = shopperDescriptionLines(
     product.descriptionLines && product.descriptionLines.length > 0
       ? product.descriptionLines
       : product.description
         ? [product.description]
-        : [];
+        : [],
+    product.brewSteps.map((step) => step.body),
+  );
   const productUrl = `${baseUrl}/products/${product.slug}`;
 
   return (
@@ -724,17 +727,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     color: "var(--ink-2)",
                   }}
                 >
-                  <strong>Ingredients:</strong> {product.ingredients}
-                </p>
-                <p
-                  style={{
-                    marginTop: 12,
-                    fontSize: 13,
-                    lineHeight: 1.45,
-                    color: "var(--ink-2)",
-                  }}
-                >
-                  Roasted date seeds. No coffee beans.
+                  {shopperIngredients(product.ingredients)}
                 </p>
               </section>
             </div>

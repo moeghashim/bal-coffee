@@ -667,7 +667,13 @@ function RelatedProducts({
   );
 }
 
-export function CartContents({ products }: { products: Product[] }) {
+export function CartContents({
+  products,
+  emptyOnServer = false,
+}: {
+  products: Product[];
+  emptyOnServer?: boolean;
+}) {
   const lines = useCart((state) => state.data.lines.nodes) as CartLine[];
   const loading = useCart((state) => state.loading);
   const hasItems = lines.length > 0;
@@ -680,7 +686,7 @@ export function CartContents({ products }: { products: Product[] }) {
   return (
     <>
       <GaViewCart />
-      {loading ? (
+      {loading && !hasItems && !emptyOnServer ? (
         <div
           aria-hidden
           style={{
