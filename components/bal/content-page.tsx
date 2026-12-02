@@ -109,7 +109,7 @@ export function ContentHero({
   crumbs: readonly { name: string; path: string }[];
   eyebrow: string;
   title: string;
-  intro: string;
+  intro: string | RichText;
   actions: readonly {
     href: string;
     label: string;
@@ -191,7 +191,7 @@ export function ContentHero({
                 color: "var(--ink-2)",
               }}
             >
-              {intro}
+              {typeof intro === "string" ? intro : <Rich parts={intro} />}
             </p>
             {actions.length > 0 ? (
               <div

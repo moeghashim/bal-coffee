@@ -1,4 +1,5 @@
 import { AddToCartButton } from "components/bal/add-to-cart-button";
+import { LinkedFirstPhrase } from "components/bal/linked-copy";
 import { BenefitsStrip } from "components/bal/benefits-strip";
 import { Footer } from "components/bal/footer";
 import { Grain } from "components/bal/grain";
@@ -512,7 +513,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     color: "var(--ink-2)",
                   }}
                 >
-                  {product.capsule}
+                  <LinkedFirstPhrase
+                    text={product.capsule}
+                    phrase="date seed coffee"
+                    href="/date-seed-coffee"
+                  />
                 </p>
               ) : null}
               <ProductDescription lines={descriptionLines} />

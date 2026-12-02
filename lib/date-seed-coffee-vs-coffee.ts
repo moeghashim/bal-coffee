@@ -16,14 +16,20 @@ export const crumbs = [
   { name: "vs coffee", path },
 ] as const;
 
-export const intro =
-  "Date seed coffee is made from roasted date seeds. Regular coffee is made from roasted coffee beans. That one difference drives the rest. Date seed coffee is naturally caffeine-free, while regular coffee has caffeine and decaf still starts with coffee beans. Date seed coffee tastes roasted, smooth and earthy rather than like a copy of coffee. You brew it with the gear you already use for coffee. BAL's date seed coffee is acid-free and roasted in small batches in three grinds: espresso, drip and French press, and Turkish-style.";
+export const intro = [
+  { href: "/date-seed-coffee", label: "Date seed coffee" },
+  " is made from roasted date seeds. Regular coffee is made from roasted coffee beans. That one difference drives the rest. Date seed coffee is naturally caffeine-free, while regular coffee has caffeine and decaf still starts with coffee beans. Date seed coffee tastes roasted, smooth and earthy rather than like a copy of coffee. You brew it with the gear you already use for coffee. BAL's date seed coffee is acid-free and roasted in small batches in three grinds: espresso, drip and French press, and Turkish-style.",
+] as const;
 
 export const heroActions = [
-  { href: "/products", label: "Shop date seed coffee", variant: "solid" },
   {
     href: "/date-seed-coffee",
-    label: "What is date seed coffee?",
+    label: "Buy date seed coffee",
+    variant: "solid",
+  },
+  {
+    href: "/products",
+    label: "Shop the three bags",
     variant: "outline",
   },
 ] as const;

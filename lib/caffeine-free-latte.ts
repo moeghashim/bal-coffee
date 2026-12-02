@@ -18,8 +18,11 @@ export const crumbs = [
   { name: "Caffeine-free latte", path },
 ] as const;
 
-export const intro =
-  "A caffeine-free latte is espresso-style shots and steamed or cold milk, made with something other than coffee beans. With BAL's DateSpresso, use it in any espresso machine (we recommend a dual-wall filter or a stronger setting than you would for fresh ground espresso) and add milk. DateSpresso pairs well with oat milk. It's naturally caffeine-free, so it isn't a decaf latte, which still starts with coffee beans. It works hot or iced.";
+export const intro = [
+  "A caffeine-free latte is espresso-style shots and steamed or cold milk, made with something other than coffee beans. With BAL's DateSpresso, roasted ",
+  { href: "/date-seed-coffee", label: "date seed coffee" },
+  " ground for espresso machines, use it in any espresso machine (we recommend a dual-wall filter or a stronger setting than you would for fresh ground espresso) and add milk. DateSpresso pairs well with oat milk. It's naturally caffeine-free, so it isn't a decaf latte, which still starts with coffee beans. It works hot or iced.",
+] as const;
 
 export const heroActions = [
   {

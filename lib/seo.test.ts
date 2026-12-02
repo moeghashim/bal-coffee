@@ -20,6 +20,7 @@ import {
   tasteClose,
   tasteIntro,
   whatIs,
+  whereToBuy,
 } from "./date-seed-coffee.ts";
 import {
   breadcrumbJsonLd,
@@ -39,9 +40,9 @@ const pageSeo = {
   },
   dateSeedCoffee: {
     primary: "date seed coffee",
-    title: "Date Pit Coffee & Date Seed Coffee, Caffeine-Free | BAL",
+    title: "Buy Date Seed Coffee (Date Pit Coffee), Caffeine-Free | BAL",
     description:
-      "Date pit coffee and date seed coffee are the same drink: roasted date seeds, naturally caffeine-free and acid-free. A 12 oz bag is $26.99. Three grinds.",
+      "Buy roasted date seed coffee online: 100% date seeds, naturally caffeine-free and acid-free. 12 oz bags, $26.99, espresso to Turkish-style. Ships across the US.",
     h1: "Date seed coffee: a caffeine-free cup roasted from date seeds",
   },
   products: {
@@ -81,6 +82,7 @@ test("landing page copy stays inside the allowed claims", () => {
   const copy = JSON.stringify({
     intro,
     whatIs,
+    whereToBuy,
     tasteIntro,
     tasteBullets,
     tasteClose,
@@ -109,6 +111,19 @@ test("landing page copy stays inside the allowed claims", () => {
   assert.match(brewRows[2].brief, /heaping teaspoon/);
   assert.match(brewRows[2].brief, /2 oz/);
   assert.equal(brewRows[2].slug, "eastern-brew");
+  assert.match(
+    priceBody,
+    /Ships in 1–2 business days; most orders arrive in 2–5 business days\./,
+  );
+  assert.match(
+    priceBody,
+    /International shipping is charged at the carrier's actual cost at checkout/,
+  );
+  assert.match(JSON.stringify(whereToBuy), /#sample/);
+  assert.match(
+    JSON.stringify(whereToBuy),
+    /how-to-make-date-seed-coffee#roast-date-seeds-at-home/,
+  );
 });
 
 test("organization JSON-LD spreads the shared merchant return policy", () => {
@@ -149,14 +164,14 @@ test("approved titles are the strings shipped in lib/seo.ts", () => {
 test("date seed coffee metadata matches the approved title and description", () => {
   assert.equal(
     pageSeo.dateSeedCoffee.title,
-    "Date Pit Coffee & Date Seed Coffee, Caffeine-Free | BAL",
+    "Buy Date Seed Coffee (Date Pit Coffee), Caffeine-Free | BAL",
   );
-  assert.equal(pageSeo.dateSeedCoffee.title.length, 55);
+  assert.equal(pageSeo.dateSeedCoffee.title.length, 59);
   assert.equal(
     pageSeo.dateSeedCoffee.description,
-    "Date pit coffee and date seed coffee are the same drink: roasted date seeds, naturally caffeine-free and acid-free. A 12 oz bag is $26.99. Three grinds.",
+    "Buy roasted date seed coffee online: 100% date seeds, naturally caffeine-free and acid-free. 12 oz bags, $26.99, espresso to Turkish-style. Ships across the US.",
   );
-  assert.equal(pageSeo.dateSeedCoffee.description.length, 152);
+  assert.equal(pageSeo.dateSeedCoffee.description.length, 160);
   assert.equal(
     pageSeo.dateSeedCoffee.h1,
     "Date seed coffee: a caffeine-free cup roasted from date seeds",
