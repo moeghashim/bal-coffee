@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { CustomerReviews } from "components/bal/customer-reviews";
+import { Paragraphs as RichParagraphs } from "components/bal/content-page";
 import { LinkedCopy } from "components/bal/linked-copy";
 import { Footer } from "components/bal/footer";
 import { Grain } from "components/bal/grain";
@@ -31,6 +32,8 @@ import {
   tasteClose,
   tasteIntro,
   whatIs,
+  whereToBuy,
+  whereToBuyTitle,
 } from "lib/date-seed-coffee";
 import { getProduct } from "lib/products";
 import {
@@ -227,7 +230,7 @@ export default async function DateSeedCoffeePage() {
               }}
             >
               <a
-                href="#choose-your-brew"
+                href="#where-to-buy"
                 className="mono"
                 style={{
                   padding: "14px 24px",
@@ -242,8 +245,25 @@ export default async function DateSeedCoffeePage() {
                   gap: 8,
                 }}
               >
-                Choose your brew
+                Where to buy
                 <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href="#choose-your-brew"
+                className="mono"
+                style={{
+                  padding: "14px 22px",
+                  border: "1px solid var(--ink)",
+                  color: "var(--ink)",
+                  fontSize: 11,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  borderRadius: 2,
+                  display: "inline-flex",
+                  alignItems: "center",
+                }}
+              >
+                Choose your brew
               </a>
               <a
                 href="/products"
@@ -301,6 +321,14 @@ export default async function DateSeedCoffeePage() {
 
         <Prose title={pitCoffeeTitle}>
           <Paragraphs text={pitCoffee} />
+        </Prose>
+
+        <Prose
+          id="where-to-buy"
+          title={whereToBuyTitle}
+          headingId="where-to-buy-heading"
+        >
+          <RichParagraphs blocks={[...whereToBuy]} />
         </Prose>
 
         <Prose title={priceTitle}>

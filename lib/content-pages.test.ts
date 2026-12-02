@@ -28,7 +28,7 @@ const forbidden =
 
 const titles = [
   ["Decaf vs Caffeine-Free: Date Seed Coffee vs Coffee", 50],
-  ["How to Make Date Seed Coffee at Home | Espresso to Cezve", 56],
+  ["How to Make Date Seed Coffee: Roast Pits or Brew a Bag | BAL", 60],
   ["Caffeine-Free Latte at Home: Hot, Iced, No Machine | BAL", 56],
 ] as const;
 
@@ -38,8 +38,8 @@ const descriptions = [
     144,
   ],
   [
-    "Yes, you can make date seed coffee at home. Brew roasted date seeds with espresso, drip, French press, pour-over, cold brew, or a cezve.",
-    136,
+    "Make date seed coffee at home two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
+    151,
   ],
   [
     "Make a caffeine-free latte at home, hot or iced, with DateSpresso. No coffee beans and no caffeine. No espresso machine? A GrounDate option is included.",
@@ -203,7 +203,7 @@ test("FAQ JSON-LD matches the visible FAQ copy", () => {
   assertFaqMatches(gift.faqs);
   assertFaqMatches(alternatives.faqs);
   assert.equal(vs.faqs.length, 5);
-  assert.equal(howTo.faqs.length, 6);
+  assert.equal(howTo.faqs.length, 8);
   assert.equal(latte.faqs.length, 5);
   assert.equal(gift.faqs.length, 5);
   assert.equal(alternatives.faqs.length, 7);
@@ -658,4 +658,58 @@ test("coffee alternatives page renders the same copy the schema is built from", 
   assert.match(guide, /href="\/coffee-alternatives"/);
   const process = read("../components/bal/process.tsx");
   assert.match(process, /href="\/coffee-alternatives"/);
+});
+
+test("home-roast steps are credited to published recipes and hide BAL roast settings", () => {
+  assert.equal(
+    howTo.roastTitle,
+    "Can you roast date seeds for coffee at home?",
+  );
+  assert.equal(howTo.roastId, "roast-date-seeds-at-home");
+  const roast = JSON.stringify({
+    intro: howTo.roastIntro,
+    steps: howTo.roastSteps,
+    sources: howTo.roastSources,
+    lead: howTo.roastSourcesLead,
+    compare: howTo.roastCompareRows,
+    close: howTo.roastClose,
+    faqs: howTo.faqs,
+  });
+  assert.match(roast, /350–400°F/);
+  assert.match(roast, /25–45 minutes/);
+  assert.match(roast, /heavy-duty/);
+  assert.match(roast, /25–30 smaller pits/);
+  assert.match(roast, /BAL does not publish its roast settings/);
+  assert.match(
+    roast,
+    /not BAL's own roast profile|not BAL's roast method|not BAL's roast settings/,
+  );
+  assert.equal(roast.includes("free shipping"), false);
+  assert.equal(/\borganic\b/i.test(roast), false);
+
+  const hrefs = howTo.roastSources.map((source) => source.href);
+  assert.deepEqual(hrefs, [
+    "https://closedloopcooking.com/caffeine-free-date-seed-coffee/",
+    "https://plantyou.com/date-seed-coffee/",
+    "https://www.tastingtable.com/1588489/roast-date-seeds-coffee/",
+    "https://www.greenprophet.com/2025/08/brew-a-cup-of-delicious-date-seed-coffee/",
+  ]);
+
+  const roastFaq = howTo.faqs.find((item) => item.id === "faq-roast");
+  const pitsFaq = howTo.faqs.find((item) => item.id === "faq-how-many-pits");
+  assert.equal(roastFaq?.question, "How do you roast date seeds for coffee?");
+  assert.equal(pitsFaq?.question, "How many date pits make a cup?");
+  assert.match(roastFaq?.answer ?? "", /not BAL's roast settings/);
+  assert.match(pitsFaq?.answer ?? "", /25–30 smaller pits/);
+
+  const howPage = read("../app/how-to-make-date-seed-coffee/page.tsx");
+  assert.match(howPage, /id=\{roastId\}/);
+  assert.match(howPage, /roastSources/);
+  assert.match(howPage, /roastCompareTitle/);
+  assert.equal(
+    JSON.stringify(howTo.intro).includes('"/date-seed-coffee"'),
+    true,
+  );
+  assert.equal(howTo.closeHref, "/date-seed-coffee");
+  assert.equal(howTo.fromScratchCta.href, "/date-seed-coffee");
 });

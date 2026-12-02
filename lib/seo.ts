@@ -31,10 +31,10 @@ export const pageSeo = {
   dateSeedCoffee: {
     primary: "date seed coffee",
     intent:
-      "Explain date seed coffee, then send shoppers to the bag that matches how they brew.",
-    title: "Date Pit Coffee & Date Seed Coffee, Caffeine-Free | BAL",
+      "The where-to-buy page for date seed coffee in the US: the three bags, price, shipping, and the sample, plus what the drink is.",
+    title: "Buy Date Seed Coffee (Date Pit Coffee), Caffeine-Free | BAL",
     description:
-      "Date pit coffee and date seed coffee are the same drink: roasted date seeds, naturally caffeine-free and acid-free. A 12 oz bag is $26.99. Three grinds.",
+      "Buy roasted date seed coffee online: 100% date seeds, naturally caffeine-free and acid-free. 12 oz bags, $26.99, espresso to Turkish-style. Ships across the US.",
     h1: "Date seed coffee: a caffeine-free cup roasted from date seeds",
   },
   dateSeedCoffeeVsCoffee: {
@@ -49,10 +49,10 @@ export const pageSeo = {
   howToMakeDateSeedCoffee: {
     primary: "how to make date seed coffee",
     intent:
-      "Brewing steps for each grind. Amounts that are not printed on the bag stay as adjust to taste.",
-    title: "How to Make Date Seed Coffee at Home | Espresso to Cezve",
+      "Two ways to make date seed coffee: roast date pits at home from published recipes, or brew a bag. Amounts that are not printed on the bag stay as adjust to taste. BAL's own roast settings are not disclosed.",
+    title: "How to Make Date Seed Coffee: Roast Pits or Brew a Bag | BAL",
     description:
-      "Yes, you can make date seed coffee at home. Brew roasted date seeds with espresso, drip, French press, pour-over, cold brew, or a cezve.",
+      "Make date seed coffee at home two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
     h1: "How to make date seed coffee, step by step",
   },
   caffeineFreeLatte: {

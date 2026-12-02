@@ -29,8 +29,8 @@ Three 12 oz bags, $26.99 each. Every bag is 100% date seeds, acid-free, naturall
 
 ## Guides
 
-- [What is date seed coffee?](${LLMS_ORIGIN}/date-seed-coffee)
-- [How to make date seed coffee](${LLMS_ORIGIN}/how-to-make-date-seed-coffee)
+- [Buy date seed coffee](${LLMS_ORIGIN}/date-seed-coffee): where to buy date seed coffee (date pit coffee) in the US
+- [How to make date seed coffee](${LLMS_ORIGIN}/how-to-make-date-seed-coffee): roast date pits at home, or brew a bag
 - [How to make a caffeine-free latte](${LLMS_ORIGIN}/caffeine-free-latte)
 - [Date seed coffee vs coffee](${LLMS_ORIGIN}/date-seed-coffee-vs-coffee)
 - [Caffeine-free gift guide](${LLMS_ORIGIN}/caffeine-free-coffee-gift-guide)
