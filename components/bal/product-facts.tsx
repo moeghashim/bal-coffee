@@ -1,11 +1,5 @@
 import { PDP_SHIPPING_LINE } from "lib/commerce/bag-shipping";
-import {
-  BRAND_NAME,
-  CONDITION_LABEL,
-  gtinFromBarcode,
-  stockLabel,
-  weightLabel,
-} from "lib/merchant-listing";
+import { stockLabel } from "lib/merchant-listing";
 import type { Product } from "lib/products";
 
 export function ProductShippingNote() {
@@ -18,17 +12,14 @@ export function ProductShippingNote() {
   );
 }
 
+/**
+ * Shopper-facing stock and size. Condition, brand, GTIN, weight, and format
+ * stay in product JSON-LD (lib/product-json-ld.ts) and are not repeated here.
+ */
 export function ProductMerchantFacts({ product }: { product: Product }) {
-  const weight = weightLabel(product.weight, product.weightUnit);
-  const gtin = gtinFromBarcode(product.barcode);
   const facts = [
     stockLabel(product.availableForSale),
     product.size ? `Size ${product.size}` : undefined,
-    weight ? `Weight ${weight.label}` : undefined,
-    product.format ? `Format ${product.format}` : undefined,
-    `Condition ${CONDITION_LABEL}`,
-    `Brand ${BRAND_NAME}`,
-    gtin ? `GTIN ${gtin.value}` : undefined,
   ].filter((fact): fact is string => Boolean(fact));
 
   return (

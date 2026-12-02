@@ -23,14 +23,14 @@ export type AddToCartProduct = {
 
 function SubmitButton({
   label,
-  compact,
   disabled,
   pending,
+  onDark,
 }: {
   label: string;
-  compact: boolean;
   disabled: boolean;
   pending: boolean;
+  onDark: boolean;
 }) {
   return (
     <button
@@ -41,14 +41,14 @@ function SubmitButton({
         width: "100%",
         minHeight: 44,
         padding: "12px 16px",
-        border: "1px solid #32180d",
+        border: onDark ? "1px solid #fff4e8" : "1px solid #32180d",
         borderRadius: 5,
-        fontSize: 13,
+        fontSize: onDark ? 15 : 13,
         letterSpacing: 0,
-        whiteSpace: "nowrap",
-        background: pending ? "#6e594a" : "#32180d",
-        color: "#fff4e8",
-        opacity: disabled ? 0.75 : 1,
+        whiteSpace: onDark ? "normal" : "nowrap",
+        background: onDark ? "#fff4e8" : pending ? "#6e594a" : "#32180d",
+        color: onDark ? "#32180d" : "#fff4e8",
+        opacity: onDark ? 1 : disabled ? 0.75 : 1,
       }}
     >
       {pending ? "Adding..." : label}
@@ -65,6 +65,7 @@ function AddToCartForm({
   itemName,
   price,
   itemCategory,
+  onDark,
 }: {
   label: string;
   compact: boolean;
@@ -74,6 +75,7 @@ function AddToCartForm({
   itemName: string;
   price: string;
   itemCategory?: string;
+  onDark: boolean;
 }) {
   const { register, formProps, pending, selectedVariant, errors } =
     useProductForm();
@@ -81,8 +83,14 @@ function AddToCartForm({
   const [added, setAdded] = useState(false);
 
   const soldOut = selectedVariant?.availableForSale === false;
-  const errorMessage = errors.userErrors?.[0]?.message;
+  const errorMessage =
+    errors.userErrors?.[0]?.message || errors.networkErrors?.[0]?.message;
   const message = errorMessage ? errorMessage : added ? "Added to cart." : "";
+  const messageColor = onDark
+    ? "var(--cream)"
+    : errorMessage
+      ? "var(--terra-deep)"
+      : "var(--ink-2)";
 
   return (
     <form
@@ -153,20 +161,21 @@ function AddToCartForm({
           </div>
         ) : null}
         <SubmitButton
-          compact={compact}
           disabled={pending || soldOut}
           pending={pending}
+          onDark={onDark}
           label={soldOut ? "Sold out" : added ? "Added" : label}
         />
       </div>
       <p
+        role={errorMessage ? "alert" : undefined}
         aria-live="polite"
         style={{
           marginTop: compact ? 7 : 10,
           minHeight: compact ? 16 : 20,
-          fontSize: compact ? 11 : 12,
+          fontSize: onDark ? 14 : compact ? 11 : 12,
           lineHeight: 1.5,
-          color: errorMessage ? "var(--terra-deep)" : "var(--ink-2)",
+          color: messageColor,
         }}
       >
         {message}
@@ -177,11 +186,15 @@ function AddToCartForm({
           className="mono"
           style={{
             display: "inline-flex",
+            alignItems: "center",
             marginTop: 8,
-            fontSize: 10,
-            letterSpacing: "0.16em",
-            textTransform: "uppercase",
-            color: "var(--terra-deep)",
+            minHeight: onDark ? 44 : undefined,
+            fontSize: onDark ? 14 : 10,
+            letterSpacing: onDark ? 0 : "0.16em",
+            textTransform: onDark ? "none" : "uppercase",
+            textDecoration: "underline",
+            textUnderlineOffset: 3,
+            color: onDark ? "var(--cream)" : "var(--terra-deep)",
           }}
         >
           View cart
@@ -196,20 +209,24 @@ export function AddToCartButton({
   label = "Add to cart",
   compact = false,
   showQuantity = false,
+  tone = "light",
 }: {
   product: AddToCartProduct;
   label?: string;
   compact?: boolean;
   showQuantity?: boolean;
+  /** Cream primary on the dark homepage sample section. */
+  tone?: "light" | "dark";
 }) {
+  const onDark = tone === "dark";
   // No sellable variant — render an inert control instead of a broken form.
   if (!product.merchandiseId) {
     return (
       <div style={{ marginTop: compact ? 10 : 16 }}>
         <SubmitButton
-          compact={compact}
           disabled
           pending={false}
+          onDark={onDark}
           label="Sold out"
         />
       </div>
@@ -236,6 +253,7 @@ export function AddToCartButton({
         itemName={product.title}
         price={product.amount}
         itemCategory={product.gaCategory}
+        onDark={onDark}
       />
     </ProductProvider>
   );

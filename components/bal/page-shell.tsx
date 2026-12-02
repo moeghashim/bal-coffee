@@ -18,6 +18,7 @@ export function PageShell({
     <>
       <Nav />
       <main
+        className="bal-page-shell"
         style={{
           maxWidth: 760,
           margin: "0 auto",
@@ -38,7 +39,7 @@ export function PageShell({
           </p>
         )}
         <h1
-          className="serif"
+          className="serif bal-page-shell-title"
           style={{
             marginTop: 14,
             fontSize: "clamp(36px, 4.4vw, 56px)",

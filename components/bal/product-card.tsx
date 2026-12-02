@@ -9,6 +9,8 @@ type ProductCardProps = {
   horizontal?: boolean;
   showBrewLink?: boolean;
   summary?: string;
+  /** 2 on the shop page, where these cards sit directly under the h1. */
+  headingLevel?: 2 | 3;
 };
 
 export function ProductCard({
@@ -16,6 +18,7 @@ export function ProductCard({
   horizontal = false,
   showBrewLink = false,
   summary,
+  headingLevel = 3,
 }: ProductCardProps) {
   const localProduct = getProduct(product.slug);
   const displayName = localProduct?.name || product.name;
@@ -27,6 +30,7 @@ export function ProductCard({
   const multiple = (product.variants?.length ?? 0) > 1;
   const hasLongName = displayName.length > 34;
   const titleHeight = horizontal ? 60 : 58;
+  const TitleTag = headingLevel === 2 ? "h2" : "h3";
 
   return (
     <article
@@ -95,7 +99,7 @@ export function ProductCard({
           }}
         >
           <div style={{ minWidth: 0 }}>
-            <h3
+            <TitleTag
               className="serif"
               style={{
                 fontSize: horizontal ? 18 : 26,
@@ -120,7 +124,7 @@ export function ProductCard({
               >
                 {displayName}
               </a>
-            </h3>
+            </TitleTag>
             <p
               style={{
                 marginTop: 8,

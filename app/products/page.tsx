@@ -94,6 +94,7 @@ export default async function ProductsPage() {
                   key={product.slug}
                   product={product}
                   showBrewLink
+                  headingLevel={2}
                 />
               ))}
             </div>
