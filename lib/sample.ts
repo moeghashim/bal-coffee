@@ -48,6 +48,7 @@ export const SAMPLE_GRINDS: Readonly<Record<string, string>> = {
 
 export type SampleOffer = {
   merchandiseId: string;
+  productId?: string;
   blend: string;
   bagHandle: string;
   grind: string;
@@ -65,6 +66,7 @@ type SampleSourceVariant = {
 };
 
 type SampleSourceProduct = {
+  id?: string;
   handle: string;
   tags?: string[];
   variants: { nodes: SampleSourceVariant[] };
@@ -111,6 +113,7 @@ export function pickSampleOffer(
   if (!variant || !variant.availableForSale) return undefined;
   return {
     merchandiseId: variant.id,
+    productId: sample.id,
     blend,
     bagHandle,
     grind: SAMPLE_GRINDS[bagHandle] ?? "",

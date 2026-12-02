@@ -6,10 +6,12 @@ import {
   toProductInput,
   useProductForm,
 } from "lib/commerce/cart-client";
-import { toGaItem, trackEcommerce } from "lib/ga";
+import { shopifyGaItemId, toGaItem, trackEcommerce } from "lib/ga";
 
 export type AddToCartProduct = {
   merchandiseId?: string;
+  /** Shopify product GID, used with merchandiseId to build the GA4 item_id. */
+  productId?: string;
   handle: string;
   title: string;
   amount: string;
@@ -58,7 +60,8 @@ function AddToCartForm({
   label,
   compact,
   showQuantity,
-  itemId,
+  productId,
+  variantId,
   itemName,
   price,
   itemCategory,
@@ -67,7 +70,8 @@ function AddToCartForm({
   label: string;
   compact: boolean;
   showQuantity: boolean;
-  itemId: string;
+  productId?: string;
+  variantId: string;
   itemName: string;
   price: string;
   itemCategory?: string;
@@ -90,11 +94,13 @@ function AddToCartForm({
 
   return (
     <form
+      data-ga-item-id={shopifyGaItemId(productId, variantId)}
       {...formProps({
         afterSubmit: () => {
           setAdded(true);
           const item = toGaItem({
-            itemId,
+            productId,
+            variantId,
             itemName,
             price,
             quantity,
@@ -242,7 +248,8 @@ export function AddToCartButton({
         label={label}
         compact={compact}
         showQuantity={showQuantity}
-        itemId={product.merchandiseId}
+        productId={product.productId}
+        variantId={product.merchandiseId}
         itemName={product.title}
         price={product.amount}
         itemCategory={product.gaCategory}

@@ -143,7 +143,11 @@ test("GA4 tags sample cart lines with item_category sample", () => {
       merchandise: {
         id: "gid://shopify/ProductVariant/1",
         title: "DateSpresso",
-        product: { title: "BAL Coffee Sample, 20g", handle: "sample" },
+        product: {
+          id: "gid://shopify/Product/10",
+          title: "BAL Coffee Sample, 20g",
+          handle: "sample",
+        },
       },
       cost: { amountPerQuantity: { amount: "0.0" } },
     },
@@ -152,13 +156,19 @@ test("GA4 tags sample cart lines with item_category sample", () => {
       merchandise: {
         id: "gid://shopify/ProductVariant/2",
         title: "12oz",
-        product: { title: "GrounDate", handle: "groundate" },
+        product: {
+          id: "gid://shopify/Product/20",
+          title: "GrounDate",
+          handle: "groundate",
+        },
       },
       cost: { amountPerQuantity: { amount: "26.99" } },
     },
   ]);
+  assert.equal(items[0]?.item_id, "shopify_US_10_1");
   assert.equal(items[0]?.item_category, "sample");
   assert.equal(items[0]?.price, 0);
+  assert.equal(items[1]?.item_id, "shopify_US_20_2");
   assert.equal(items[1]?.item_category, undefined);
 });
 

@@ -13,6 +13,16 @@
  * `checkout_click` with the same item, value, and currency fields and then
  * lets the anchor navigate so gtag can decorate the href. This module does
  * not change Shopify or the GA4 domain list.
+ *
+ * item_id uses the Shopify Google channel form
+ * `shopify_US_{productId}_{variantId}` so storefront events join checkout
+ * begin_checkout / purchase in GA4 item reports.
+ *
+ * Consent Mode v2 defaults are set in the bootstrap, before `js` and `config`:
+ * granted everywhere except EEA, UK, and Switzerland, where the default is
+ * denied until the Shopify Customer Privacy banner reports a choice. That
+ * keeps US measurement working without a banner, and avoids firing Ads or
+ * Analytics cookies in regions that require consent first.
  */
 
 import { SAMPLE_GA_CATEGORY, isSampleCartLine } from "./sample";
@@ -20,6 +30,47 @@ import { SAMPLE_GA_CATEGORY, isSampleCartLine } from "./sample";
 export const GA_CURRENCY = "USD" as const;
 
 const MEASUREMENT_ID = /^G-[A-Z0-9]+$/i;
+const SHOPIFY_GA_ITEM_ID = /^shopify_US_\d+_\d+$/;
+
+/** ISO regions where a consent banner is required before advertising cookies. */
+export const CONSENT_DENIED_REGIONS = [
+  "AT",
+  "BE",
+  "BG",
+  "HR",
+  "CY",
+  "CZ",
+  "DK",
+  "EE",
+  "FI",
+  "FR",
+  "DE",
+  "GR",
+  "HU",
+  "IE",
+  "IT",
+  "LV",
+  "LT",
+  "LU",
+  "MT",
+  "NL",
+  "PL",
+  "PT",
+  "RO",
+  "SK",
+  "SI",
+  "ES",
+  "SE",
+  "IS",
+  "LI",
+  "NO",
+  "GB",
+  "CH",
+] as const;
+
+export const CONSENT_WAIT_FOR_UPDATE_MS = 500;
+
+const BEACON_EVENTS = new Set(["add_to_cart", "checkout_click"]);
 
 export type GaItem = {
   item_id: string;
@@ -42,6 +93,15 @@ export type GaEcommerceEvent =
   | "add_to_cart"
   | "view_cart"
   | "checkout_click";
+
+export type GaConsentState = "granted" | "denied";
+
+export type GaConsentSettings = {
+  ad_storage: GaConsentState;
+  ad_user_data: GaConsentState;
+  ad_personalization: GaConsentState;
+  analytics_storage: GaConsentState;
+};
 
 const GA_CONFIG_FLAG = "__balGaConfigured";
 
@@ -77,14 +137,44 @@ export function gaMeasurementId(): string | undefined {
   return raw;
 }
 
+/** Trailing numeric id from a Shopify GID or a bare numeric string. */
+export function shopifyGidNumber(gidOrId?: string | null): string | undefined {
+  if (!gidOrId) return undefined;
+  const match = gidOrId.trim().match(/(\d+)$/);
+  if (!match?.[1] || match[1] === "0") return undefined;
+  return match[1];
+}
+
+/**
+ * GA4 / Google Shopping item id used by the Shopify Google & YouTube pixel
+ * on checkout: shopify_US_{productId}_{variantId}.
+ */
+export function shopifyGaItemId(
+  productId?: string | null,
+  variantId?: string | null,
+): string | undefined {
+  const product = shopifyGidNumber(productId);
+  const variant = shopifyGidNumber(variantId);
+  if (!product || !variant) return undefined;
+  return `shopify_US_${product}_${variant}`;
+}
+
+export function isShopifyGaItemId(value?: string | null): boolean {
+  return Boolean(value && SHOPIFY_GA_ITEM_ID.test(value.trim()));
+}
+
 export function toGaItem(input: {
   itemId?: string | null;
+  productId?: string | null;
+  variantId?: string | null;
   itemName?: string | null;
   price?: number | string | null;
   quantity?: number | null;
   itemCategory?: string | null;
 }): GaItem | null {
-  const itemId = input.itemId?.trim();
+  const itemId =
+    shopifyGaItemId(input.productId, input.variantId ?? input.itemId) ??
+    (isShopifyGaItemId(input.itemId) ? input.itemId?.trim() : undefined);
   const itemName = input.itemName?.trim();
   if (!itemId || !itemName) return null;
   const itemCategory = input.itemCategory?.trim();
@@ -114,7 +204,8 @@ export function cartLinesToGaItems(lines: readonly GaCartLine[]): GaItem[] {
   const items: GaItem[] = [];
   for (const line of lines) {
     const item = toGaItem({
-      itemId: line.merchandise?.id || line.merchandise?.product?.id,
+      productId: line.merchandise?.product?.id,
+      variantId: line.merchandise?.id,
       itemName: line.merchandise?.product?.title || line.merchandise?.title,
       price: line.cost?.amountPerQuantity?.amount,
       quantity: line.quantity,
@@ -139,10 +230,29 @@ export function shouldShowAnalyticsNote(policyHtml: string | null): boolean {
   return !textMentionsAnalyticsOrCookies(policyHtml);
 }
 
+export function defaultGrantedConsent(): GaConsentSettings {
+  return {
+    ad_storage: "granted",
+    ad_user_data: "granted",
+    ad_personalization: "granted",
+    analytics_storage: "granted",
+  };
+}
+
+export function defaultDeniedConsent(): GaConsentSettings {
+  return {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+  };
+}
+
 /**
  * Inline bootstrap for the document head. Runs during HTML parse, before React
- * effects, and queues `js` then `config` once. gtag.js drops ecommerce events
- * that sit ahead of `config` in dataLayer, which is how view_item was lost.
+ * effects, and queues Consent Mode defaults, then `js` and `config` once.
+ * gtag.js drops ecommerce events that sit ahead of `config` in dataLayer,
+ * which is how view_item was lost.
  */
 export function gtagBootstrapSource(measurementId: string): string {
   if (!MEASUREMENT_ID.test(measurementId)) {
@@ -153,11 +263,64 @@ export function gtagBootstrapSource(measurementId: string): string {
     "window.dataLayer=window.dataLayer||[];" +
     "window.gtag=window.gtag||function gtag(){window.dataLayer.push(arguments);};" +
     `if(window.${GA_CONFIG_FLAG}!==${id}){` +
+    consentDefaultCommands() +
     "window.gtag('js',new Date());" +
     `window.gtag('config',${id});` +
     `window.${GA_CONFIG_FLAG}=${id};` +
     "}"
   );
+}
+
+function consentDefaultCommands(): string {
+  const granted = JSON.stringify(defaultGrantedConsent());
+  const denied = JSON.stringify({
+    ...defaultDeniedConsent(),
+    wait_for_update: CONSENT_WAIT_FOR_UPDATE_MS,
+    region: [...CONSENT_DENIED_REGIONS],
+  });
+  return (
+    `window.gtag('consent','default',${granted});` +
+    `window.gtag('consent','default',${denied});`
+  );
+}
+
+export function shopifyConsentToGtag(input: {
+  analytics?: unknown;
+  marketing?: unknown;
+  saleOfData?: unknown;
+}): GaConsentSettings {
+  const analytics = isGrantedConsent(input.analytics) ? "granted" : "denied";
+  const marketing = isGrantedConsent(input.marketing);
+  const saleDenied = isDeniedConsent(input.saleOfData);
+  const ads = marketing ? "granted" : "denied";
+  const adsData = marketing && !saleDenied ? "granted" : "denied";
+  return {
+    ad_storage: ads,
+    ad_user_data: adsData,
+    ad_personalization: adsData,
+    analytics_storage: analytics,
+  };
+}
+
+export function isGrantedConsent(value: unknown): boolean {
+  return (
+    value === true || value === "true" || value === "yes" || value === "granted"
+  );
+}
+
+export function isDeniedConsent(value: unknown): boolean {
+  return (
+    value === false || value === "false" || value === "no" || value === "denied"
+  );
+}
+
+export function hasConsentDecision(value: unknown): boolean {
+  return isGrantedConsent(value) || isDeniedConsent(value);
+}
+
+/** Queue a consent update. Returns false when the tag is disabled. */
+export function updateGtagConsent(settings: GaConsentSettings): boolean {
+  return sendGtag("consent", "update", settings);
 }
 
 /** Queue a GA4 ecommerce event. Returns false when the tag is disabled. */
@@ -168,11 +331,11 @@ export function trackEcommerce(
   if (!gaMeasurementId()) return false;
   if (eventName !== "view_cart" && items.length === 0) return false;
   const params = ecommerceParams(items);
-  if (eventName !== "checkout_click") {
+  if (!BEACON_EVENTS.has(eventName)) {
     return sendGtag("event", eventName, params);
   }
-  // Beacon so the hit can leave with the checkout navigation. The caller must
-  // not cancel that navigation.
+  // Beacon so the hit can leave with a navigation (checkout) or a quick move
+  // to the cart page after add_to_cart. The caller must not cancel navigation.
   return sendGtag("event", eventName, {
     ...params,
     transport_type: "beacon",
@@ -194,8 +357,8 @@ export function trackCheckoutClick(items: GaItem[]): boolean {
 function sendGtag(...args: unknown[]): boolean {
   const gtag = ensureGtag();
   if (!gtag) return false;
-  // Config first. An event already in the queue when gtag.js starts is never
-  // delivered, even if `config` is pushed later by the tag snippet.
+  // Consent defaults, then config. An event already in the queue when gtag.js
+  // starts is never delivered, even if `config` is pushed later by the snippet.
   ensureGaConfig(gtag);
   gtag(...args);
   return true;
@@ -219,7 +382,16 @@ function ensureGaConfig(gtag: (...args: unknown[]) => void) {
   if (!id || typeof window === "undefined") return;
   const gtagWindow = window as GtagWindow;
   if (gtagWindow[GA_CONFIG_FLAG] === id) return;
-  if (!dataLayerHasConfig(gtagWindow.dataLayer ?? [], id)) {
+  const dataLayer = gtagWindow.dataLayer ?? [];
+  if (!dataLayerHasConsentDefault(dataLayer)) {
+    gtag("consent", "default", defaultGrantedConsent());
+    gtag("consent", "default", {
+      ...defaultDeniedConsent(),
+      wait_for_update: CONSENT_WAIT_FOR_UPDATE_MS,
+      region: [...CONSENT_DENIED_REGIONS],
+    });
+  }
+  if (!dataLayerHasConfig(dataLayer, id)) {
     gtag("js", new Date());
     gtag("config", id);
   }
@@ -230,6 +402,13 @@ function dataLayerHasConfig(dataLayer: unknown[], measurementId: string) {
   return dataLayer.some((entry) => {
     const command = entry as { 0?: unknown; 1?: unknown };
     return command[0] === "config" && command[1] === measurementId;
+  });
+}
+
+function dataLayerHasConsentDefault(dataLayer: unknown[]) {
+  return dataLayer.some((entry) => {
+    const command = entry as { 0?: unknown; 1?: unknown };
+    return command[0] === "consent" && command[1] === "default";
   });
 }
 

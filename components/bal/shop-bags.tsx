@@ -55,6 +55,7 @@ export async function ShopBags() {
                 {taste ? <p className="bal-shop-card-taste">{taste}</p> : null}
                 <AddToCartButton
                   product={{
+                    productId: product.productId,
                     merchandiseId: product.merchandiseId,
                     handle: product.shopifyHandle,
                     title: product.name,

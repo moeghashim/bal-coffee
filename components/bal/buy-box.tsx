@@ -70,6 +70,7 @@ export function BuyBox({
       <AddToCartButton
         key={selected?.id || product.merchandiseId || "unavailable"}
         product={{
+          productId: product.productId,
           merchandiseId: selected?.id || product.merchandiseId,
           handle: product.shopifyHandle,
           title: product.name,

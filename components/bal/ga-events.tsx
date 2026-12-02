@@ -10,25 +10,28 @@ import {
 } from "lib/ga";
 
 export function GaViewItem({
-  itemId,
+  productId,
+  variantId,
   itemName,
   price,
 }: {
-  itemId?: string;
+  productId?: string;
+  variantId?: string;
   itemName: string;
   price?: number;
 }) {
   useEffect(() => {
     if (!gaMeasurementId()) return;
     const item = toGaItem({
-      itemId,
+      productId,
+      variantId,
       itemName,
       price,
       quantity: 1,
     });
     if (!item) return;
     trackEcommerce("view_item", [item]);
-  }, [itemId, itemName, price]);
+  }, [productId, variantId, itemName, price]);
 
   return null;
 }
