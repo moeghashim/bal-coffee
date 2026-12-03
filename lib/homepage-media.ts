@@ -32,10 +32,10 @@ export const bagCardPhotos: Record<
 };
 
 export const samplePhoto = {
-  src: "/homepage/sample-pour.jpg",
-  alt: "GrounDate date seed coffee poured over ice, with the bag and dates beside the cup",
-  width: 2000,
-  height: 1333,
+  src: "/sample/sample-packs-group.jpg",
+  alt: "BAL Coffee 20g DateSpresso, GrounDate, and Eastern Brew sample packs",
+  width: 3000,
+  height: 2000,
 } as const;
 
 export const processPhoto = {

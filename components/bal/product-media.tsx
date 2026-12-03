@@ -3,6 +3,7 @@ import { ProductVisual } from "components/bal/product-visual";
 import { bagCardPhotos } from "lib/homepage-media";
 import { shopifyImageUrl, shopifyLayoutSize } from "lib/images";
 import { productImageAlt, type Product } from "lib/products";
+import { samplePackPhotoFor } from "lib/sample-media";
 import type { ShopifyImage } from "lib/shopify";
 
 type ProductMediaProps = {
@@ -29,7 +30,20 @@ export function ProductMedia({
   sizes,
   targetWidth,
 }: ProductMediaProps) {
-  const pack = !image ? bagCardPhotos[product.slug] : undefined;
+  // Sample lines must never fall back to the 12 oz bag card photos, even when
+  // their slug points at the matching bag (used only as a product-page link).
+  const samplePack =
+    !image && product.category === "sample"
+      ? samplePackPhotoFor({
+          bagSlug: product.slug,
+          bagHandle: product.shopifyHandle,
+        })
+      : undefined;
+  const pack =
+    samplePack ??
+    (!image && product.category !== "sample"
+      ? bagCardPhotos[product.slug]
+      : undefined);
   if (pack) {
     return (
       <Image

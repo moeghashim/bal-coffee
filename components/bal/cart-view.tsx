@@ -26,6 +26,7 @@ import {
   cartHasSample,
   isSampleCartLine,
 } from "lib/sample";
+import { samplePackAsShopifyImage, samplePackPhotoFor } from "lib/sample-media";
 import type { ShopifyImage } from "lib/shopify";
 
 type Money = { amount: string; currencyCode: string };
@@ -38,16 +39,42 @@ function displayProductForSampleLine(line: CartLine): Product {
   const bagHandle = bagHandleForBlend(blend) ?? "";
   const bag = getProductByShopifyHandle(bagHandle);
   const grind = SAMPLE_GRINDS[bagHandle];
-  const base = displayProductForLine(line, false);
+  const shopifyImage = lineImage(line);
+  const pack = samplePackPhotoFor({
+    bagSlug: bag?.slug,
+    bagHandle,
+    blend,
+  });
+  const images = shopifyImage
+    ? [shopifyImage]
+    : pack
+      ? [samplePackAsShopifyImage(pack)]
+      : undefined;
+
   return {
-    ...(bag ?? base),
     name: blend ? `20g sample: ${blend}` : "20g sample",
+    // Link to the full bag; the sample has no product page.
+    slug: bag?.slug ?? "",
+    shopifyHandle: line.merchandise?.product?.handle ?? "sample",
     type: grind
       ? `20g, one cup. Same date seeds, ${grind}.`
       : "20g, enough for one cup",
+    category: "sample",
+    badge: "",
+    blurb: "",
+    price: "$0",
+    description: "",
     notes: [SAMPLE_SHIPPING_NOTE],
-    // Link to the full bag; the sample has no product page.
-    slug: bag?.slug ?? "",
+    details: [],
+    benefits: [],
+    ingredients: "",
+    nutrition: [],
+    brewSteps: [],
+    kind: "bag-dark",
+    accent: "#351c10",
+    size: "20 g",
+    images,
+    missingImage: !images,
   };
 }
 
