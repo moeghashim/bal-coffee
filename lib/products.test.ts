@@ -58,3 +58,15 @@ test("a missing photo falls back to a bag description for that grind", () => {
     "Honey latte café drink",
   );
 });
+
+test("a sample line does not inherit the bag photo alt even when it links to the bag", () => {
+  const sample = {
+    name: "20g sample: DateSpresso",
+    slug: "datespresso",
+    category: "sample" as const,
+    type: "20g, enough for one cup",
+  };
+  assert.equal(productImageAlt(sample), "20g sample: DateSpresso sample pack");
+  assert.doesNotMatch(productImageAlt(sample), /bag of roasted date seeds/i);
+  assert.doesNotMatch(productImageAlt(sample), /12\s*oz/i);
+});
