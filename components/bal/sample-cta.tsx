@@ -6,6 +6,7 @@ import { useCart, useCartForm } from "lib/commerce/cart-client";
 import { toGaItem, trackEcommerce, type GaItem } from "lib/ga";
 import {
   SAMPLE_GA_CATEGORY,
+  SAMPLE_LIMIT_NOTE,
   SAMPLE_TERMS,
   sampleVariantIdsInCart,
   type SampleOffer,
@@ -423,7 +424,7 @@ export function SamplePicker({ offers }: { offers: SampleOffer[] }) {
       {allInCart ? (
         <InCartNote
           tone="dark"
-          text="All the samples are in your cart. One of each per order."
+          text={`All the samples are in your cart. ${SAMPLE_LIMIT_NOTE}`}
         />
       ) : inCart.has(selected.merchandiseId) ? (
         <InCartNote

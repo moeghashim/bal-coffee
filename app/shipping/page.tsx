@@ -48,7 +48,7 @@ export default function ShippingPage() {
         Each sample is 20g, enough for one cup, and is $0. You pay the shipping.
         Samples ship by USPS Ground Advantage at the rate shown at checkout,
         separately from any bags in the same order, with their own shipping
-        charge. You can order one sample of each blend per order.
+        charge. Samples are limited to one of each blend per customer.
       </p>
       <h2
         className="serif"

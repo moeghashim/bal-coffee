@@ -19,6 +19,7 @@ import {
 import { formatPrice } from "lib/commerce/money";
 import { getProductByShopifyHandle, type Product } from "lib/products";
 import {
+  SAMPLE_LIMIT_NOTE,
   SAMPLE_LIMIT_PER_BLEND,
   SAMPLE_GRINDS,
   bagHandleForBlend,
@@ -283,7 +284,7 @@ function CartLineRow({ line }: { line: CartLine }) {
           <span
             style={{ display: "block", fontSize: 11, color: "var(--ink-2)" }}
           >
-            One of each per order
+            One per customer
           </span>
           {line.quantity > SAMPLE_LIMIT_PER_BLEND ? (
             <button
@@ -526,8 +527,7 @@ function OrderSummary() {
               color: "var(--terra-deep)",
             }}
           >
-            One sample of each blend per order. Remove the extra sample to check
-            out.
+            {SAMPLE_LIMIT_NOTE} Remove the extra sample to check out.
           </p>
         ) : null}
         <div
