@@ -32,7 +32,7 @@ export const facts = [
 ] as const;
 
 export const intro =
-  "Date seed coffee is a coffee-style drink made by roasting and grinding the seed inside a date, also called the date pit. There are no coffee beans in it, so it is naturally caffeine-free. BAL roasts 100% date seeds in small batches and grinds them three ways, for espresso, for drip and French press, and for a Turkish-style cezve.";
+  "Buy date seed coffee, also called date pit coffee, from BAL. It is a coffee-style drink made by roasting and grinding the seed inside a date. There are no coffee beans in it, so it is naturally caffeine-free. BAL roasts 100% date seeds in small batches and grinds them three ways, for espresso, for drip and French press, and for a Turkish-style cezve. Three 12 oz bags, $26.99 each, shipped across the US.";
 
 export const whatIs = [
   "Every date has one long, hard seed at its center. Most get thrown away. Roast that seed, grind it, and brew it like coffee, and you get a warm, dark cup with a roasted aroma. That cup is date seed coffee, also known as date pit coffee.",
@@ -71,12 +71,25 @@ export const whereToBuy = [
     "; you pay shipping only.",
   ],
   [
-    "If you'd rather roast date seeds yourself, see ",
+    "Making it yourself instead? See ",
+    {
+      href: "/how-to-make-date-seed-coffee",
+      label: "how to make coffee from date seeds",
+    },
+    ", including ",
     {
       href: "/how-to-make-date-seed-coffee#roast-date-seeds-at-home",
       label: "how to roast date seeds",
     },
     " at home.",
+  ],
+  [
+    "Buying for someone else? The ",
+    {
+      href: "/caffeine-free-coffee-gift-guide",
+      label: "gift guide for decaf coffee lovers",
+    },
+    " picks a bag by how they brew.",
   ],
 ] as const;
 

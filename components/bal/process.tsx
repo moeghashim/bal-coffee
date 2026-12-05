@@ -209,7 +209,7 @@ export function Process() {
               How date seed coffee is made
             </h2>
             <div className="bal-process-links">
-              <a href="/date-seed-coffee">What is date seed coffee?</a>
+              <a href="/date-seed-coffee">Buy date seed coffee</a>
               <a href="/how-to-make-date-seed-coffee">How to make it</a>
               <a href="/date-seed-coffee-vs-coffee">
                 Date seed coffee vs coffee

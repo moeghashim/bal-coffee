@@ -13,7 +13,7 @@ const linkColumns: {
       { label: "GrounDate", href: "/products/groundate" },
       { label: "Eastern Brew", href: "/products/eastern-brew" },
       { label: "All Products", href: "/products" },
-      { label: "What is date seed coffee?", href: "/date-seed-coffee" },
+      { label: "Buy date seed coffee", href: "/date-seed-coffee" },
       {
         label: "How to make date seed coffee",
         href: "/how-to-make-date-seed-coffee",

@@ -267,7 +267,7 @@ function StoryBand() {
               href="/date-seed-coffee"
               style={{ color: "var(--ink)", fontSize: 14 }}
             >
-              What date seed coffee is, including date pit coffee →
+              Date seed coffee (date pit coffee): what it is and where to buy →
             </a>
             <a
               href="/how-to-make-date-seed-coffee"
@@ -686,11 +686,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     how to make date seed coffee
                   </a>
                   . The drink itself, including why date pit coffee is the same
-                  thing, is on{" "}
+                  thing, is covered on the{" "}
                   <a href="/date-seed-coffee" style={{ color: "var(--ink)" }}>
-                    the date seed coffee guide
-                  </a>
-                  .
+                    date seed coffee
+                  </a>{" "}
+                  page.
                   {product.slug === "datespresso" ? (
                     <>
                       {" "}

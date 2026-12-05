@@ -11,7 +11,8 @@ export function Hero() {
             Roasted date seed coffee, naturally caffeine-free
           </h1>
           <p className="bal-hero-lead">
-            100% date seeds. Brew it morning or night.
+            100% date seeds. Brew it morning or night. New here? Read about{" "}
+            <a href="/date-seed-coffee">date seed coffee</a>.
           </p>
           <p className="bal-hero-meta">
             12 oz bags, $26.99. US shipping: $9.99 for one bag, $12.99 for 2 or
