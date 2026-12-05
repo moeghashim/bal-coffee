@@ -36,7 +36,9 @@ test("products page lists the live catalog", async ({ page }) => {
     page.getByRole("heading", { name: "Shop date seed coffee", level: 1 }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "what date seed coffee is" }),
+    page.getByRole("link", {
+      name: "about date seed coffee, also called date pit coffee,",
+    }),
   ).toHaveAttribute("href", "/date-seed-coffee");
   for (const name of productNames) {
     await expect(page.getByText(name, { exact: false }).first()).toBeVisible();

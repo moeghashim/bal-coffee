@@ -169,18 +169,18 @@ test("date seed coffee landing page is indexable", async ({
   const response = await page.goto("/date-seed-coffee");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "Buy Date Seed Coffee (Date Pit Coffee), Caffeine-Free | BAL",
+    "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Buy roasted date seed coffee online: 100% date seeds, naturally caffeine-free and acid-free. 12 oz bags, $26.99, espresso to Turkish-style. Ships across the US.",
+    "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     /\/date-seed-coffee$/,
   );
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Date seed coffee: a caffeine-free cup roasted from date seeds",
+    "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
   );
   await expect(
     page.getByRole("link", { name: "DateSpresso, for espresso" }).first(),
@@ -253,10 +253,10 @@ test("how-to page answers roasting at home and links out to sources", async ({
   const response = await page.goto("/how-to-make-date-seed-coffee");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "How to Make Date Seed Coffee: Roast Pits or Brew a Bag | BAL",
+    "How to Make Coffee from Date Seeds: Roast or Brew | BAL",
   );
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "How to make date seed coffee, step by step",
+    "How to make coffee from date seeds, step by step",
   );
   await expect(
     page.getByRole("heading", {
@@ -358,18 +358,18 @@ test("gift guide is indexable and uses approved shipping copy", async ({
   const response = await page.goto("/caffeine-free-coffee-gift-guide");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+    "Gifts for Decaf Coffee Lovers: Caffeine-Free Guide | BAL",
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+    "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     /\/caffeine-free-coffee-gift-guide$/,
   );
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+    "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
   );
   await expect(
     page

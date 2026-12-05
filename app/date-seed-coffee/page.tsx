@@ -348,7 +348,7 @@ export default async function DateSeedCoffeePage() {
             </a>
             . Brewing steps for each bag are in{" "}
             <a href="/how-to-make-date-seed-coffee" style={linkStyle}>
-              how to make date seed coffee
+              how to make coffee from date seeds
             </a>
             .
           </p>
@@ -443,16 +443,12 @@ export default async function DateSeedCoffeePage() {
           <p style={{ marginTop: 18 }}>{chooseNote}</p>
         </Prose>
 
-        <Prose
-          title="How to make date seed coffee"
-          wide
-          headingId="brew-heading"
-        >
+        <Prose title="Brew your bag at home" wide headingId="brew-heading">
           <p>{brewIntro}</p>
           <p style={{ marginTop: 16 }}>
-            Step-by-step instructions for each method are in the{" "}
+            Step-by-step instructions for each method are in{" "}
             <a href="/how-to-make-date-seed-coffee" style={linkStyle}>
-              brewing guide
+              how to make coffee from date seeds
             </a>
             .
           </p>

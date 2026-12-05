@@ -58,7 +58,7 @@ test("homepage renders with nav and hero", async ({ page }) => {
     }),
   ).toHaveCount(0);
   await expect(
-    page.getByRole("link", { name: "What is date seed coffee?" }).first(),
+    page.getByRole("link", { name: "Buy date seed coffee" }).first(),
   ).toHaveAttribute("href", "/date-seed-coffee");
   await expect(page.getByRole("link", { name: "Shop" }).first()).toBeVisible();
   await expect(
