@@ -14,7 +14,11 @@ export { productJsonLd } from "./product-json-ld";
 
 /**
  * One primary intent per URL so the pages do not compete for the same query.
- * /date-seed-coffee owns "date seed coffee". /coffee-alternatives owns the
+ * /date-seed-coffee owns "date seed coffee", "date pit coffee" and buying
+ * intent. /how-to-make-date-seed-coffee owns recipe and how-to intent (make
+ * coffee from date seeds, roast date seeds) and links to the buy page with the
+ * "date seed coffee" anchor. /date-seed-coffee-vs-coffee owns the comparison
+ * with regular coffee and decaf. /coffee-alternatives owns the
  * comparison of caffeine-free coffee alternatives. The homepage is the brand
  * page. /products is the shop page. /faq is support. Each coffee title starts
  * with DateSpresso, GrounDate, or Eastern Brew and then names the brew method.
@@ -32,28 +36,28 @@ export const pageSeo = {
     primary: "date seed coffee",
     intent:
       "The where-to-buy page for date seed coffee in the US: the three bags, price, shipping, and the sample, plus what the drink is.",
-    title: "Buy Date Seed Coffee (Date Pit Coffee), Caffeine-Free | BAL",
+    title: "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
     description:
-      "Buy roasted date seed coffee online: 100% date seeds, naturally caffeine-free and acid-free. 12 oz bags, $26.99, espresso to Turkish-style. Ships across the US.",
-    h1: "Date seed coffee: a caffeine-free cup roasted from date seeds",
+      "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
+    h1: "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
   },
   dateSeedCoffeeVsCoffee: {
     primary: "date seed coffee vs coffee",
     intent:
       "Compare date seed coffee with regular coffee and decaf, then send readers back to the explainer and the bags.",
-    title: "Decaf vs Caffeine-Free: Date Seed Coffee vs Coffee",
+    title: "Decaf vs Caffeine-Free: Date Seed vs Regular Coffee | BAL",
     description:
       "Decaf vs caffeine-free: decaf starts with coffee beans. Date seed coffee never had caffeine. Compare taste, acidity, and how each one is brewed.",
-    h1: "Date seed coffee vs regular coffee: what's actually different",
+    h1: "Date seed vs regular coffee: what's actually different",
   },
   howToMakeDateSeedCoffee: {
-    primary: "how to make date seed coffee",
+    primary: "how to make coffee from date seeds",
     intent:
-      "Two ways to make date seed coffee: roast date pits at home from published recipes, or brew a bag. Amounts that are not printed on the bag stay as adjust to taste. BAL's own roast settings are not disclosed.",
-    title: "How to Make Date Seed Coffee: Roast Pits or Brew a Bag | BAL",
+      "Two ways to make coffee from date seeds: roast date pits at home from published recipes, or brew a bag. Amounts that are not printed on the bag stay as adjust to taste. BAL's own roast settings are not disclosed.",
+    title: "How to Make Coffee from Date Seeds: Roast or Brew | BAL",
     description:
-      "Make date seed coffee at home two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
-    h1: "How to make date seed coffee, step by step",
+      "Make coffee from date seeds two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
+    h1: "How to make coffee from date seeds, step by step",
   },
   caffeineFreeLatte: {
     primary: "caffeine-free latte",
@@ -65,13 +69,13 @@ export const pageSeo = {
     h1: "How to make a caffeine-free latte at home",
   },
   giftGuide: {
-    primary: "caffeine-free gift for coffee lovers",
+    primary: "gifts for decaf coffee lovers",
     intent:
-      "Help shoppers pick a caffeine-free date seed coffee gift by how the person brews.",
-    title: "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+      "Help shoppers pick a caffeine-free date seed coffee gift (decaf coffee gifts, gifts for decaf coffee lovers) by how the person brews.",
+    title: "Gifts for Decaf Coffee Lovers: Caffeine-Free Guide | BAL",
     description:
-      "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
-    h1: "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+      "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
+    h1: "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
   },
   coffeeAlternatives: {
     primary: "caffeine-free coffee alternatives",
