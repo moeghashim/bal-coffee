@@ -24,7 +24,7 @@ Three 12 oz bags, $26.99 each. Every bag is 100% date seeds, acid-free, naturall
 - [DateSpresso](${LLMS_ORIGIN}/products/datespresso): $26.99 · 12 oz · ground for espresso machines and lattes
 - [GrounDate](${LLMS_ORIGIN}/products/groundate): $26.99 · 12 oz · ground for drip, French press, pour-over, and cold brew
 - [Eastern Brew](${LLMS_ORIGIN}/products/eastern-brew): $26.99 · 12 oz · a fine grind for Turkish-style coffee in a cezve or dallah
-- [Free 20g sample](${LLMS_ORIGIN}/#sample): a 20g sample of each blend is $0; you pay shipping. One of each blend per order.
+- [Free 20g sample](${LLMS_ORIGIN}/#sample): a 20g sample of each blend is $0; you pay shipping. One sample of each blend per customer.
 - [Shop all three bags](${LLMS_ORIGIN}/products)
 
 ## Guides
