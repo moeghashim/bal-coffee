@@ -27,8 +27,8 @@ const forbidden =
   /\borganic\b|free shipping|best seller|prebiotic|digestion|\bdigest\b|\bgut\b|pregnan|blood sugar|antioxidant|\bvegan\b|weight loss|cholesterol|reflux|\breviews?\b|\[CONFIRM\]|1-2 tsp|1 to 2 teaspoons?|18 to 20 grams|6 oz|\$\d/i;
 
 const titles = [
-  ["Decaf vs Caffeine-Free: Date Seed Coffee vs Coffee", 50],
-  ["How to Make Date Seed Coffee: Roast Pits or Brew a Bag | BAL", 60],
+  ["Decaf vs Caffeine-Free: Date Seed vs Regular Coffee | BAL", 57],
+  ["How to Make Coffee from Date Seeds: Roast or Brew | BAL", 55],
   ["Caffeine-Free Latte at Home: Hot, Iced, No Machine | BAL", 56],
 ] as const;
 
@@ -38,8 +38,8 @@ const descriptions = [
     144,
   ],
   [
-    "Make date seed coffee at home two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
-    151,
+    "Make coffee from date seeds two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
+    149,
   ],
   [
     "Make a caffeine-free latte at home, hot or iced, with DateSpresso. No coffee beans and no caffeine. No espresso machine? A GrounDate option is included.",
@@ -212,7 +212,7 @@ test("FAQ JSON-LD matches the visible FAQ copy", () => {
 test("HowTo JSON-LD matches the visible brew and latte steps", () => {
   const pages = [
     {
-      name: "How to make date seed coffee, step by step",
+      name: "How to make coffee from date seeds, step by step",
       description: descriptions[1][0],
       path: howTo.path,
       sections: howTo.methodSections,
@@ -272,7 +272,7 @@ test("HowTo JSON-LD matches the visible brew and latte steps", () => {
 
 test("comparison page schema is article, webpage, breadcrumb, and FAQ", () => {
   const page = {
-    name: "Date seed coffee vs regular coffee: what's actually different",
+    name: "Date seed vs regular coffee: what's actually different",
     description: descriptions[0][0],
     path: vs.path,
   };
@@ -361,18 +361,18 @@ test("page files render the same copy the schema is built from", () => {
 
 test("gift guide titles and meta stay within the snippet limits", () => {
   const seoSource = read("./seo.ts");
-  const title = "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL";
+  const title = "Gifts for Decaf Coffee Lovers: Caffeine-Free Guide | BAL";
   const description =
-    "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.";
-  assert.equal(title.length, 55);
+    "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.";
+  assert.equal(title.length, 56);
   assert.equal(title.length <= 60, true);
-  assert.equal(description.length, 154);
+  assert.equal(description.length, 160);
   assert.equal(description.length <= 160, true);
   assert.equal(seoSource.includes(title), true);
   assert.equal(seoSource.includes(description), true);
   assert.equal(
     seoSource.includes(
-      "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+      "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
     ),
     true,
   );
@@ -410,9 +410,9 @@ test("gift guide copy uses the approved contact and shipping wording", () => {
 
 test("gift guide schema is article, webpage, breadcrumb, and FAQ", () => {
   const page = {
-    name: "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+    name: "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
     description:
-      "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+      "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
     path: gift.path,
   };
   const webpage = webPageJsonLd(url, {

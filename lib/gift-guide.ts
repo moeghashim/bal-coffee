@@ -25,8 +25,11 @@ export const SHIPPING_RATES =
 
 export const PUBLIC_EMAIL = "info@balcoffee.com";
 
-export const intro =
-  "Shopping for someone who loves the ritual of coffee but skips caffeine? Date seed coffee makes a thoughtful gift. It's brewed like coffee, from roasted date seeds instead of coffee beans, so it's naturally caffeine-free. BAL roasts 100% date seeds in small batches and grinds them three ways: for an espresso machine, for drip and French press, and for a Turkish-style cup. Each 12 oz bag is $26.99 and ships from Houston to addresses across the US.";
+export const intro: RichText = [
+  "Looking for gifts for a decaf coffee lover, or anyone who loves the ritual of coffee but skips caffeine? ",
+  { href: "/date-seed-coffee", label: "Date seed coffee" },
+  " makes a thoughtful gift. It's brewed like coffee, from roasted date seeds instead of coffee beans, so it's naturally caffeine-free. It isn't decaf: there are no coffee beans, so there's no caffeine to remove. BAL roasts 100% date seeds in small batches and grinds them three ways: for an espresso machine, for drip and French press, and for a Turkish-style cup. Each 12 oz bag is $26.99 and ships from Houston to addresses across the US.",
+];
 
 export const heroActions = [
   {
@@ -194,7 +197,7 @@ export const whoItsFor: readonly RichText[] = [
   ["Hosts who want a caffeine-free option for guests after dinner."],
   [
     "Anyone curious about a coffee-style drink made from roasted date seeds. ",
-    { href: "/date-seed-coffee", label: "Learn what date seed coffee is" },
+    { href: "/date-seed-coffee", label: "Buy date seed coffee" },
     ".",
   ],
 ];

@@ -40,10 +40,10 @@ const pageSeo = {
   },
   dateSeedCoffee: {
     primary: "date seed coffee",
-    title: "Buy Date Seed Coffee (Date Pit Coffee), Caffeine-Free | BAL",
+    title: "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
     description:
-      "Buy roasted date seed coffee online: 100% date seeds, naturally caffeine-free and acid-free. 12 oz bags, $26.99, espresso to Turkish-style. Ships across the US.",
-    h1: "Date seed coffee: a caffeine-free cup roasted from date seeds",
+      "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
+    h1: "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
   },
   products: {
     primary: "buy date seed coffee",
@@ -67,11 +67,11 @@ const pageSeo = {
     title: "Eastern Brew | Turkish-Style Coffee, Caffeine-Free | BAL",
   },
   giftGuide: {
-    primary: "caffeine-free gift for coffee lovers",
-    title: "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+    primary: "gifts for decaf coffee lovers",
+    title: "Gifts for Decaf Coffee Lovers: Caffeine-Free Guide | BAL",
     description:
-      "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
-    h1: "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+      "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
+    h1: "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
   },
 } as const;
 
@@ -164,17 +164,17 @@ test("approved titles are the strings shipped in lib/seo.ts", () => {
 test("date seed coffee metadata matches the approved title and description", () => {
   assert.equal(
     pageSeo.dateSeedCoffee.title,
-    "Buy Date Seed Coffee (Date Pit Coffee), Caffeine-Free | BAL",
+    "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
   );
   assert.equal(pageSeo.dateSeedCoffee.title.length, 59);
   assert.equal(
     pageSeo.dateSeedCoffee.description,
-    "Buy roasted date seed coffee online: 100% date seeds, naturally caffeine-free and acid-free. 12 oz bags, $26.99, espresso to Turkish-style. Ships across the US.",
+    "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
   );
-  assert.equal(pageSeo.dateSeedCoffee.description.length, 160);
+  assert.equal(pageSeo.dateSeedCoffee.description.length, 159);
   assert.equal(
     pageSeo.dateSeedCoffee.h1,
-    "Date seed coffee: a caffeine-free cup roasted from date seeds",
+    "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
   );
   assert.equal(pageSeo.dateSeedCoffee.primary, "date seed coffee");
 });
@@ -298,20 +298,17 @@ test("landing JSON-LD is WebPage, breadcrumb, item list, and FAQ only", () => {
 test("gift guide title and description stay within snippet limits", () => {
   assert.equal(
     pageSeo.giftGuide.title,
-    "Caffeine-Free Gifts for Coffee Lovers: 2026 Guide | BAL",
+    "Gifts for Decaf Coffee Lovers: Caffeine-Free Guide | BAL",
   );
-  assert.equal(pageSeo.giftGuide.title.length, 55);
+  assert.equal(pageSeo.giftGuide.title.length, 56);
   assert.equal(
     pageSeo.giftGuide.description,
-    "Caffeine-free gift ideas for coffee lovers: date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag, ships from Houston.",
+    "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
   );
-  assert.equal(pageSeo.giftGuide.description.length, 154);
+  assert.equal(pageSeo.giftGuide.description.length, 160);
   assert.equal(
     pageSeo.giftGuide.h1,
-    "Caffeine-free gifts for coffee lovers: a date seed coffee gift guide",
+    "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
   );
-  assert.equal(
-    pageSeo.giftGuide.primary,
-    "caffeine-free gift for coffee lovers",
-  );
+  assert.equal(pageSeo.giftGuide.primary, "gifts for decaf coffee lovers");
 });
