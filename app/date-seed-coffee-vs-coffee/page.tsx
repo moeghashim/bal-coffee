@@ -1,4 +1,5 @@
 import { Footer } from "components/bal/footer";
+import { SamplePageCta } from "components/bal/sample-page-cta";
 import { Grain } from "components/bal/grain";
 import { JsonLd } from "components/bal/json-ld";
 import { Nav } from "components/bal/nav";
@@ -160,6 +161,8 @@ export default async function DateSeedCoffeeVsCoffeePage() {
         <Prose title="Which should you drink?">
           <Paragraphs blocks={which} />
         </Prose>
+
+        <SamplePageCta />
 
         <Prose id="where-to-start" title="Where to start with BAL" wide band>
           <Paragraphs blocks={whereToStart} />
