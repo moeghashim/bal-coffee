@@ -208,7 +208,12 @@ export const options: readonly AlternativeSection[] = [
     title: "Chicory",
     body: [
       [
-        "Roasted chicory root is one of the oldest coffee substitutes still in wide use. The Cleveland Clinic describes it as a caffeine-free drink that is brewed like coffee and has a similar bitter taste. Healthline notes that ground chicory can be brewed in a filter coffee maker, a French press or an espresso machine. It is often sold on its own or mixed into herbal blends.",
+        "Roasted chicory root is one of the oldest coffee substitutes still in wide use. The Cleveland Clinic describes it as a caffeine-free drink that is brewed like coffee and has a similar bitter taste. Healthline notes that ground chicory can be brewed in a filter coffee maker, a French press or an espresso machine. It is often sold on its own or mixed into herbal blends. ",
+        {
+          href: "/date-seed-coffee-vs-chicory",
+          label: "Compare date seed coffee vs chicory coffee",
+        },
+        ".",
       ],
     ],
   },
@@ -266,6 +271,11 @@ export const options: readonly AlternativeSection[] = [
         {
           href: "/date-seed-coffee-vs-coffee",
           label: "See date seed coffee vs coffee and decaf",
+        },
+        ", or the side-by-side ",
+        {
+          href: "/date-seed-coffee-vs-decaf",
+          label: "date seed coffee vs decaf comparison",
         },
         ".",
       ],
@@ -361,6 +371,16 @@ export const moreGuides: { href: string; label: string; rest: string }[] = [
     href: "/date-seed-coffee-vs-coffee",
     label: "Date seed coffee vs coffee",
     rest: " A closer comparison with regular coffee and decaf.",
+  },
+  {
+    href: "/date-seed-coffee-vs-decaf",
+    label: "Date seed coffee vs decaf",
+    rest: " A side-by-side of date seed coffee and decaf coffee.",
+  },
+  {
+    href: "/date-seed-coffee-vs-chicory",
+    label: "Date seed coffee vs chicory coffee",
+    rest: " A side-by-side of two caffeine-free coffee alternatives.",
   },
   {
     href: "/caffeine-free-coffee-gift-guide",

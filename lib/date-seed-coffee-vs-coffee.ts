@@ -99,7 +99,9 @@ export const madeFrom: RichText[] = [
 
 export const caffeine: RichText[] = [
   [
-    "This is the biggest difference, and the one people mix up most. Regular coffee has caffeine. Decaf is still coffee: it starts with coffee beans and has most of the caffeine taken out. Date seed coffee never had caffeine to begin with, because date seeds don't contain it. That's why it's called naturally caffeine-free, not decaffeinated.",
+    "This is the biggest difference, and the one people mix up most. Regular coffee has caffeine. Decaf is still coffee: it starts with coffee beans and has most of the caffeine taken out. Date seed coffee never had caffeine to begin with, because date seeds don't contain it. That's why it's called naturally caffeine-free, not decaffeinated. For a closer look at decaf on its own, see ",
+    { href: "/date-seed-coffee-vs-decaf", label: "date seed coffee vs decaf" },
+    ".",
   ],
   [
     "In practice, you can brew date seed coffee whenever you want a warm cup, whether that's the morning, mid-afternoon or after dinner. Since there's no caffeine, it won't give you a caffeine lift either. Most people drink it for the ritual and the roasted flavor, not as a pick-me-up.",
@@ -207,7 +209,14 @@ export const whereToStart: RichText[] = [
 export const homeLink: RichText = [
   "Looking for a ",
   { href: "/coffee-alternatives", label: "caffeine-free coffee alternative" },
-  " for every day? That's what BAL makes.",
+  " for every day? That's what BAL makes. You can also compare ",
+  { href: "/date-seed-coffee-vs-decaf", label: "date seed coffee vs decaf" },
+  " and ",
+  {
+    href: "/date-seed-coffee-vs-chicory",
+    label: "date seed coffee vs chicory coffee",
+  },
+  " side by side.",
 ];
 
 export const faqs = [

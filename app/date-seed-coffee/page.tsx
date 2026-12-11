@@ -402,6 +402,14 @@ export default async function DateSeedCoffeePage() {
             <a href="/coffee-alternatives" style={linkStyle}>
               caffeine-free coffee alternatives
             </a>
+            . Side-by-side comparisons:{" "}
+            <a href="/date-seed-coffee-vs-decaf" style={linkStyle}>
+              date seed coffee vs decaf
+            </a>{" "}
+            and{" "}
+            <a href="/date-seed-coffee-vs-chicory" style={linkStyle}>
+              date seed coffee vs chicory coffee
+            </a>
             .
           </p>
         </Prose>
