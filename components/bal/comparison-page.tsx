@@ -25,6 +25,7 @@ type ComparisonContent = {
   path: string;
   crumbs: readonly { name: string; path: string }[];
   intro: string;
+  introLinks: RichText;
   heroActions: readonly {
     href: string;
     label: string;
@@ -99,7 +100,7 @@ export function ComparisonPage({
           crumbs={content.crumbs}
           eyebrow={eyebrow}
           title={seo.h1}
-          intro={content.intro}
+          intro={[content.intro, " ", ...content.introLinks]}
           actions={content.heroActions}
         />
 

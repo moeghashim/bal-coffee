@@ -24,6 +24,15 @@ export const crumbs = [
 export const intro =
   "Decaf is coffee with most of its caffeine removed. Date seed coffee is made from roasted date seeds, which never had caffeine, so it is naturally caffeine-free. Both are brewed like coffee, but they differ in caffeine, taste, acidity and price. This page compares them side by side, using the FDA and the National Coffee Association for the facts about decaf, and tells you when each one makes sense. BAL's date seed coffee is 100% roasted date seeds, acid-free, small-batch roasted, with no additives or preservatives.";
 
+export const introLinks: RichText = [
+  "Comparing date seed coffee with regular coffee instead? See ",
+  {
+    href: "/date-seed-coffee-vs-coffee",
+    label: "date seed coffee vs regular coffee",
+  },
+  ".",
+];
+
 export const heroActions = [
   {
     href: "#compare",

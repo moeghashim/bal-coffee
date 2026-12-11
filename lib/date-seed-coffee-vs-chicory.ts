@@ -24,6 +24,15 @@ export const crumbs = [
 export const intro =
   "Date seed coffee and chicory coffee are both caffeine-free drinks that you brew like coffee, but they come from different plants. Date seed coffee is made from roasted date seeds, the pit inside a date. Chicory coffee is made from the roasted root of the chicory plant. This page compares the two on taste, caffeine, acidity, how each is made, brewing and price, using the Cleveland Clinic and Healthline for the facts about chicory. BAL's date seed coffee is 100% roasted date seeds, acid-free, small-batch roasted, with no additives or preservatives.";
 
+export const introLinks: RichText = [
+  "Weighing more options, such as dandelion, mushroom blends or roasted grains? See our comparison of ",
+  {
+    href: "/coffee-alternatives",
+    label: "caffeine-free coffee alternatives",
+  },
+  ".",
+];
+
 export const heroActions = [
   {
     href: "#compare",

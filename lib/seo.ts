@@ -19,9 +19,7 @@ export { productJsonLd } from "./product-json-ld";
  * coffee from date seeds, roast date seeds) and links to the buy page with the
  * "date seed coffee" anchor. /date-seed-coffee-vs-coffee owns the comparison
  * with regular coffee and decaf. /coffee-alternatives owns the
- * comparison of caffeine-free coffee alternatives.
- * /date-seed-coffee-vs-decaf owns the head-to-head "date seed coffee vs decaf".
- * /date-seed-coffee-vs-chicory owns "date seed coffee vs chicory coffee". The homepage is the brand
+ * comparison of caffeine-free coffee alternatives. The homepage is the brand
  * page. /products is the shop page. /faq is support. Each coffee title starts
  * with DateSpresso, GrounDate, or Eastern Brew and then names the brew method.
  */
@@ -92,9 +90,9 @@ export const pageSeo = {
     primary: "date seed coffee vs decaf",
     intent:
       "Head-to-head of date seed coffee and decaf coffee: caffeine, how decaf is made, taste, acidity, brewing and price, then the sample and the bags. /date-seed-coffee-vs-coffee keeps the regular-coffee comparison and the general decaf vs caffeine-free question.",
-    title: "Date Seed Coffee vs Decaf: Caffeine, Taste and Price | BAL",
+    title: "Date Seed Coffee vs Decaf Coffee: How They Differ | BAL",
     description:
-      "Date seed coffee vs decaf, compared: decaf still has a little caffeine; date seed coffee is naturally caffeine-free. Taste, acidity, brewing and price.",
+      "Date seed coffee vs decaf coffee: how decaf is made, why it still has a little caffeine, and how the two compare on taste, brewing and price.",
     h1: "Date seed coffee vs decaf: what's different",
   },
   dateSeedCoffeeVsChicory: {
@@ -106,6 +104,8 @@ export const pageSeo = {
       "Date seed coffee vs chicory coffee: two caffeine-free coffee alternatives compared on taste, how each is made, brewing, acidity and price.",
     h1: "Date seed coffee vs chicory coffee: how they compare",
   },
+  // /date-seed-coffee-vs-decaf owns the head-to-head "date seed coffee vs decaf".
+  // /date-seed-coffee-vs-chicory owns "date seed coffee vs chicory coffee".
   products: {
     primary: "buy date seed coffee",
     intent: "Shop the three bags by brew method.",
