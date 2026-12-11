@@ -163,6 +163,19 @@ export function isShopifyGaItemId(value?: string | null): boolean {
   return Boolean(value && SHOPIFY_GA_ITEM_ID.test(value.trim()));
 }
 
+/**
+ * False on Vercel preview deployments, so branch previews (*.vercel.app) never
+ * send page_view or ecommerce hits into the production GA4 property. The
+ * measurement id is baked into preview builds too, which is how preview and QA
+ * traffic reached the production reports. Production and local runs are
+ * unaffected.
+ */
+export function gaEnabledForDeployment(
+  vercelEnv: string | undefined = process.env.VERCEL_ENV,
+): boolean {
+  return vercelEnv !== "preview";
+}
+
 export function toGaItem(input: {
   itemId?: string | null;
   productId?: string | null;

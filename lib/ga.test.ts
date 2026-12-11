@@ -5,6 +5,7 @@ import {
   CONSENT_DENIED_REGIONS,
   cartLinesToGaItems,
   ecommerceParams,
+  gaEnabledForDeployment,
   gaMeasurementId,
   gtagBootstrapSource,
   isShopifyGaItemId,
@@ -421,4 +422,11 @@ test("analytics note is added only when the policy never mentions it", () => {
     ),
     false,
   );
+});
+
+test("GA stays off on Vercel preview deployments only", () => {
+  assert.equal(gaEnabledForDeployment("preview"), false);
+  assert.equal(gaEnabledForDeployment("production"), true);
+  assert.equal(gaEnabledForDeployment("development"), true);
+  assert.equal(gaEnabledForDeployment(undefined), true);
 });

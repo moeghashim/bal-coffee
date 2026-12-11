@@ -1,8 +1,13 @@
-import { gaMeasurementId, gtagBootstrapSource } from "lib/ga";
+import {
+  gaEnabledForDeployment,
+  gaMeasurementId,
+  gtagBootstrapSource,
+} from "lib/ga";
 
 /**
  * Loads gtag.js and queues `js` + `config` while the document parses.
- * Renders nothing when NEXT_PUBLIC_GA_MEASUREMENT_ID is unset.
+ * Renders nothing when NEXT_PUBLIC_GA_MEASUREMENT_ID is unset, and on Vercel
+ * preview deployments so previews do not write to the production property.
  *
  * `@next/third-parties` GoogleAnalytics uses next/script afterInteractive, which
  * injects config from a parent effect. Product and cart view effects run first
@@ -10,7 +15,7 @@ import { gaMeasurementId, gtagBootstrapSource } from "lib/ga";
  */
 export function GaScripts() {
   const gaId = gaMeasurementId();
-  if (!gaId) return null;
+  if (!gaId || !gaEnabledForDeployment()) return null;
   return (
     <>
       <script
