@@ -230,21 +230,21 @@ export const eidBody: RichText[] = [
 export const orderingTitle = "Ordering and shipping";
 
 export const ordering = {
-  price: { lead: "Price:", rest: " each 12 oz bag is $26.99." },
+  price: { lead: "Price: ", rest: " each 12 oz bag is $26.99." },
   shipping: {
-    lead: "US shipping:",
-    rest: SHIPPING_RATES,
+    lead: "US shipping: ",
+    rest: " $9.99 for one bag, $12.99 for 2 or more bags. Those rates are US-only.",
   },
   international: {
-    lead: "International:",
-    rest: SHIPPING_INTERNATIONAL,
+    lead: "International: ",
+    rest: " charged at the carrier's actual cost, calculated at checkout.",
   },
   timing: {
-    lead: "Timing:",
+    lead: "Timing: ",
     rest: ` orders ship from Houston, Texas. ${SHIPPING_TIMING} Order ahead if a gift needs to arrive before Ramadan or Eid.`,
   },
   returns: {
-    lead: "Returns:",
+    lead: "Returns: ",
     rest: [
       " all sales are final. If an item arrives damaged or isn't what you ordered, email ",
       PUBLIC_EMAIL,
