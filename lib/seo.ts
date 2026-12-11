@@ -95,6 +95,26 @@ export const pageSeo = {
       "Caffeine-free coffee alternatives compared: date seed coffee, chicory, mushroom blends, dandelion, grains, carob and rooibos. Taste, caffeine and brewing.",
     h1: "Caffeine-free coffee alternatives: an honest comparison",
   },
+  dateSeedCoffeeVsDecaf: {
+    primary: "date seed coffee vs decaf",
+    intent:
+      "Head-to-head of date seed coffee and decaf coffee: caffeine, how decaf is made, taste, acidity, brewing and price, then the sample and the bags. /date-seed-coffee-vs-coffee keeps the regular-coffee comparison and the general decaf vs caffeine-free question.",
+    title: "Date Seed Coffee vs Decaf Coffee: How They Differ | BAL",
+    description:
+      "Date seed coffee vs decaf coffee: how decaf is made, why it still has a little caffeine, and how the two compare on taste, brewing and price.",
+    h1: "Date seed coffee vs decaf: what's different",
+  },
+  dateSeedCoffeeVsChicory: {
+    primary: "date seed coffee vs chicory coffee",
+    intent:
+      "Head-to-head of two caffeine-free coffee alternatives, date seed coffee and chicory coffee, then the sample and the bags. /coffee-alternatives keeps the broad alternatives comparison and links here.",
+    title: "Date Seed Coffee vs Chicory Coffee: Taste and Brewing | BAL",
+    description:
+      "Date seed coffee vs chicory coffee: two caffeine-free coffee alternatives compared on taste, how each is made, brewing, acidity and price.",
+    h1: "Date seed coffee vs chicory coffee: how they compare",
+  },
+  // /date-seed-coffee-vs-decaf owns the head-to-head "date seed coffee vs decaf".
+  // /date-seed-coffee-vs-chicory owns "date seed coffee vs chicory coffee".
   products: {
     primary: "buy date seed coffee",
     intent: "Shop the three bags by brew method.",

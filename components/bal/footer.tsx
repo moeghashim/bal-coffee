@@ -32,6 +32,14 @@ const linkColumns: {
         href: "/coffee-alternatives",
       },
       {
+        label: "Date seed coffee vs decaf",
+        href: "/date-seed-coffee-vs-decaf",
+      },
+      {
+        label: "Date seed coffee vs chicory",
+        href: "/date-seed-coffee-vs-chicory",
+      },
+      {
         label: "Caffeine-free coffee for Ramadan",
         href: "/caffeine-free-coffee-for-ramadan",
       },
