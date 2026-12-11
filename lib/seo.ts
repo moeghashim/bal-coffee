@@ -45,9 +45,9 @@ export const pageSeo = {
     primary: "date seed coffee vs coffee",
     intent:
       "Compare date seed coffee with regular coffee and decaf, then send readers back to the explainer and the bags.",
-    title: "Decaf vs Caffeine-Free: Date Seed vs Regular Coffee | BAL",
+    title: "Date Seed Coffee Taste & Caffeine: vs Regular Coffee | BAL",
     description:
-      "Decaf vs caffeine-free: decaf starts with coffee beans. Date seed coffee never had caffeine. Compare taste, acidity, and how each one is brewed.",
+      "What does date seed coffee taste like? Roasted, smooth and earthy, not a copy of coffee. Compare taste, caffeine and acidity with regular coffee and decaf.",
     h1: "Date seed vs regular coffee: what's actually different",
   },
   howToMakeDateSeedCoffee: {
@@ -63,7 +63,7 @@ export const pageSeo = {
     primary: "caffeine-free latte",
     intent:
       "Hot and iced latte steps with DateSpresso. The product page stays the buy URL.",
-    title: "Caffeine-Free Latte at Home: Hot, Iced, No Machine | BAL",
+    title: "Caffeine-Free Latte Recipe: Hot, Iced, No Machine | BAL",
     description:
       "Make a caffeine-free latte at home, hot or iced, with DateSpresso. No coffee beans and no caffeine. No espresso machine? A GrounDate option is included.",
     h1: "How to make a caffeine-free latte at home",
@@ -81,24 +81,24 @@ export const pageSeo = {
     primary: "caffeine-free coffee alternatives",
     intent:
       "Compare caffeine-free coffee alternatives honestly, show where date seed coffee fits, and send shoppers to the matching bag.",
-    title: "Caffeine-Free Coffee Alternatives Compared | BAL",
+    title: "Caffeine-Free Coffee Alternatives: Date Seed, Chicory & More",
     description:
-      "Caffeine-free coffee alternatives compared: date seed coffee, chicory, dandelion, grains, carob and rooibos. See caffeine, taste, brew methods and acidity.",
+      "Caffeine-free coffee alternatives compared: date seed coffee, chicory, mushroom blends, dandelion, grains, carob and rooibos. Taste, caffeine and brewing.",
     h1: "Caffeine-free coffee alternatives: an honest comparison",
   },
   products: {
     primary: "buy date seed coffee",
     intent: "Shop the three bags by brew method.",
-    title: "Shop BAL Coffee | DateSpresso, GrounDate & Eastern Brew",
+    title: "Shop Date Seed Coffee: DateSpresso, GrounDate & Eastern Brew",
     description:
-      "Shop BAL Coffee: DateSpresso, GrounDate, and Eastern Brew. Three 12 oz bags, $26.99 each. Naturally caffeine-free, acid-free, 100% date seeds.",
+      "Shop date seed coffee from BAL: DateSpresso for espresso, GrounDate for drip and French press, Eastern Brew for a Turkish-style cup. $26.99 per 12 oz bag.",
   },
   datespresso: {
     primary: "date seed espresso alternative",
     intent: "Buy the espresso-style bag.",
-    title: "DateSpresso | Caffeine-Free Date Espresso | BAL Coffee",
+    title: "DateSpresso | Date Seed Espresso, Caffeine-Free | BAL Coffee",
     description:
-      "DateSpresso is caffeine-free date espresso roasted from 100% date seeds. Acid-free, no additives, for espresso machines and lattes. 12 oz bag, $26.99.",
+      "DateSpresso is date espresso from 100% roasted date seeds, for espresso machines and lattes. Naturally caffeine-free, acid-free, no additives. 12 oz, $26.99.",
     h1: "DateSpresso: roasted date seed coffee for espresso",
     brewHeading: "How to make DateSpresso",
     brewLink: "DateSpresso, for espresso",
