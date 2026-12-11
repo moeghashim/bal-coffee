@@ -200,6 +200,14 @@ export const whoItsFor: readonly RichText[] = [
     { href: "/date-seed-coffee", label: "Buy date seed coffee" },
     ".",
   ],
+  [
+    "Family and friends celebrating Ramadan or Eid. See ",
+    {
+      href: "/caffeine-free-coffee-for-ramadan",
+      label: "caffeine-free coffee for Ramadan",
+    },
+    ".",
+  ],
 ];
 
 export const ordering = {

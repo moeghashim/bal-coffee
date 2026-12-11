@@ -31,6 +31,10 @@ const linkColumns: {
         label: "Coffee alternatives",
         href: "/coffee-alternatives",
       },
+      {
+        label: "Caffeine-free coffee for Ramadan",
+        href: "/caffeine-free-coffee-for-ramadan",
+      },
     ],
   },
   {

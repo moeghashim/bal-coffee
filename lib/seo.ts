@@ -77,6 +77,15 @@ export const pageSeo = {
       "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
     h1: "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
   },
+  ramadan: {
+    primary: "caffeine-free coffee for Ramadan",
+    intent:
+      "Seasonal landing page for people who want a caffeine-free, coffee-style cup at suhoor or iftar, and for Ramadan and Eid gifting. Links to the bags and the sample offer.",
+    title: "Caffeine-Free Coffee for Ramadan: Suhoor & Iftar | BAL",
+    description:
+      "Caffeine-free coffee for Ramadan from 100% roasted date seeds. Brewing tips for suhoor and iftar, serving ideas with dates and cardamom, and Eid gift ideas.",
+    h1: "Caffeine-free coffee for Ramadan: a cup for suhoor and iftar",
+  },
   coffeeAlternatives: {
     primary: "caffeine-free coffee alternatives",
     intent:
