@@ -367,6 +367,11 @@ export const moreGuides: { href: string; label: string; rest: string }[] = [
     label: "Caffeine-free gift guide",
     rest: " How to pick a bag as a gift.",
   },
+  {
+    href: "/caffeine-free-coffee-for-ramadan",
+    label: "Caffeine-free coffee for Ramadan",
+    rest: " Date seed coffee for suhoor and iftar, and Eid gift ideas.",
+  },
 ];
 
 export const orderingTitle = "Ordering and shipping";

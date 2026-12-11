@@ -357,6 +357,14 @@ export const closing: RichText[] = [
     { href: "/coffee-alternatives", label: "caffeine-free coffee alternative" },
     " for every day? That's what BAL makes.",
   ],
+  [
+    "Planning suhoor or iftar? See ",
+    {
+      href: "/caffeine-free-coffee-for-ramadan",
+      label: "caffeine-free coffee for Ramadan",
+    },
+    ".",
+  ],
 ];
 
 export const faqs = [
