@@ -30,7 +30,7 @@ test("products page lists the live catalog", async ({ page }) => {
   const response = await page.goto("/products");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "Shop BAL Coffee | DateSpresso, GrounDate & Eastern Brew",
+    "Shop Date Seed Coffee: DateSpresso, GrounDate & Eastern Brew",
   );
   await expect(
     page.getByRole("heading", { name: "Shop date seed coffee", level: 1 }),
@@ -46,7 +46,7 @@ test("products page lists the live catalog", async ({ page }) => {
 });
 
 const productTitles = {
-  datespresso: "DateSpresso | Caffeine-Free Date Espresso | BAL Coffee",
+  datespresso: "DateSpresso | Date Seed Espresso, Caffeine-Free | BAL Coffee",
   groundate: "GrounDate | Caffeine-Free Drip Date Seed Coffee | BAL",
   "eastern-brew": "Eastern Brew | Turkish-Style Coffee, Caffeine-Free | BAL",
 } as const;
