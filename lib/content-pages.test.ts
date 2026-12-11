@@ -27,15 +27,15 @@ const forbidden =
   /\borganic\b|free shipping|best seller|prebiotic|digestion|\bdigest\b|\bgut\b|pregnan|blood sugar|antioxidant|\bvegan\b|weight loss|cholesterol|reflux|\breviews?\b|\[CONFIRM\]|1-2 tsp|1 to 2 teaspoons?|18 to 20 grams|6 oz|\$\d/i;
 
 const titles = [
-  ["Decaf vs Caffeine-Free: Date Seed vs Regular Coffee | BAL", 57],
+  ["Date Seed Coffee Taste & Caffeine: vs Regular Coffee | BAL", 58],
   ["How to Make Coffee from Date Seeds: Roast or Brew | BAL", 55],
-  ["Caffeine-Free Latte at Home: Hot, Iced, No Machine | BAL", 56],
+  ["Caffeine-Free Latte Recipe: Hot, Iced, No Machine | BAL", 55],
 ] as const;
 
 const descriptions = [
   [
-    "Decaf vs caffeine-free: decaf starts with coffee beans. Date seed coffee never had caffeine. Compare taste, acidity, and how each one is brewed.",
-    144,
+    "What does date seed coffee taste like? Roasted, smooth and earthy, not a copy of coffee. Compare taste, caffeine and acidity with regular coffee and decaf.",
+    155,
   ],
   [
     "Make coffee from date seeds two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
@@ -500,12 +500,12 @@ test("gift guide page renders the same copy the schema is built from", () => {
 
 test("coffee alternatives titles and meta stay within the snippet limits", () => {
   const seoSource = read("./seo.ts");
-  const title = "Caffeine-Free Coffee Alternatives Compared | BAL";
+  const title = "Caffeine-Free Coffee Alternatives: Date Seed, Chicory & More";
   const description =
-    "Caffeine-free coffee alternatives compared: date seed coffee, chicory, dandelion, grains, carob and rooibos. See caffeine, taste, brew methods and acidity.";
-  assert.equal(title.length, 48);
+    "Caffeine-free coffee alternatives compared: date seed coffee, chicory, mushroom blends, dandelion, grains, carob and rooibos. Taste, caffeine and brewing.";
+  assert.equal(title.length, 60);
   assert.equal(title.length <= 60, true);
-  assert.equal(description.length, 155);
+  assert.equal(description.length, 154);
   assert.equal(description.length <= 160, true);
   assert.equal(seoSource.includes(title), true);
   assert.equal(seoSource.includes(description), true);

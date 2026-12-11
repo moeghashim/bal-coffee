@@ -428,11 +428,11 @@ test("coffee alternatives page is indexable and uses approved shipping copy", as
   const response = await page.goto("/coffee-alternatives");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "Caffeine-Free Coffee Alternatives Compared | BAL",
+    "Caffeine-Free Coffee Alternatives: Date Seed, Chicory & More",
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Caffeine-free coffee alternatives compared: date seed coffee, chicory, dandelion, grains, carob and rooibos. See caffeine, taste, brew methods and acidity.",
+    "Caffeine-free coffee alternatives compared: date seed coffee, chicory, mushroom blends, dandelion, grains, carob and rooibos. Taste, caffeine and brewing.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
