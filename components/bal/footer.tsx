@@ -39,6 +39,10 @@ const linkColumns: {
         label: "Date seed coffee vs chicory",
         href: "/date-seed-coffee-vs-chicory",
       },
+      {
+        label: "Caffeine-free coffee for Ramadan",
+        href: "/caffeine-free-coffee-for-ramadan",
+      },
     ],
   },
   {

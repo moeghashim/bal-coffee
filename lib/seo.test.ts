@@ -47,9 +47,9 @@ const pageSeo = {
   },
   products: {
     primary: "buy date seed coffee",
-    title: "Shop BAL Coffee | DateSpresso, GrounDate & Eastern Brew",
+    title: "Shop Date Seed Coffee: DateSpresso, GrounDate & Eastern Brew",
     description:
-      "Shop BAL Coffee: DateSpresso, GrounDate, and Eastern Brew. Three 12 oz bags, $26.99 each. Naturally caffeine-free, acid-free, 100% date seeds.",
+      "Shop date seed coffee from BAL: DateSpresso for espresso, GrounDate for drip and French press, Eastern Brew for a Turkish-style cup. $26.99 per 12 oz bag.",
   },
   faq: {
     title: "BAL Coffee FAQ: Orders, Shipping, Caffeine & Brewing",
@@ -58,7 +58,7 @@ const pageSeo = {
     h1: "BAL Coffee FAQ",
   },
   datespresso: {
-    title: "DateSpresso | Caffeine-Free Date Espresso | BAL Coffee",
+    title: "DateSpresso | Date Seed Espresso, Caffeine-Free | BAL Coffee",
   },
   groundate: {
     title: "GrounDate | Caffeine-Free Drip Date Seed Coffee | BAL",
@@ -197,14 +197,14 @@ test("home, shop, and faq titles are retargeted and product titles stay", () => 
 
   assert.equal(
     pageSeo.products.title,
-    "Shop BAL Coffee | DateSpresso, GrounDate & Eastern Brew",
+    "Shop Date Seed Coffee: DateSpresso, GrounDate & Eastern Brew",
   );
-  assert.equal(pageSeo.products.title.length, 55);
+  assert.equal(pageSeo.products.title.length, 60);
   assert.equal(
     pageSeo.products.description,
-    "Shop BAL Coffee: DateSpresso, GrounDate, and Eastern Brew. Three 12 oz bags, $26.99 each. Naturally caffeine-free, acid-free, 100% date seeds.",
+    "Shop date seed coffee from BAL: DateSpresso for espresso, GrounDate for drip and French press, Eastern Brew for a Turkish-style cup. $26.99 per 12 oz bag.",
   );
-  assert.equal(pageSeo.products.description.length, 142);
+  assert.equal(pageSeo.products.description.length, 154);
   assert.equal(pageSeo.products.primary, "buy date seed coffee");
 
   assert.equal(
@@ -221,7 +221,7 @@ test("home, shop, and faq titles are retargeted and product titles stay", () => 
 
   assert.equal(
     pageSeo.datespresso.title,
-    "DateSpresso | Caffeine-Free Date Espresso | BAL Coffee",
+    "DateSpresso | Date Seed Espresso, Caffeine-Free | BAL Coffee",
   );
   assert.equal(
     pageSeo.groundate.title,

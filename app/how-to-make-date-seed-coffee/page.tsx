@@ -10,6 +10,7 @@ import {
   Paragraphs,
   Prose,
 } from "components/bal/content-page";
+import { SamplePageCta } from "components/bal/sample-page-cta";
 import { Footer } from "components/bal/footer";
 import { Grain } from "components/bal/grain";
 import { JsonLd } from "components/bal/json-ld";
@@ -170,6 +171,8 @@ export default async function HowToMakeDateSeedCoffeePage() {
           sections={methodSections}
           easternAvailable={easternAvailable}
         />
+
+        <SamplePageCta />
 
         <Prose title="How to make date seed coffee with milk">
           <Paragraphs blocks={withMilk} />

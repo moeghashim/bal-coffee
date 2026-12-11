@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SamplePageCta } from "components/bal/sample-page-cta";
 import {
   ContentClose,
   ContentFaq,
@@ -200,6 +201,8 @@ export default function CoffeeAlternativesPage() {
             ))}
           </div>
         </Prose>
+
+        <SamplePageCta />
 
         <Prose title={moreGuidesTitle}>
           <ul style={{ marginTop: 12, paddingLeft: "1.2em" }}>

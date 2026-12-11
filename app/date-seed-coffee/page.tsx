@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { SamplePageCta } from "components/bal/sample-page-cta";
 import { CustomerReviews } from "components/bal/customer-reviews";
 import { Paragraphs as RichParagraphs } from "components/bal/content-page";
 import { LinkedCopy } from "components/bal/linked-copy";
@@ -353,6 +354,8 @@ export default async function DateSeedCoffeePage() {
             .
           </p>
         </Prose>
+
+        <SamplePageCta />
 
         <Prose id="taste" title="What does date seed coffee taste like?">
           <Paragraphs text={tasteIntro} />

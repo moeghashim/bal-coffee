@@ -37,6 +37,7 @@ Three 12 oz bags, $26.99 each. Every bag is 100% date seeds, acid-free, naturall
 - [Caffeine-free coffee alternatives](${LLMS_ORIGIN}/coffee-alternatives)
 - [Date seed coffee vs decaf](${LLMS_ORIGIN}/date-seed-coffee-vs-decaf)
 - [Date seed coffee vs chicory coffee](${LLMS_ORIGIN}/date-seed-coffee-vs-chicory)
+- [Caffeine-free coffee for Ramadan](${LLMS_ORIGIN}/caffeine-free-coffee-for-ramadan): date seed coffee for suhoor and iftar, serving ideas, and Eid gifts
 
 ## Shipping
 
@@ -76,6 +77,7 @@ export const LLMS_LINK_PATHS = [
   "/coffee-alternatives",
   "/date-seed-coffee-vs-decaf",
   "/date-seed-coffee-vs-chicory",
+  "/caffeine-free-coffee-for-ramadan",
   "/shipping",
   "/returns",
   "/about",
