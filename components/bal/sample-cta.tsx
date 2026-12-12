@@ -6,6 +6,7 @@ import { useCart, useCartForm } from "lib/commerce/cart-client";
 import { toGaItem, trackEcommerce, type GaItem } from "lib/ga";
 import {
   SAMPLE_GA_CATEGORY,
+  SAMPLE_LIMIT_NOTE,
   SAMPLE_TERMS,
   sampleVariantIdsInCart,
   type SampleOffer,
@@ -28,18 +29,20 @@ function sampleTitle(offer: SampleOffer) {
 
 function textColor(tone: Tone, soft = false) {
   if (tone === "dark") {
-    return soft ? "rgba(244,239,230,0.9)" : "var(--cream)";
+    return "var(--cream)";
   }
   return soft ? "var(--ink-2)" : "var(--ink)";
 }
 
-function SampleAddButton({ offer }: { offer: SampleOffer }) {
+function SampleAddButton({ offer, tone }: { offer: SampleOffer; tone: Tone }) {
   return (
     <AddToCartButton
       key={offer.merchandiseId}
       compact
+      tone={tone}
       label={`Add a 20g ${offer.blend} sample`}
       product={{
+        productId: offer.productId,
         merchandiseId: offer.merchandiseId,
         handle: "sample",
         title: sampleTitle(offer),
@@ -71,9 +74,18 @@ function TryAllSamples({
 
   const [queue, setQueue] = useState<SampleOffer[]>([]);
   const [current, setCurrent] = useState<SampleOffer | null>(null);
+  const [failure, setFailure] = useState("");
   const submitted = useRef<string | null>(null);
+  const startedAt = useRef(0);
+  const batchIds = useRef<string[]>([]);
   const formRef = useRef<HTMLFormElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const cartUserErrors = useCart((state) => state.errors.cart.userErrors);
+  const lineErrors = useCart((state) => state.errors.lines);
+  const networkErrors = useCart((state) => state.errors.network);
+  const cartUpdatedAt = useCart((state) => state.errors.cartUpdatedAt);
+  const linesUpdatedAt = useCart((state) => state.errors.linesUpdatedAt);
+  const networkUpdatedAt = useCart((state) => state.errors.networkUpdatedAt);
   const running = queue.length > 0 || current !== null;
 
   useEffect(() => {
@@ -86,9 +98,59 @@ function TryAllSamples({
     if (!current || submitted.current === current.merchandiseId) return;
     submitted.current = current.merchandiseId;
     formRef.current?.requestSubmit(buttonRef.current ?? undefined);
-    const timer = setTimeout(() => setCurrent(null), ADD_TIMEOUT_MS);
+    const timer = setTimeout(() => {
+      setFailure(
+        (existing) =>
+          existing || "That sample didn't get added. Please try again.",
+      );
+      setQueue([]);
+      setCurrent(null);
+    }, ADD_TIMEOUT_MS);
     return () => clearTimeout(timer);
   }, [current]);
+
+  useEffect(() => {
+    if (!running) return;
+    const messages: { at: number; message: string }[] = [];
+    const cartMessage = cartUserErrors[0]?.message;
+    if (
+      cartUpdatedAt > 0 &&
+      cartUpdatedAt >= startedAt.current &&
+      cartMessage
+    ) {
+      messages.push({ at: cartUpdatedAt, message: cartMessage });
+    }
+    if (linesUpdatedAt > 0 && linesUpdatedAt >= startedAt.current) {
+      for (const group of lineErrors.values()) {
+        const lineMessage = group.userErrors[0]?.message;
+        if (lineMessage) {
+          messages.push({ at: linesUpdatedAt, message: lineMessage });
+        }
+      }
+    }
+    const networkMessage = networkErrors[networkErrors.length - 1]?.message;
+    if (
+      networkUpdatedAt > 0 &&
+      networkUpdatedAt >= startedAt.current &&
+      networkMessage
+    ) {
+      messages.push({ at: networkUpdatedAt, message: networkMessage });
+    }
+    messages.sort((a, b) => b.at - a.at);
+    const message = messages[0]?.message;
+    if (!message) return;
+    setFailure(message);
+    setQueue([]);
+    setCurrent(null);
+  }, [
+    running,
+    cartUserErrors,
+    lineErrors,
+    networkErrors,
+    cartUpdatedAt,
+    linesUpdatedAt,
+    networkUpdatedAt,
+  ]);
 
   useEffect(() => {
     if (!current || submitted.current !== current.merchandiseId) return;
@@ -98,8 +160,25 @@ function TryAllSamples({
         !line.id.startsWith(OPTIMISTIC_PREFIX) &&
         !pendingLines.has(line.id),
     );
-    if (landed) setCurrent(null);
+    if (!landed) return;
+    setFailure("");
+    setCurrent(null);
   }, [lines, pendingLines, current]);
+
+  useEffect(() => {
+    if (!failure || batchIds.current.length === 0) return;
+    const done = batchIds.current.every((id) =>
+      lines.some(
+        (line) =>
+          line.merchandise?.id === id &&
+          !line.id.startsWith(OPTIMISTIC_PREFIX) &&
+          !pendingLines.has(line.id),
+      ),
+    );
+    if (!done) return;
+    batchIds.current = [];
+    setFailure("");
+  }, [failure, lines, pendingLines]);
 
   if (offers.length < 2 || missing.length === 0) return null;
 
@@ -133,13 +212,18 @@ function TryAllSamples({
       <button
         type="button"
         disabled={running}
+        aria-describedby={failure ? "sample-try-all-error" : undefined}
         onClick={() => {
           submitted.current = null;
+          startedAt.current = Date.now();
+          batchIds.current = missing.map((offer) => offer.merchandiseId);
+          setFailure("");
           setQueue(missing);
           const items = missing
             .map((offer) =>
               toGaItem({
-                itemId: offer.merchandiseId,
+                productId: offer.productId,
+                variantId: offer.merchandiseId,
                 itemName: sampleTitle(offer),
                 price: offer.amount,
                 quantity: 1,
@@ -152,19 +236,33 @@ function TryAllSamples({
         className="mono"
         style={{
           width: "100%",
-          minHeight: 36,
-          padding: "9px 14px",
+          minHeight: 44,
+          padding: "12px 16px",
           borderRadius: 5,
-          fontSize: 11,
+          fontSize: 15,
           letterSpacing: 0,
           border: `1px solid ${tone === "dark" ? "var(--cream)" : "#32180d"}`,
           background: "transparent",
           color: textColor(tone),
-          opacity: running ? 0.7 : 1,
+          opacity: 1,
         }}
       >
         {label}
       </button>
+      {failure ? (
+        <p
+          id="sample-try-all-error"
+          role="alert"
+          style={{
+            marginTop: 8,
+            fontSize: 14,
+            lineHeight: 1.45,
+            color: textColor(tone),
+          }}
+        >
+          {failure}
+        </p>
+      ) : null}
     </form>
   );
 }
@@ -266,7 +364,7 @@ export function SampleCta({
           text={`A ${offer.blend} sample is already in your cart.`}
         />
       ) : (
-        <SampleAddButton offer={offer} />
+        <SampleAddButton offer={offer} tone="light" />
       )}
       <TryAllSamples offers={offers} tone="light" />
     </div>
@@ -299,13 +397,13 @@ export function SamplePicker({ offers }: { offers: SampleOffer[] }) {
               aria-checked={checked}
               onClick={() => setSelectedId(offer.merchandiseId)}
               style={{
-                minHeight: 36,
-                padding: "0 14px",
+                minHeight: 44,
+                padding: "0 16px",
                 borderRadius: 999,
                 border: "1px solid var(--cream)",
                 background: checked ? "var(--cream)" : "transparent",
                 color: checked ? "var(--ink)" : "var(--cream)",
-                fontSize: 13,
+                fontSize: 15,
               }}
             >
               {offer.blend}
@@ -318,7 +416,7 @@ export function SamplePicker({ offers }: { offers: SampleOffer[] }) {
           marginTop: 10,
           fontSize: 13,
           lineHeight: 1.5,
-          color: "rgba(244,239,230,0.9)",
+          color: "var(--cream)",
         }}
       >
         {selected.blend} is {selected.grind}.
@@ -326,7 +424,7 @@ export function SamplePicker({ offers }: { offers: SampleOffer[] }) {
       {allInCart ? (
         <InCartNote
           tone="dark"
-          text="All the samples are in your cart. One of each per order."
+          text={`All the samples are in your cart. ${SAMPLE_LIMIT_NOTE}`}
         />
       ) : inCart.has(selected.merchandiseId) ? (
         <InCartNote
@@ -334,7 +432,7 @@ export function SamplePicker({ offers }: { offers: SampleOffer[] }) {
           text={`A ${selected.blend} sample is already in your cart.`}
         />
       ) : (
-        <SampleAddButton offer={selected} />
+        <SampleAddButton offer={selected} tone="dark" />
       )}
       <TryAllSamples offers={offers} tone="dark" />
     </div>

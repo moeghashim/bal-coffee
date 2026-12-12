@@ -10,6 +10,7 @@ import {
   Paragraphs,
   Prose,
 } from "components/bal/content-page";
+import { SamplePageCta } from "components/bal/sample-page-cta";
 import { Footer } from "components/bal/footer";
 import { Grain } from "components/bal/grain";
 import { JsonLd } from "components/bal/json-ld";
@@ -32,6 +33,16 @@ import {
   intro,
   methodSections,
   path,
+  roastClose,
+  roastCompareHeaders,
+  roastCompareRows,
+  roastCompareTitle,
+  roastId,
+  roastIntro,
+  roastSources,
+  roastSourcesLead,
+  roastSteps,
+  roastTitle,
   storage,
   strengthTips,
   withMilk,
@@ -92,9 +103,50 @@ export default async function HowToMakeDateSeedCoffeePage() {
           crumbs={crumbs}
           eyebrow="Brewing guide"
           title={seo.h1}
-          intro={intro}
+          intro={[...intro]}
           actions={heroActions}
         />
+
+        <Prose id={roastId} title={roastTitle} wide headingId="roast-heading">
+          <Paragraphs blocks={roastIntro} />
+          <BulletSteps steps={roastSteps} />
+          <p style={{ marginTop: 16 }}>
+            {roastSourcesLead}{" "}
+            {roastSources.map((source, index) => (
+              <span key={source.href}>
+                {index > 0 ? ", " : ""}
+                {index === roastSources.length - 1 ? "and " : ""}
+                <a
+                  href={source.href}
+                  style={linkStyle}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </span>
+            ))}
+            .
+          </p>
+          <h3
+            id="roast-compare-heading"
+            className="serif"
+            style={{
+              marginTop: 28,
+              fontSize: 22,
+              fontWeight: 500,
+              color: "var(--ink)",
+            }}
+          >
+            {roastCompareTitle}
+          </h3>
+          <DataTable
+            labelledBy="roast-compare-heading"
+            headers={roastCompareHeaders}
+            rows={roastCompareRows.map((row) => [row.label, row.home, row.bag])}
+          />
+          <Paragraphs blocks={roastClose} />
+        </Prose>
 
         <Prose
           title="Before you start: match the grind to your brewer"
@@ -119,6 +171,8 @@ export default async function HowToMakeDateSeedCoffeePage() {
           sections={methodSections}
           easternAvailable={easternAvailable}
         />
+
+        <SamplePageCta />
 
         <Prose title="How to make date seed coffee with milk">
           <Paragraphs blocks={withMilk} />

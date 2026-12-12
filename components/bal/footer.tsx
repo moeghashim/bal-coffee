@@ -11,7 +11,11 @@ const linkColumns: {
   {
     title: "Shop",
     links: [
-      { label: "What is date seed coffee?", href: "/date-seed-coffee" },
+      { label: "DateSpresso", href: "/products/datespresso" },
+      { label: "GrounDate", href: "/products/groundate" },
+      { label: "Eastern Brew", href: "/products/eastern-brew" },
+      { label: "All Products", href: "/products" },
+      { label: "Buy date seed coffee", href: "/date-seed-coffee" },
       {
         label: "How to make date seed coffee",
         href: "/how-to-make-date-seed-coffee",
@@ -21,10 +25,26 @@ const linkColumns: {
         href: "/date-seed-coffee-vs-coffee",
       },
       { label: "Caffeine-free latte", href: "/caffeine-free-latte" },
-      { label: "All Products", href: "/products" },
-      { label: "Eastern Brew", href: "/products/eastern-brew" },
-      { label: "GrounDate", href: "/products/groundate" },
-      { label: "DateSpresso", href: "/products/datespresso" },
+      {
+        label: "Caffeine-free gift guide",
+        href: "/caffeine-free-coffee-gift-guide",
+      },
+      {
+        label: "Coffee alternatives",
+        href: "/coffee-alternatives",
+      },
+      {
+        label: "Date seed coffee vs decaf",
+        href: "/date-seed-coffee-vs-decaf",
+      },
+      {
+        label: "Date seed coffee vs chicory",
+        href: "/date-seed-coffee-vs-chicory",
+      },
+      {
+        label: "Caffeine-free coffee for Ramadan",
+        href: "/caffeine-free-coffee-for-ramadan",
+      },
     ],
   },
   {
@@ -32,8 +52,8 @@ const linkColumns: {
     links: [
       { label: "Our Story", href: "/about" },
       { label: "Our Process", href: "/#process" },
-      { label: "Wholesale", href: "/contact" },
-      { label: "Careers", href: "/contact" },
+      { label: "Wholesale", href: "/contact#wholesale" },
+      { label: "Careers", href: "/contact#careers" },
     ],
   },
   {
@@ -41,7 +61,7 @@ const linkColumns: {
     links: [
       { label: "FAQ", href: "/faq" },
       { label: "Shipping & Delivery", href: "/shipping" },
-      { label: "Returns & Exchanges", href: "/returns" },
+      { label: "Returns", href: "/returns" },
       { label: "Track Your Order", href: "/contact#orders" },
       { label: "Contact Us", href: "/contact" },
     ],
@@ -250,7 +270,7 @@ export function Footer() {
         {linkColumns.map((col) => (
           <div key={col.title}>
             <div
-              className="mono"
+              className="mono bal-footer-heading"
               style={{
                 fontSize: 10,
                 letterSpacing: "0.22em",
@@ -299,7 +319,7 @@ export function Footer() {
               marginBottom: 16,
             }}
           >
-            Get brewing tips and new roast news.
+            Brewing tips and new roast news. No spam.
           </p>
           <NewsletterForm />
         </div>

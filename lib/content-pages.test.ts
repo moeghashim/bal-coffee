@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import * as latte from "./caffeine-free-latte.ts";
+import * as alternatives from "./coffee-alternatives.ts";
+import * as gift from "./gift-guide.ts";
 import * as howTo from "./how-to-make-date-seed-coffee.ts";
 import * as vs from "./date-seed-coffee-vs-coffee.ts";
 import {
@@ -25,19 +27,19 @@ const forbidden =
   /\borganic\b|free shipping|best seller|prebiotic|digestion|\bdigest\b|\bgut\b|pregnan|blood sugar|antioxidant|\bvegan\b|weight loss|cholesterol|reflux|\breviews?\b|\[CONFIRM\]|1-2 tsp|1 to 2 teaspoons?|18 to 20 grams|6 oz|\$\d/i;
 
 const titles = [
-  ["Decaf vs Caffeine-Free: Date Seed Coffee vs Coffee", 50],
-  ["How to Make Date Seed Coffee: Step-by-Step Brews | BAL", 54],
-  ["Caffeine-Free Latte at Home: Hot, Iced, No Machine | BAL", 56],
+  ["Date Seed Coffee Taste & Caffeine: vs Regular Coffee | BAL", 58],
+  ["How to Make Coffee from Date Seeds: Roast or Brew | BAL", 55],
+  ["Caffeine-Free Latte Recipe: Hot, Iced, No Machine | BAL", 55],
 ] as const;
 
 const descriptions = [
   [
-    "Decaf vs caffeine-free: decaf starts with coffee beans. Date seed coffee never had caffeine. Compare taste, acidity, and how each one is brewed.",
-    144,
+    "What does date seed coffee taste like? Roasted, smooth and earthy, not a copy of coffee. Compare taste, caffeine and acidity with regular coffee and decaf.",
+    155,
   ],
   [
-    "How to make date seed coffee at home: espresso, drip, French press, pour-over, cold brew, or a cezve. The right grind for each method, step by step.",
-    148,
+    "Make coffee from date seeds two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
+    149,
   ],
   [
     "Make a caffeine-free latte at home, hot or iced, with DateSpresso. No coffee beans and no caffeine. No espresso machine? A GrounDate option is included.",
@@ -198,15 +200,19 @@ test("FAQ JSON-LD matches the visible FAQ copy", () => {
   assertFaqMatches(vs.faqs);
   assertFaqMatches(howTo.faqs);
   assertFaqMatches(latte.faqs);
+  assertFaqMatches(gift.faqs);
+  assertFaqMatches(alternatives.faqs);
   assert.equal(vs.faqs.length, 5);
-  assert.equal(howTo.faqs.length, 6);
+  assert.equal(howTo.faqs.length, 8);
   assert.equal(latte.faqs.length, 5);
+  assert.equal(gift.faqs.length, 5);
+  assert.equal(alternatives.faqs.length, 7);
 });
 
 test("HowTo JSON-LD matches the visible brew and latte steps", () => {
   const pages = [
     {
-      name: "How to make date seed coffee, step by step",
+      name: "How to make coffee from date seeds, step by step",
       description: descriptions[1][0],
       path: howTo.path,
       sections: howTo.methodSections,
@@ -266,7 +272,7 @@ test("HowTo JSON-LD matches the visible brew and latte steps", () => {
 
 test("comparison page schema is article, webpage, breadcrumb, and FAQ", () => {
   const page = {
-    name: "Date seed coffee vs regular coffee: what's actually different",
+    name: "Date seed vs regular coffee: what's actually different",
     description: descriptions[0][0],
     path: vs.path,
   };
@@ -351,4 +357,359 @@ test("page files render the same copy the schema is built from", () => {
   assert.match(productPage, /href="\/how-to-make-date-seed-coffee"/);
   assert.match(productPage, /how to make date seed coffee/);
   assert.match(productPage, /href="\/date-seed-coffee"/);
+});
+
+test("gift guide titles and meta stay within the snippet limits", () => {
+  const seoSource = read("./seo.ts");
+  const title = "Gifts for Decaf Coffee Lovers: Caffeine-Free Guide | BAL";
+  const description =
+    "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.";
+  assert.equal(title.length, 56);
+  assert.equal(title.length <= 60, true);
+  assert.equal(description.length, 160);
+  assert.equal(description.length <= 160, true);
+  assert.equal(seoSource.includes(title), true);
+  assert.equal(seoSource.includes(description), true);
+  assert.equal(
+    seoSource.includes(
+      "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
+    ),
+    true,
+  );
+});
+
+test("gift guide copy uses the approved contact and shipping wording", () => {
+  const serialized = JSON.stringify(gift);
+  assert.equal(serialized.includes("judy@"), false);
+  assert.equal(serialized.includes("judy@balcoffee.com"), false);
+  assert.equal(serialized.includes("info@balcoffee.com"), true);
+  assert.equal(
+    serialized.includes(
+      "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+    ),
+    true,
+  );
+  assert.equal(
+    serialized.includes(
+      "US shipping is $9.99 for one bag, $12.99 for 2 or more bags.",
+    ),
+    true,
+  );
+  assert.equal(serialized.includes("2–3 business days"), false);
+  assert.equal(serialized.includes("2-3 business days"), false);
+  assert.equal(serialized.includes("calculated at checkout"), false);
+  assert.equal(/\borganic\b|free shipping/i.test(serialized), false);
+  assert.equal(
+    /pregnan|blood sugar|antioxidant|weight loss|cholesterol|reflux|prebiotic|digestion|\bgut\b|energy boost|heart disease/i.test(
+      serialized,
+    ),
+    false,
+  );
+  assert.equal(/\breviews?\b/i.test(serialized), false);
+});
+
+test("gift guide schema is article, webpage, breadcrumb, and FAQ", () => {
+  const page = {
+    name: "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
+    description:
+      "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
+    path: gift.path,
+  };
+  const webpage = webPageJsonLd(url, {
+    ...page,
+    about: "Caffeine-free coffee gift guide",
+  });
+  const article = articleJsonLd(url, page);
+  const crumbs = breadcrumbJsonLd(
+    gift.crumbs.map((crumb) => ({
+      name: crumb.name,
+      url: crumb.path === "/" ? url : `${url}${crumb.path}`,
+    })),
+  );
+  const faq = assertFaqMatches(gift.faqs);
+
+  assert.equal(webpage["@id"], `${url}${gift.path}#webpage`);
+  assert.equal(webpage.url, `${url}${gift.path}`);
+  assert.equal(article["@type"], "Article");
+  assert.equal(article.headline, page.name);
+  assert.equal(article.mainEntityOfPage, `${url}${gift.path}`);
+  assert.equal(crumbs.itemListElement.at(-1)?.item, `${url}${gift.path}`);
+  assert.deepEqual(
+    crumbs.itemListElement.map((item) => item.name),
+    ["Home", "Date seed coffee", "Gift guide"],
+  );
+
+  const serialized = JSON.stringify({ webpage, article, crumbs, faq });
+  assert.equal(serialized.includes('"@type":"Product"'), false);
+  assert.equal(serialized.includes('"@type":"Review"'), false);
+  assert.equal(serialized.includes("aggregateRating"), false);
+  assert.equal(serialized.includes("judy@"), false);
+  assert.equal(
+    serialized.includes(
+      "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+    ),
+    true,
+  );
+});
+
+test("gift guide page renders the same copy the schema is built from", () => {
+  const source = read("../app/caffeine-free-coffee-gift-guide/page.tsx");
+  assert.match(source, /articleJsonLd/);
+  assert.match(source, /faqPageJsonLd\(faqs\)/);
+  assert.match(source, /<ContentFaq faqs=\{faqs\}/);
+  assert.match(source, /webPageJsonLd/);
+  assert.match(source, /breadcrumbJsonLd/);
+  assert.doesNotMatch(source, /use client/);
+  assert.doesNotMatch(source, /productJsonLd|aggregateRating|CustomerReviews/);
+  assert.equal(source.includes("judy@"), false);
+
+  for (const faq of gift.faqs) {
+    assert.equal(source.includes(faq.question), false);
+    assert.equal(source.includes(faq.answer), false);
+  }
+
+  const sitemap = read("../lib/sitemap-entries.ts");
+  assert.equal(sitemap.includes(`"${gift.path}"`), true);
+  const footer = read("../components/bal/footer.tsx");
+  assert.match(footer, /href: "\/caffeine-free-coffee-gift-guide"/);
+
+  const hrefs = [
+    "/products/datespresso",
+    "/products/groundate",
+    "/products/eastern-brew",
+    "/products",
+    "/date-seed-coffee",
+    "/how-to-make-date-seed-coffee",
+    "/caffeine-free-latte",
+    "/date-seed-coffee-vs-coffee",
+    "/shipping",
+    "/returns",
+  ];
+  const copy = JSON.stringify(gift);
+  for (const href of hrefs) {
+    assert.equal(copy.includes(`"${href}"`) || copy.includes(href), true, href);
+    const appPath =
+      href === "/products"
+        ? "../app/products/page.tsx"
+        : href.startsWith("/products/")
+          ? "../app/products/[slug]/page.tsx"
+          : `../app${href}/page.tsx`;
+    assert.equal(read(appPath).length > 0, true, appPath);
+  }
+});
+
+test("coffee alternatives titles and meta stay within the snippet limits", () => {
+  const seoSource = read("./seo.ts");
+  const title = "Caffeine-Free Coffee Alternatives: Date Seed, Chicory & More";
+  const description =
+    "Caffeine-free coffee alternatives compared: date seed coffee, chicory, mushroom blends, dandelion, grains, carob and rooibos. Taste, caffeine and brewing.";
+  assert.equal(title.length, 60);
+  assert.equal(title.length <= 60, true);
+  assert.equal(description.length, 154);
+  assert.equal(description.length <= 160, true);
+  assert.equal(seoSource.includes(title), true);
+  assert.equal(seoSource.includes(description), true);
+  assert.equal(
+    seoSource.includes(
+      "Caffeine-free coffee alternatives: an honest comparison",
+    ),
+    true,
+  );
+});
+
+test("coffee alternatives copy uses approved claims, contact, and shipping wording", () => {
+  const serialized = JSON.stringify(alternatives);
+  assert.equal(serialized.includes("judy@"), false);
+  assert.equal(serialized.includes("judy@balcoffee.com"), false);
+  assert.equal(serialized.includes("info@balcoffee.com"), true);
+  assert.equal(
+    serialized.includes(
+      "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+    ),
+    true,
+  );
+  assert.equal(
+    serialized.includes(
+      "US shipping is $9.99 for one bag, $12.99 for 2 or more bags. Those rates are US-only.",
+    ),
+    true,
+  );
+  assert.equal(
+    serialized.includes(
+      "International shipping is charged at the carrier's actual cost, calculated at checkout.",
+    ),
+    true,
+  );
+  assert.equal(serialized.includes("2–3 business days"), false);
+  assert.equal(serialized.includes("2-3 business days"), false);
+  assert.equal(/\borganic\b|free shipping/i.test(serialized), false);
+  assert.equal(
+    /pregnan|blood sugar|antioxidant|weight loss|cholesterol|reflux|prebiotic|digestion|\bgut\b|energy boost|heart disease/i.test(
+      serialized,
+    ),
+    false,
+  );
+  assert.equal(/\breviews?\b/i.test(serialized), false);
+  assert.equal(
+    serialized.includes("100% date seeds") ||
+      serialized.includes("100% roasted date seeds"),
+    true,
+  );
+  assert.match(serialized, /naturally caffeine-free/i);
+  assert.match(serialized, /acid-free/i);
+  assert.match(serialized, /small-batch roasted|roasted in small batches/i);
+  assert.match(serialized, /no additives or preservatives/i);
+});
+
+test("coffee alternatives schema is article, webpage, breadcrumb, and FAQ", () => {
+  const page = {
+    name: "Caffeine-free coffee alternatives: an honest comparison",
+    description:
+      "Caffeine-free coffee alternatives compared: date seed coffee, chicory, dandelion, grains, carob and rooibos. See caffeine, taste, brew methods and acidity.",
+    path: alternatives.path,
+  };
+  const webpage = webPageJsonLd(url, {
+    ...page,
+    about: "Caffeine-free coffee alternatives",
+  });
+  const article = articleJsonLd(url, page);
+  const crumbs = breadcrumbJsonLd(
+    alternatives.crumbs.map((crumb) => ({
+      name: crumb.name,
+      url: crumb.path === "/" ? url : `${url}${crumb.path}`,
+    })),
+  );
+  const faq = assertFaqMatches(alternatives.faqs);
+
+  assert.equal(webpage["@id"], `${url}${alternatives.path}#webpage`);
+  assert.equal(webpage.url, `${url}${alternatives.path}`);
+  assert.equal(article["@type"], "Article");
+  assert.equal(article.headline, page.name);
+  assert.equal(article.mainEntityOfPage, `${url}${alternatives.path}`);
+  assert.equal(
+    crumbs.itemListElement.at(-1)?.item,
+    `${url}${alternatives.path}`,
+  );
+  assert.deepEqual(
+    crumbs.itemListElement.map((item) => item.name),
+    ["Home", "Date seed coffee", "Coffee alternatives"],
+  );
+
+  const serialized = JSON.stringify({ webpage, article, crumbs, faq });
+  assert.equal(serialized.includes('"@type":"Product"'), false);
+  assert.equal(serialized.includes('"@type":"Review"'), false);
+  assert.equal(serialized.includes("aggregateRating"), false);
+  assert.equal(serialized.includes("judy@"), false);
+  assert.equal(
+    serialized.includes(
+      "Ships in 1–2 business days; most orders arrive in 2–5 business days.",
+    ),
+    true,
+  );
+});
+
+test("coffee alternatives page renders the same copy the schema is built from", () => {
+  const source = read("../app/coffee-alternatives/page.tsx");
+  assert.match(source, /articleJsonLd/);
+  assert.match(source, /faqPageJsonLd\(faqs\)/);
+  assert.match(source, /<ContentFaq faqs=\{faqs\}/);
+  assert.match(source, /webPageJsonLd/);
+  assert.match(source, /breadcrumbJsonLd/);
+  assert.doesNotMatch(source, /use client/);
+  assert.doesNotMatch(source, /productJsonLd|aggregateRating|CustomerReviews/);
+  assert.equal(source.includes("judy@"), false);
+
+  for (const faq of alternatives.faqs) {
+    assert.equal(source.includes(faq.question), false);
+    assert.equal(source.includes(faq.answer), false);
+  }
+
+  const sitemap = read("../lib/sitemap-entries.ts");
+  assert.equal(sitemap.includes(`"${alternatives.path}"`), true);
+  const footer = read("../components/bal/footer.tsx");
+  assert.match(footer, /href: "\/coffee-alternatives"/);
+
+  const hrefs = [
+    "/products/datespresso",
+    "/products/groundate",
+    "/products/eastern-brew",
+    "/products",
+    "/date-seed-coffee",
+    "/how-to-make-date-seed-coffee",
+    "/caffeine-free-latte",
+    "/date-seed-coffee-vs-coffee",
+    "/caffeine-free-coffee-gift-guide",
+    "/shipping",
+    "/returns",
+  ];
+  const copy = JSON.stringify(alternatives);
+  for (const href of hrefs) {
+    assert.equal(copy.includes(`"${href}"`) || copy.includes(href), true, href);
+    const appPath =
+      href === "/products"
+        ? "../app/products/page.tsx"
+        : href.startsWith("/products/")
+          ? "../app/products/[slug]/page.tsx"
+          : `../app${href}/page.tsx`;
+    assert.equal(read(appPath).length > 0, true, appPath);
+  }
+
+  const guide = read("../app/date-seed-coffee/page.tsx");
+  assert.match(guide, /href="\/coffee-alternatives"/);
+  const process = read("../components/bal/process.tsx");
+  assert.match(process, /href="\/coffee-alternatives"/);
+});
+
+test("home-roast steps are credited to published recipes and hide BAL roast settings", () => {
+  assert.equal(
+    howTo.roastTitle,
+    "Can you roast date seeds for coffee at home?",
+  );
+  assert.equal(howTo.roastId, "roast-date-seeds-at-home");
+  const roast = JSON.stringify({
+    intro: howTo.roastIntro,
+    steps: howTo.roastSteps,
+    sources: howTo.roastSources,
+    lead: howTo.roastSourcesLead,
+    compare: howTo.roastCompareRows,
+    close: howTo.roastClose,
+    faqs: howTo.faqs,
+  });
+  assert.match(roast, /350–400°F/);
+  assert.match(roast, /25–45 minutes/);
+  assert.match(roast, /heavy-duty/);
+  assert.match(roast, /25–30 smaller pits/);
+  assert.match(roast, /BAL does not publish its roast settings/);
+  assert.match(
+    roast,
+    /not BAL's own roast profile|not BAL's roast method|not BAL's roast settings/,
+  );
+  assert.equal(roast.includes("free shipping"), false);
+  assert.equal(/\borganic\b/i.test(roast), false);
+
+  const hrefs = howTo.roastSources.map((source) => source.href);
+  assert.deepEqual(hrefs, [
+    "https://closedloopcooking.com/caffeine-free-date-seed-coffee/",
+    "https://plantyou.com/date-seed-coffee/",
+    "https://www.tastingtable.com/1588489/roast-date-seeds-coffee/",
+    "https://www.greenprophet.com/2025/08/brew-a-cup-of-delicious-date-seed-coffee/",
+  ]);
+
+  const roastFaq = howTo.faqs.find((item) => item.id === "faq-roast");
+  const pitsFaq = howTo.faqs.find((item) => item.id === "faq-how-many-pits");
+  assert.equal(roastFaq?.question, "How do you roast date seeds for coffee?");
+  assert.equal(pitsFaq?.question, "How many date pits make a cup?");
+  assert.match(roastFaq?.answer ?? "", /not BAL's roast settings/);
+  assert.match(pitsFaq?.answer ?? "", /25–30 smaller pits/);
+
+  const howPage = read("../app/how-to-make-date-seed-coffee/page.tsx");
+  assert.match(howPage, /id=\{roastId\}/);
+  assert.match(howPage, /roastSources/);
+  assert.match(howPage, /roastCompareTitle/);
+  assert.equal(
+    JSON.stringify(howTo.intro).includes('"/date-seed-coffee"'),
+    true,
+  );
+  assert.equal(howTo.closeHref, "/date-seed-coffee");
+  assert.equal(howTo.fromScratchCta.href, "/date-seed-coffee");
 });

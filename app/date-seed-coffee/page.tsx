@@ -1,5 +1,7 @@
 import { ReactNode } from "react";
+import { SamplePageCta } from "components/bal/sample-page-cta";
 import { CustomerReviews } from "components/bal/customer-reviews";
+import { Paragraphs as RichParagraphs } from "components/bal/content-page";
 import { LinkedCopy } from "components/bal/linked-copy";
 import { Footer } from "components/bal/footer";
 import { Grain } from "components/bal/grain";
@@ -31,6 +33,8 @@ import {
   tasteClose,
   tasteIntro,
   whatIs,
+  whereToBuy,
+  whereToBuyTitle,
 } from "lib/date-seed-coffee";
 import { getProduct } from "lib/products";
 import {
@@ -227,7 +231,7 @@ export default async function DateSeedCoffeePage() {
               }}
             >
               <a
-                href="#choose-your-brew"
+                href="#where-to-buy"
                 className="mono"
                 style={{
                   padding: "14px 24px",
@@ -242,8 +246,25 @@ export default async function DateSeedCoffeePage() {
                   gap: 8,
                 }}
               >
-                Choose your brew
+                Where to buy
                 <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href="#choose-your-brew"
+                className="mono"
+                style={{
+                  padding: "14px 22px",
+                  border: "1px solid var(--ink)",
+                  color: "var(--ink)",
+                  fontSize: 11,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  borderRadius: 2,
+                  display: "inline-flex",
+                  alignItems: "center",
+                }}
+              >
+                Choose your brew
               </a>
               <a
                 href="/products"
@@ -303,6 +324,14 @@ export default async function DateSeedCoffeePage() {
           <Paragraphs text={pitCoffee} />
         </Prose>
 
+        <Prose
+          id="where-to-buy"
+          title={whereToBuyTitle}
+          headingId="where-to-buy-heading"
+        >
+          <RichParagraphs blocks={[...whereToBuy]} />
+        </Prose>
+
         <Prose title={priceTitle}>
           <p>{priceBody}</p>
           <p style={{ marginTop: 16 }}>
@@ -320,11 +349,13 @@ export default async function DateSeedCoffeePage() {
             </a>
             . Brewing steps for each bag are in{" "}
             <a href="/how-to-make-date-seed-coffee" style={linkStyle}>
-              how to make date seed coffee
+              how to make coffee from date seeds
             </a>
             .
           </p>
         </Prose>
+
+        <SamplePageCta />
 
         <Prose id="taste" title="What does date seed coffee taste like?">
           <Paragraphs text={tasteIntro} />
@@ -370,6 +401,18 @@ export default async function DateSeedCoffeePage() {
             <a href="/date-seed-coffee-vs-coffee" style={linkStyle}>
               date seed coffee compares with regular coffee
             </a>
+            , or how it sits among other{" "}
+            <a href="/coffee-alternatives" style={linkStyle}>
+              caffeine-free coffee alternatives
+            </a>
+            . Side-by-side comparisons:{" "}
+            <a href="/date-seed-coffee-vs-decaf" style={linkStyle}>
+              date seed coffee vs decaf
+            </a>{" "}
+            and{" "}
+            <a href="/date-seed-coffee-vs-chicory" style={linkStyle}>
+              date seed coffee vs chicory coffee
+            </a>
             .
           </p>
         </Prose>
@@ -411,16 +454,12 @@ export default async function DateSeedCoffeePage() {
           <p style={{ marginTop: 18 }}>{chooseNote}</p>
         </Prose>
 
-        <Prose
-          title="How to make date seed coffee"
-          wide
-          headingId="brew-heading"
-        >
+        <Prose title="Brew your bag at home" wide headingId="brew-heading">
           <p>{brewIntro}</p>
           <p style={{ marginTop: 16 }}>
-            Step-by-step instructions for each method are in the{" "}
+            Step-by-step instructions for each method are in{" "}
             <a href="/how-to-make-date-seed-coffee" style={linkStyle}>
-              brewing guide
+              how to make coffee from date seeds
             </a>
             .
           </p>

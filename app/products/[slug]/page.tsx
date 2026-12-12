@@ -1,12 +1,17 @@
 import { AddToCartButton } from "components/bal/add-to-cart-button";
+import { LinkedFirstPhrase } from "components/bal/linked-copy";
 import { BenefitsStrip } from "components/bal/benefits-strip";
 import { Footer } from "components/bal/footer";
 import { Grain } from "components/bal/grain";
 import { JsonLd } from "components/bal/json-ld";
 import { Nav } from "components/bal/nav";
 import { ProductCard } from "components/bal/product-card";
-import { ProductMedia } from "components/bal/product-media";
-import { ProductFacts } from "components/bal/product-facts";
+import {
+  ProductMerchantFacts,
+  ProductShippingNote,
+} from "components/bal/product-facts";
+import { ProductGallery } from "components/bal/product-gallery";
+import { StickyProductAtc } from "components/bal/sticky-product-atc";
 import { SampleCta } from "components/bal/sample-cta";
 import {
   ProductRatingSummary,
@@ -30,7 +35,10 @@ import {
   pageMetadata,
   productJsonLd,
 } from "lib/seo";
+import { bagCardPhotos } from "lib/homepage-media";
+import { isSampleHandle } from "lib/sample";
 import { productImageAlt } from "lib/products";
+import { shopperDescriptionLines, shopperIngredients } from "lib/shopper-copy";
 import { baseUrl } from "lib/utils";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -61,18 +69,22 @@ export async function generateMetadata({
 
   const seo = coffeeSeo(product.slug);
   const description = seo?.description || product.blurb || product.name;
+  const pack = bagCardPhotos[product.slug];
   const shareImage = product.images?.[0];
+  const image = pack
+    ? { url: `${baseUrl}${pack.src}`, alt: pack.alt }
+    : shareImage?.url
+      ? {
+          url: shareImage.url,
+          alt: productImageAlt(product, shareImage),
+        }
+      : undefined;
 
   return pageMetadata({
     title: seo?.title || `${product.name} | BAL Coffee`,
     description,
     path: `/products/${product.slug}`,
-    image: shareImage?.url
-      ? {
-          url: shareImage.url,
-          alt: productImageAlt(product, shareImage),
-        }
-      : undefined,
+    image,
   });
 }
 
@@ -255,7 +267,7 @@ function StoryBand() {
               href="/date-seed-coffee"
               style={{ color: "var(--ink)", fontSize: 14 }}
             >
-              What date seed coffee is, including date pit coffee →
+              Date seed coffee (date pit coffee): what it is and where to buy →
             </a>
             <a
               href="/how-to-make-date-seed-coffee"
@@ -272,11 +284,15 @@ function StoryBand() {
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
+  if (isSampleHandle(slug)) {
+    permanentRedirect("/#sample");
+  }
+
   const product = await getProductWithShopify(slug);
 
   // category "drink" is set by isCafeDrink in lib/catalog.ts. Prepared drinks
   // are event/POS only and must not render on the public site. The 20g sample
-  // (category "sample") is sold only through the sample call to action.
+  // has no PDP; /products/sample redirects to the homepage sample section.
   if (
     !product ||
     product.category === "drink" ||
@@ -310,12 +326,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
       : [undefined, undefined, undefined, undefined];
   const heading = seo?.h1 ?? product.name;
   const hasLongName = heading.length > 42;
-  const descriptionLines =
+  const descriptionLines = shopperDescriptionLines(
     product.descriptionLines && product.descriptionLines.length > 0
       ? product.descriptionLines
       : product.description
         ? [product.description]
-        : [];
+        : [],
+    product.brewSteps.map((step) => step.body),
+  );
   const productUrl = `${baseUrl}/products/${product.slug}`;
 
   return (
@@ -348,7 +366,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
       ) : null}
       {gaMeasurementId() ? (
         <GaViewItem
-          itemId={product.merchandiseId || product.productId}
+          productId={product.productId}
+          variantId={product.merchandiseId}
           itemName={product.name}
           price={product.priceAmount}
         />
@@ -384,76 +403,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 alignItems: "start",
               }}
             >
-              <div>
-                <div
-                  className="bal-product-main-visual"
-                  style={{
-                    position: "relative",
-                    overflow: "hidden",
-                    borderRadius: 10,
-                    border: "1px solid rgba(77,56,36,0.16)",
-                    aspectRatio: "1.16 / 1",
-                  }}
-                >
-                  <ProductMedia product={product} priority />
-                  {product.badge ? (
-                    <span
-                      className="mono"
-                      style={{
-                        position: "absolute",
-                        left: 18,
-                        top: 18,
-                        width: 66,
-                        height: 66,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: 999,
-                        border: "1px solid rgba(255,244,232,0.7)",
-                        background: "rgba(50,24,13,0.82)",
-                        color: "#fff4e8",
-                        fontSize: 10,
-                        textAlign: "center",
-                        lineHeight: 1.1,
-                      }}
-                    >
-                      {product.badge}
-                    </span>
-                  ) : null}
-                </div>
-                <div
-                  className="bal-product-thumbs"
-                  style={{
-                    marginTop: 12,
-                    display: "grid",
-                    gridTemplateColumns: "repeat(4, 1fr)",
-                    gap: 12,
-                  }}
-                >
-                  {productImages.map((image, item) => (
-                    <div
-                      key={image?.url || item}
-                      style={{
-                        overflow: "hidden",
-                        borderRadius: 8,
-                        border:
-                          item === 0
-                            ? "2px solid #32180d"
-                            : "1px solid rgba(77,56,36,0.18)",
-                        aspectRatio: "1.35 / 1",
-                      }}
-                    >
-                      <ProductMedia
-                        product={product}
-                        image={image}
-                        compact
-                        targetWidth={480}
-                        sizes="(max-width: 768px) 22vw, 180px"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <ProductGallery
+                product={product}
+                images={productImages}
+                badge={product.badge}
+              />
 
               <div style={{ paddingTop: 2 }}>
                 <h1
@@ -477,21 +431,39 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 >
                   {product.price}
                 </p>
-                {product.capsule ? (
+                <ProductShippingNote />
+                <div
+                  style={{
+                    marginTop: 18,
+                    borderTop: "1px solid rgba(77,56,36,0.16)",
+                    paddingTop: 14,
+                  }}
+                >
                   <p
                     style={{
-                      marginTop: 14,
-                      maxWidth: 520,
-                      fontSize: 15,
-                      lineHeight: 1.5,
+                      marginBottom: 8,
+                      fontSize: 12,
                       color: "var(--ink-2)",
                     }}
                   >
-                    {product.capsule}
+                    Quantity
                   </p>
-                ) : null}
-                <ProductFacts product={product} />
-                <ProductDescription lines={descriptionLines} />
+                  <div className="bal-product-add-to-cart">
+                    <AddToCartButton
+                      product={{
+                        productId: product.productId,
+                        merchandiseId: product.merchandiseId,
+                        handle: product.shopifyHandle,
+                        title: product.name,
+                        amount: String(product.priceAmount ?? 0),
+                        currencyCode: product.currencyCode ?? "USD",
+                        availableForSale: product.availableForSale,
+                      }}
+                      showQuantity
+                    />
+                  </div>
+                  <SampleCta offer={sampleOffer} offers={sampleOffers} />
+                </div>
                 <div
                   style={{
                     marginTop: 18,
@@ -526,94 +498,62 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     Roasted date seeds
                   </span>
                 </div>
+              </div>
+            </div>
 
-                <div
+            <div className="bal-product-details" style={{ marginTop: 28 }}>
+              <ProductMerchantFacts product={product} />
+              {product.capsule ? (
+                <p
                   style={{
-                    marginTop: 22,
-                    borderTop: "1px solid rgba(77,56,36,0.16)",
-                    paddingTop: 14,
+                    marginTop: 16,
+                    maxWidth: 720,
+                    fontSize: 15,
+                    lineHeight: 1.5,
+                    color: "var(--ink-2)",
                   }}
                 >
+                  <LinkedFirstPhrase
+                    text={product.capsule}
+                    phrase="date seed coffee"
+                    href="/date-seed-coffee"
+                  />
+                </p>
+              ) : null}
+              <ProductDescription lines={descriptionLines} />
+              {product.notes.length > 0 ? (
+                <section style={{ marginTop: 24 }}>
+                  <h2
+                    className="serif"
+                    style={{
+                      fontSize: 22,
+                      fontWeight: 400,
+                      color: "var(--ink)",
+                    }}
+                  >
+                    What it tastes like
+                  </h2>
                   <p
                     style={{
-                      marginBottom: 8,
-                      fontSize: 12,
-                      color: "var(--ink-2)",
+                      marginTop: 12,
+                      fontSize: 15,
+                      color: "var(--ink)",
                     }}
                   >
-                    Quantity
+                    {product.notes.join(" · ")}
                   </p>
-                  <div className="bal-product-add-to-cart">
-                    <AddToCartButton
-                      product={{
-                        merchandiseId: product.merchandiseId,
-                        handle: product.shopifyHandle,
-                        title: product.name,
-                        amount: String(product.priceAmount ?? 0),
-                        currencyCode: product.currencyCode ?? "USD",
-                        availableForSale: product.availableForSale,
-                      }}
-                      showQuantity
-                    />
-                  </div>
-                  <SampleCta offer={sampleOffer} offers={sampleOffers} />
-                </div>
-
-                <div
-                  style={{
-                    marginTop: 14,
-                    display: "grid",
-                    gridTemplateColumns: "1fr 174px",
-                    gap: 32,
-                    alignItems: "start",
-                  }}
-                >
-                  <div>
-                    <p
-                      style={{
-                        marginTop: 14,
-                        fontSize: 13,
-                        lineHeight: 1.5,
-                        color: "var(--ink-soft)",
-                      }}
-                    >
-                      <a href="/faq#decaf" style={{ color: "var(--ink)" }}>
-                        How it differs from decaf
-                      </a>
-                      .
-                    </p>
-                  </div>
-
-                  <aside
-                    style={{
-                      padding: 18,
-                      border: "1px solid rgba(77,56,36,0.16)",
-                      borderRadius: 10,
-                      background: "rgba(255,252,246,0.72)",
-                    }}
-                  >
-                    <h2
-                      className="serif"
-                      style={{
-                        fontSize: 18,
-                        fontWeight: 400,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      What it tastes like
-                    </h2>
-                    <p
-                      style={{
-                        marginTop: 18,
-                        fontSize: 14,
-                        color: "var(--ink)",
-                      }}
-                    >
-                      {product.notes.join(" · ")}
-                    </p>
-                  </aside>
-                </div>
-              </div>
+                </section>
+              ) : null}
+              <p
+                style={{
+                  marginTop: 16,
+                  fontSize: 14,
+                  lineHeight: 1.5,
+                  color: "var(--ink-2)",
+                }}
+              >
+                <a href="/faq#decaf">How it differs from decaf</a>.
+              </p>
             </div>
 
             <BenefitsStrip />
@@ -746,11 +686,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     how to make date seed coffee
                   </a>
                   . The drink itself, including why date pit coffee is the same
-                  thing, is on{" "}
+                  thing, is covered on the{" "}
                   <a href="/date-seed-coffee" style={{ color: "var(--ink)" }}>
-                    the date seed coffee guide
-                  </a>
-                  .
+                    date seed coffee
+                  </a>{" "}
+                  page.
                   {product.slug === "datespresso" ? (
                     <>
                       {" "}
@@ -794,17 +734,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     color: "var(--ink-2)",
                   }}
                 >
-                  <strong>Ingredients:</strong> {product.ingredients}
-                </p>
-                <p
-                  style={{
-                    marginTop: 12,
-                    fontSize: 13,
-                    lineHeight: 1.45,
-                    color: "var(--ink-2)",
-                  }}
-                >
-                  Roasted date seeds. No coffee beans.
+                  {shopperIngredients(product.ingredients)}
                 </p>
               </section>
             </div>
@@ -920,7 +850,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
           </div>
         </section>
+        <StickyProductAtc
+          product={{
+            productId: product.productId,
+            merchandiseId: product.merchandiseId,
+            handle: product.shopifyHandle,
+            title: product.name,
+            amount: String(product.priceAmount ?? 0),
+            currencyCode: product.currencyCode ?? "USD",
+            availableForSale: product.availableForSale,
+          }}
+          priceLabel={product.price}
+        />
       </main>
+
       <Footer />
       <Grain />
     </>

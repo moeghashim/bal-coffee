@@ -124,8 +124,12 @@ const questions: { id: string; question: string; answer: ReactNode }[] = [
     question: "How much is shipping?",
     answer: (
       <>
-        Shipping costs are calculated at checkout, before you pay. Delivery
-        takes 2–3 business days within the US. See{" "}
+        US shipping is $9.99 for one 12 oz bag, and $12.99 for 2 or more, by
+        USPS Ground Advantage, shown before you pay. Those rates are US-only.
+        International shipping is charged at the carrier&apos;s actual cost,
+        calculated at checkout. Priority Mail is available at checkout as a paid
+        faster US option. Bags ship in 1–2 business days; most orders arrive in
+        2–5 business days. See{" "}
         <a href="/shipping" style={{ color: "var(--terra-deep)" }}>
           shipping and delivery
         </a>{" "}
@@ -137,13 +141,13 @@ const questions: { id: string; question: string; answer: ReactNode }[] = [
     id: "sample",
     question: "Can I try a sample before buying a bag?",
     answer:
-      "Yes. Each sample is 20g, enough for one cup, and is $0. DateSpresso, GrounDate, and Eastern Brew are the same 100% date seeds; the only difference is the grind size. DateSpresso is ground for espresso machines, GrounDate is ground for traditional coffee machines and pour-over, and Eastern Brew is ground fine for a Turkish-style cup in a cezve or dallah. Pick one or try all three, one of each per order. You pay the shipping: samples ship by USPS Ground Advantage at the rate shown at checkout, separately from any bags.",
+      "Yes. Each sample is 20g, enough for one cup, and is $0. DateSpresso, GrounDate, and Eastern Brew are the same 100% date seeds; the only difference is the grind size. DateSpresso is ground for espresso machines, GrounDate is ground for traditional coffee machines and pour-over, and Eastern Brew is ground fine for a Turkish-style cup in a cezve or dallah. Pick one or try all three; samples are limited to one of each blend per customer. You pay the shipping: samples ship by USPS Ground Advantage at the rate shown at checkout, separately from any bags.",
   },
   {
     id: "where",
     question: "Where does BAL ship?",
     answer:
-      "BAL is an online-only company based in Houston, Texas. We sell and ship to addresses across the United States. Checkout shows the methods available for your address.",
+      "BAL is an online-only company based in Houston, Texas. We ship to addresses across the United States and internationally. US shipping is $9.99 for one bag, $12.99 for 2 or more. International shipping is charged at the carrier's actual cost, calculated at checkout. Checkout shows the methods and cost for your address.",
   },
   {
     id: "track",

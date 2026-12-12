@@ -9,6 +9,7 @@ import { CartProvider } from "lib/commerce/cart-client";
 import { getShopAnalytics } from "lib/commerce/analytics-shop";
 import { AnalyticsTracker } from "components/bal/analytics-tracker";
 import { CartAnalyticsBridge } from "components/bal/cart-analytics-bridge";
+import { GaConsentSync } from "components/bal/ga-consent";
 import { GaScripts } from "components/bal/ga-scripts";
 
 // Latin subsets of Fraunces and Inter Tight, vendored so the build does not
@@ -87,6 +88,7 @@ export default async function RootLayout({
       <body>
         <JsonLd data={organizationJsonLd(baseUrl)} />
         <JsonLd data={websiteJsonLd(baseUrl)} />
+        <GaConsentSync />
         {shopAnalytics ? (
           <Suspense fallback={null}>
             <AnalyticsTracker shop={shopAnalytics} />

@@ -12,9 +12,14 @@ import { ProductMedia } from "components/bal/product-media";
 import { GaViewCart } from "components/bal/ga-events";
 import { useCart, useCartForm, type CartLine } from "lib/commerce/cart-client";
 import { cartLinesToGaItems, trackCheckoutClick } from "lib/ga";
+import {
+  bagShippingLabel,
+  totalWithBagShipping,
+} from "lib/commerce/bag-shipping";
 import { formatPrice } from "lib/commerce/money";
 import { getProductByShopifyHandle, type Product } from "lib/products";
 import {
+  SAMPLE_LIMIT_NOTE,
   SAMPLE_LIMIT_PER_BLEND,
   SAMPLE_GRINDS,
   bagHandleForBlend,
@@ -22,6 +27,7 @@ import {
   cartHasSample,
   isSampleCartLine,
 } from "lib/sample";
+import { samplePackAsShopifyImage, samplePackPhotoFor } from "lib/sample-media";
 import type { ShopifyImage } from "lib/shopify";
 
 type Money = { amount: string; currencyCode: string };
@@ -34,16 +40,42 @@ function displayProductForSampleLine(line: CartLine): Product {
   const bagHandle = bagHandleForBlend(blend) ?? "";
   const bag = getProductByShopifyHandle(bagHandle);
   const grind = SAMPLE_GRINDS[bagHandle];
-  const base = displayProductForLine(line, false);
+  const shopifyImage = lineImage(line);
+  const pack = samplePackPhotoFor({
+    bagSlug: bag?.slug,
+    bagHandle,
+    blend,
+  });
+  const images = shopifyImage
+    ? [shopifyImage]
+    : pack
+      ? [samplePackAsShopifyImage(pack)]
+      : undefined;
+
   return {
-    ...(bag ?? base),
     name: blend ? `20g sample: ${blend}` : "20g sample",
+    // Link to the full bag; the sample has no product page.
+    slug: bag?.slug ?? "",
+    shopifyHandle: line.merchandise?.product?.handle ?? "sample",
     type: grind
       ? `20g, one cup. Same date seeds, ${grind}.`
       : "20g, enough for one cup",
+    category: "sample",
+    badge: "",
+    blurb: "",
+    price: "$0",
+    description: "",
     notes: [SAMPLE_SHIPPING_NOTE],
-    // Link to the full bag; the sample has no product page.
-    slug: bag?.slug ?? "",
+    details: [],
+    benefits: [],
+    ingredients: "",
+    nutrition: [],
+    brewSteps: [],
+    kind: "bag-dark",
+    accent: "#351c10",
+    size: "20 g",
+    images,
+    missingImage: !images,
   };
 }
 
@@ -123,8 +155,9 @@ function EmptyCartPanel() {
           borderRadius: 6,
           background: "#32180d",
           color: "#fff4e8",
-          fontSize: 11,
+          fontSize: 13,
           letterSpacing: 0,
+          whiteSpace: "nowrap",
         }}
       >
         Shop products
@@ -251,7 +284,7 @@ function CartLineRow({ line }: { line: CartLine }) {
           <span
             style={{ display: "block", fontSize: 11, color: "var(--ink-2)" }}
           >
-            One of each per order
+            One per customer
           </span>
           {line.quantity > SAMPLE_LIMIT_PER_BLEND ? (
             <button
@@ -423,15 +456,19 @@ function OrderSummary() {
   const subtotal = useCart((state) => state.data.cost?.subtotalAmount) as
     | Money
     | undefined;
-  const total = useCart((state) => state.data.cost?.totalAmount) as
-    | Money
-    | undefined;
   const checkoutUrl = useCart((state) => state.data.checkoutUrl) as
     | string
     | null
     | undefined;
   const lines = useCart((state) => state.data.lines.nodes) as CartLine[];
   const hasSample = cartHasSample(lines);
+  const hasBag = lines.some((line) => !isSampleCartLine(line));
+  const bagQuantity = lines.reduce(
+    (sum, line) => (isSampleCartLine(line) ? sum : sum + (line.quantity ?? 0)),
+    0,
+  );
+  const bagShipping = bagShippingLabel(bagQuantity);
+  const total = totalWithBagShipping(subtotal, bagQuantity);
   const tooManySamples = cartExceedsSampleLimit(lines);
   const canCheckout = Boolean(checkoutUrl) && !tooManySamples;
 
@@ -467,9 +504,14 @@ function OrderSummary() {
         >
           <span style={{ fontSize: 14, color: "var(--ink-2)" }}>Shipping</span>
           <span style={{ fontSize: 15, color: "var(--ink-2)" }}>
-            Calculated at checkout
+            {bagShipping ?? "Calculated at checkout"}
           </span>
         </div>
+        {hasBag ? (
+          <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--ink-2)" }}>
+            US shipping: $9.99 for one bag, $12.99 for 2 or more.
+          </p>
+        ) : null}
         {hasSample ? (
           <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--ink-2)" }}>
             Samples ship separately from bags, with their own USPS Ground
@@ -485,8 +527,7 @@ function OrderSummary() {
               color: "var(--terra-deep)",
             }}
           >
-            One sample of each blend per order. Remove the extra sample to check
-            out.
+            {SAMPLE_LIMIT_NOTE} Remove the extra sample to check out.
           </p>
         ) : null}
         <div
@@ -543,7 +584,7 @@ function OrderSummary() {
           if (!checkoutUrl) return;
           trackCheckoutClick(cartLinesToGaItems(lines));
         }}
-        className="mono"
+        className="mono bal-cart-checkout-inline"
         style={{
           marginTop: 28,
           display: "flex",
@@ -562,6 +603,45 @@ function OrderSummary() {
         Proceed to Checkout
       </a>
       <PaymentBadges />
+      <div className="bal-cart-checkout-bar">
+        <div>
+          <p className="mono bal-cart-checkout-bar-label">Total</p>
+          <p className="serif bal-cart-checkout-bar-total">
+            {total ? formatPrice(total, { withCents: true }) : "—"}
+          </p>
+        </div>
+        <a
+          href={canCheckout ? checkoutUrl || "#" : "#"}
+          aria-disabled={canCheckout ? undefined : true}
+          onClick={(event) => {
+            if (!canCheckout) {
+              event.preventDefault();
+              return;
+            }
+            if (!checkoutUrl) return;
+            trackCheckoutClick(cartLinesToGaItems(lines));
+          }}
+          className="mono"
+          style={{
+            display: "flex",
+            minHeight: 48,
+            minWidth: 180,
+            padding: "0 18px",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: 9,
+            background: "#32180d",
+            color: "#fff4e8",
+            fontSize: 13,
+            letterSpacing: 0,
+            whiteSpace: "nowrap",
+            pointerEvents: canCheckout ? undefined : "none",
+            opacity: canCheckout ? 1 : 0.6,
+          }}
+        >
+          Proceed to Checkout
+        </a>
+      </div>
     </aside>
   );
 }
@@ -614,7 +694,13 @@ function RelatedProducts({
   );
 }
 
-export function CartContents({ products }: { products: Product[] }) {
+export function CartContents({
+  products,
+  emptyOnServer = false,
+}: {
+  products: Product[];
+  emptyOnServer?: boolean;
+}) {
   const lines = useCart((state) => state.data.lines.nodes) as CartLine[];
   const loading = useCart((state) => state.loading);
   const hasItems = lines.length > 0;
@@ -627,7 +713,7 @@ export function CartContents({ products }: { products: Product[] }) {
   return (
     <>
       <GaViewCart />
-      {loading ? (
+      {loading && !hasItems && !emptyOnServer ? (
         <div
           aria-hidden
           style={{

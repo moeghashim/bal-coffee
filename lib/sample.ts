@@ -4,7 +4,8 @@
  *
  * Shopify: product handle `sample`, tagged `sample`, one variant per blend
  * (option "Blend"), $0, SKUs BAL-SMP-*. Each is 20g, enough for one cup; the
- * three are the same date seeds in different grinds. One of each per order. It ships from its own "Samples"
+ * three are the same date seeds in different grinds. One of each blend per
+ * customer. It ships from its own "Samples"
  * delivery profile, so the customer pays a separate USPS Ground Advantage rate
  * at checkout. The sample stays out of the public catalog, the sitemap,
  * product JSON-LD, and Merchant Center. The call to action only renders when
@@ -22,7 +23,12 @@ export const SAMPLE_GA_CATEGORY = "sample";
  * descriptions; do not add grind claims that are not there.
  */
 export const SAMPLE_TERMS =
-  "Each sample is 20g, enough for one cup. All three are the same 100% date seeds; the only difference is the grind size. Each sample is $0, and you pay the USPS Ground Advantage shipping rate shown at checkout. Samples ship separately from any bags. One of each blend per order.";
+  "Each sample is 20g, enough for one cup. All three are the same 100% date seeds; the only difference is the grind size. Each sample is $0, and you pay the USPS Ground Advantage shipping rate shown at checkout. Samples ship separately from any bags. One sample of each blend per customer.";
+/** Shorter homepage line. Product pages keep the full terms above. */
+export const SAMPLE_TERMS_SHORT =
+  "Enough for one cup. The sample is $0; you pay shipping at checkout. Try one blend, or all three. One sample of each blend per customer.";
+/** Short, customer-facing statement of the limit. Reused across the site. */
+export const SAMPLE_LIMIT_NOTE = "One sample of each blend per customer.";
 /** Quantity allowed for each blend's sample in one order. */
 export const SAMPLE_LIMIT_PER_BLEND = 1;
 
@@ -45,6 +51,7 @@ export const SAMPLE_GRINDS: Readonly<Record<string, string>> = {
 
 export type SampleOffer = {
   merchandiseId: string;
+  productId?: string;
   blend: string;
   bagHandle: string;
   grind: string;
@@ -62,6 +69,7 @@ type SampleSourceVariant = {
 };
 
 type SampleSourceProduct = {
+  id?: string;
   handle: string;
   tags?: string[];
   variants: { nodes: SampleSourceVariant[] };
@@ -108,6 +116,7 @@ export function pickSampleOffer(
   if (!variant || !variant.availableForSale) return undefined;
   return {
     merchandiseId: variant.id,
+    productId: sample.id,
     blend,
     bagHandle,
     grind: SAMPLE_GRINDS[bagHandle] ?? "",

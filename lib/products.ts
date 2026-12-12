@@ -147,6 +147,9 @@ export function productImageAlt(
   if (product.category === "drink") {
     return `${product.name} café drink`;
   }
+  if (product.category === "sample") {
+    return `${product.name} sample pack`;
+  }
   return (
     COFFEE_ALT_FALLBACK[product.slug] ??
     `${product.name} bag of roasted date seeds`

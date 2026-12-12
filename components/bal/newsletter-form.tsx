@@ -132,7 +132,7 @@ export function NewsletterForm() {
         aria-busy={status === "loading"}
         style={{
           padding: "12px 20px",
-          background: "#77783a",
+          background: "#4d4d33",
           color: "#fff4e8",
           fontSize: 11,
           letterSpacing: 0,

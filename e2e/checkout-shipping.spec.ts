@@ -18,7 +18,9 @@ test("checkout shows a non-zero USPS rate for a Houston address", async ({
   await expect(page.getByText(/added to cart/i)).toBeVisible();
   await page.goto("/cart");
 
-  const checkout = page.getByRole("link", { name: /proceed to checkout/i });
+  const checkout = page
+    .getByRole("link", { name: /proceed to checkout/i })
+    .locator("visible=true");
   const href = await checkout.getAttribute("href");
   expect(href, "checkout href").toBeTruthy();
   await page.goto(href!);

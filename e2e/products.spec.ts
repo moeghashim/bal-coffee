@@ -30,13 +30,15 @@ test("products page lists the live catalog", async ({ page }) => {
   const response = await page.goto("/products");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "Shop Date Seed Coffee | Espresso, Drip & Cezve, $26.99",
+    "Shop Date Seed Coffee: DateSpresso, GrounDate & Eastern Brew",
   );
   await expect(
     page.getByRole("heading", { name: "Shop date seed coffee", level: 1 }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "what date seed coffee is" }),
+    page.getByRole("link", {
+      name: "about date seed coffee, also called date pit coffee,",
+    }),
   ).toHaveAttribute("href", "/date-seed-coffee");
   for (const name of productNames) {
     await expect(page.getByText(name, { exact: false }).first()).toBeVisible();
@@ -44,7 +46,7 @@ test("products page lists the live catalog", async ({ page }) => {
 });
 
 const productTitles = {
-  datespresso: "DateSpresso | Caffeine-Free Date Espresso | BAL Coffee",
+  datespresso: "DateSpresso | Date Seed Espresso, Caffeine-Free | BAL Coffee",
   groundate: "GrounDate | Caffeine-Free Drip Date Seed Coffee | BAL",
   "eastern-brew": "Eastern Brew | Turkish-Style Coffee, Caffeine-Free | BAL",
 } as const;
@@ -66,3 +68,18 @@ for (const slug of productSlugs) {
     ).toBeVisible();
   });
 }
+
+test("the sample product URL redirects to the homepage sample section", async ({
+  page,
+  request,
+}) => {
+  const redirect = await request.get("/products/sample", { maxRedirects: 0 });
+  expect(redirect.status()).toBe(308);
+  expect(redirect.headers().location ?? "").toMatch(/#sample/);
+  const response = await page.goto("/products/sample");
+  expect(response?.ok()).toBeTruthy();
+  await expect(page).toHaveURL(/\/#sample$/);
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Try a 20g sample first" }),
+  ).toBeVisible();
+});

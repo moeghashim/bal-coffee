@@ -18,8 +18,11 @@ export const crumbs = [
   { name: "Caffeine-free latte", path },
 ] as const;
 
-export const intro =
-  "A caffeine-free latte is espresso-style shots and steamed or cold milk, made with something other than coffee beans. With BAL's DateSpresso, use it in any espresso machine (we recommend a dual-wall filter or a stronger setting than you would for fresh ground espresso) and add milk. DateSpresso pairs well with oat milk. It's naturally caffeine-free, so it isn't a decaf latte, which still starts with coffee beans. It works hot or iced.";
+export const intro = [
+  "A caffeine-free latte is espresso-style shots and steamed or cold milk, made with something other than coffee beans. With BAL's DateSpresso, roasted ",
+  { href: "/date-seed-coffee", label: "date seed coffee" },
+  " ground for espresso machines, use it in any espresso machine (we recommend a dual-wall filter or a stronger setting than you would for fresh ground espresso) and add milk. DateSpresso pairs well with oat milk. It's naturally caffeine-free, so it isn't a decaf latte, which still starts with coffee beans. It works hot or iced.",
+] as const;
 
 export const heroActions = [
   {
@@ -162,13 +165,13 @@ export const about: RichText[] = [
     "BAL is based in Houston and roasts 100% date seeds in small batches. It's acid-free, naturally caffeine-free and sold in 12 oz bags, shipped to addresses across the US. ",
     {
       href: "/shipping",
-      label: "Shipping is calculated at checkout",
+      label: "See US shipping rates for 12 oz bags",
     },
     ".",
   ],
   [
     "Looking for a ",
-    { href: "/", label: "caffeine-free coffee alternative" },
+    { href: "/coffee-alternatives", label: "caffeine-free coffee alternative" },
     " for every day? That's what BAL makes.",
   ],
 ];

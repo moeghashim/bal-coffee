@@ -32,7 +32,7 @@ export const facts = [
 ] as const;
 
 export const intro =
-  "Date seed coffee is a coffee-style drink made by roasting and grinding the seed inside a date, also called the date pit. There are no coffee beans in it, so it is naturally caffeine-free. BAL roasts 100% date seeds in small batches and grinds them three ways, for espresso, for drip and French press, and for a Turkish-style cezve.";
+  "Buy date seed coffee, also called date pit coffee, from BAL. It is a coffee-style drink made by roasting and grinding the seed inside a date. There are no coffee beans in it, so it is naturally caffeine-free. BAL roasts 100% date seeds in small batches and grinds them three ways, for espresso, for drip and French press, and for a Turkish-style cezve. Three 12 oz bags, $26.99 each, shipped across the US.";
 
 export const whatIs = [
   "Every date has one long, hard seed at its center. Most get thrown away. Roast that seed, grind it, and brew it like coffee, and you get a warm, dark cup with a roasted aroma. That cup is date seed coffee, also known as date pit coffee.",
@@ -48,7 +48,50 @@ export const pitCoffee = [
 export const priceTitle = "Date seed coffee price";
 
 export const priceBody =
-  "A 12 oz bag is $26.99. You get one grind of 100% roasted date seeds, naturally caffeine-free and acid-free, roasted in small batches, with no additives or preservatives. US shipping takes 2-3 business days, and the rate is calculated at checkout.";
+  "A 12 oz bag is $26.99. You get one grind of 100% roasted date seeds, naturally caffeine-free and acid-free, roasted in small batches, with no additives or preservatives. US shipping is $9.99 for one bag, $12.99 for 2 or more. Ships in 1–2 business days; most orders arrive in 2–5 business days. International shipping is charged at the carrier's actual cost at checkout; there is no flat or free international rate.";
+
+export const whereToBuyTitle = "Where to buy date seed coffee in the US";
+
+export const whereToBuy = [
+  [
+    "BAL sells roasted date seed coffee online and ships from Houston. The three 12 oz bags are $26.99 each: ",
+    { href: "/products/datespresso", label: "DateSpresso" },
+    " for espresso, ",
+    { href: "/products/groundate", label: "GrounDate" },
+    " for drip and French press, and ",
+    { href: "/products/eastern-brew", label: "Eastern Brew" },
+    " for a Turkish-style cup.",
+  ],
+  [
+    "US shipping is $9.99 for one bag, $12.99 for 2 or more. Ships in 1–2 business days; most orders arrive in 2–5 business days. International shipping is charged at the carrier's actual cost at checkout; there is no flat or free international rate.",
+  ],
+  [
+    "Want to try it first? A free 20g sample is available in the ",
+    { href: "/#sample", label: "sample offer" },
+    "; you pay shipping only.",
+  ],
+  [
+    "Making it yourself instead? See ",
+    {
+      href: "/how-to-make-date-seed-coffee",
+      label: "how to make coffee from date seeds",
+    },
+    ", including ",
+    {
+      href: "/how-to-make-date-seed-coffee#roast-date-seeds-at-home",
+      label: "how to roast date seeds",
+    },
+    " at home.",
+  ],
+  [
+    "Buying for someone else? The ",
+    {
+      href: "/caffeine-free-coffee-gift-guide",
+      label: "gift guide for decaf coffee lovers",
+    },
+    " picks a bag by how they brew.",
+  ],
+] as const;
 
 export const tasteIntro = [
   "Date seed coffee tastes roasted, smooth and earthy. It is coffee-inspired rather than a copy of coffee: you still get a dark cup and a toasty aroma, but it drinks smoother than most coffee. It's made from the seed, not the fruit, so it isn't a sweet date drink. If you like it sweeter, add a little date syrup, honey or vanilla.",
@@ -166,7 +209,7 @@ export const faqs: { id: string; question: string; answer: string }[] = [
     id: "faq-make",
     question: "How do you make date seed coffee?",
     answer:
-      "The simplest way is to brew a roasted, ground bag the same way you'd brew coffee. Use DateSpresso in an espresso machine, GrounDate in a drip machine, French press, pour-over or as cold brew, and Eastern Brew in a cezve or dallah. Making it from scratch means cleaning, drying, roasting and grinding the seeds yourself, which takes time to get right.",
+      "The simplest way is to brew a roasted, ground bag the same way you'd brew coffee. Use DateSpresso in an espresso machine, GrounDate in a drip machine, French press, pour-over or as cold brew, and Eastern Brew in a cezve or dallah. You can also roast date seeds at home; the how-to guide covers those steps, credited to published recipes. BAL does not publish its own roast settings.",
   },
   {
     id: "faq-sweet",
@@ -178,13 +221,13 @@ export const faqs: { id: string; question: string; answer: string }[] = [
     id: "faq-price",
     question: "How much does date seed coffee cost?",
     answer:
-      "A 12 oz bag is $26.99. That is one grind of 100% roasted date seeds, naturally caffeine-free and acid-free, roasted in small batches. DateSpresso is for espresso, GrounDate is for drip and French press, and Eastern Brew is for a Turkish-style cup. US shipping takes 2-3 business days and is calculated at checkout.",
+      "A 12 oz bag is $26.99. That is one grind of 100% roasted date seeds, naturally caffeine-free and acid-free, roasted in small batches. DateSpresso is for espresso, GrounDate is for drip and French press, and Eastern Brew is for a Turkish-style cup. US shipping is $9.99 for one bag, $12.99 for 2 or more. Ships in 1–2 business days; most orders arrive in 2–5 business days. International shipping is charged at the carrier's actual cost at checkout; there is no flat or free international rate.",
   },
   {
     id: "faq-where",
     question: "Where can I buy date seed coffee in the US?",
     answer:
-      "BAL sells its three date seed coffees online and ships from Houston to addresses across the United States. Shipping is calculated at checkout. Shop date seed coffee.",
+      "BAL sells its three date seed coffees online and ships from Houston to addresses across the United States. A 12 oz bag is $26.99. US shipping is $9.99 for one bag, $12.99 for 2 or more. Ships in 1–2 business days; most orders arrive in 2–5 business days. International shipping is charged at the carrier's actual cost at checkout; there is no flat or free international rate. A free 20g sample is available; you pay shipping only. Shop date seed coffee.",
   },
 ];
 

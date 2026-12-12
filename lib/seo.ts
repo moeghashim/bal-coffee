@@ -14,16 +14,20 @@ export { productJsonLd } from "./product-json-ld";
 
 /**
  * One primary intent per URL so the pages do not compete for the same query.
- * /date-seed-coffee owns "date seed coffee". The homepage owns the broader
- * caffeine-free coffee alternative. /products is the shop page. /faq is
- * support. Each coffee title starts with DateSpresso, GrounDate, or Eastern
- * Brew and then names the brew method.
+ * /date-seed-coffee owns "date seed coffee", "date pit coffee" and buying
+ * intent. /how-to-make-date-seed-coffee owns recipe and how-to intent (make
+ * coffee from date seeds, roast date seeds) and links to the buy page with the
+ * "date seed coffee" anchor. /date-seed-coffee-vs-coffee owns the comparison
+ * with regular coffee and decaf. /coffee-alternatives owns the
+ * comparison of caffeine-free coffee alternatives. The homepage is the brand
+ * page. /products is the shop page. /faq is support. Each coffee title starts
+ * with DateSpresso, GrounDate, or Eastern Brew and then names the brew method.
  */
 export const pageSeo = {
   home: {
     primary: "BAL Coffee; caffeine-free coffee alternative",
     intent:
-      "Brand page for the caffeine-free coffee alternative. The date seed coffee explainer lives on /date-seed-coffee.",
+      "Brand page for BAL Coffee. The caffeine-free coffee alternatives comparison lives on /coffee-alternatives. The date seed coffee explainer lives on /date-seed-coffee.",
     title: "BAL Coffee | Caffeine-Free Coffee Alternative from Houston",
     description:
       "A naturally caffeine-free coffee alternative roasted from 100% date seeds. Acid-free, no additives, three 12 oz bags. Shipped from Houston, TX.",
@@ -31,52 +35,99 @@ export const pageSeo = {
   dateSeedCoffee: {
     primary: "date seed coffee",
     intent:
-      "Explain date seed coffee, then send shoppers to the bag that matches how they brew.",
-    title: "Date Pit Coffee & Date Seed Coffee, Caffeine-Free | BAL",
+      "The where-to-buy page for date seed coffee in the US: the three bags, price, shipping, and the sample, plus what the drink is.",
+    title: "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
     description:
-      "Date pit coffee and date seed coffee are the same drink: roasted date seeds, naturally caffeine-free and acid-free. A 12 oz bag is $26.99. Three grinds.",
-    h1: "Date seed coffee: a caffeine-free cup roasted from date seeds",
+      "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
+    h1: "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
   },
   dateSeedCoffeeVsCoffee: {
     primary: "date seed coffee vs coffee",
     intent:
       "Compare date seed coffee with regular coffee and decaf, then send readers back to the explainer and the bags.",
-    title: "Decaf vs Caffeine-Free: Date Seed Coffee vs Coffee",
+    title: "Date Seed Coffee Taste & Caffeine: vs Regular Coffee | BAL",
     description:
-      "Decaf vs caffeine-free: decaf starts with coffee beans. Date seed coffee never had caffeine. Compare taste, acidity, and how each one is brewed.",
-    h1: "Date seed coffee vs regular coffee: what's actually different",
+      "What does date seed coffee taste like? Roasted, smooth and earthy, not a copy of coffee. Compare taste, caffeine and acidity with regular coffee and decaf.",
+    h1: "Date seed vs regular coffee: what's actually different",
   },
   howToMakeDateSeedCoffee: {
-    primary: "how to make date seed coffee",
+    primary: "how to make coffee from date seeds",
     intent:
-      "Brewing steps for each grind. Amounts that are not printed on the bag stay as adjust to taste.",
-    title: "How to Make Date Seed Coffee: Step-by-Step Brews | BAL",
+      "Two ways to make coffee from date seeds: roast date pits at home from published recipes, or brew a bag. Amounts that are not printed on the bag stay as adjust to taste. BAL's own roast settings are not disclosed.",
+    title: "How to Make Coffee from Date Seeds: Roast or Brew | BAL",
     description:
-      "How to make date seed coffee at home: espresso, drip, French press, pour-over, cold brew, or a cezve. The right grind for each method, step by step.",
-    h1: "How to make date seed coffee, step by step",
+      "Make coffee from date seeds two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
+    h1: "How to make coffee from date seeds, step by step",
   },
   caffeineFreeLatte: {
     primary: "caffeine-free latte",
     intent:
       "Hot and iced latte steps with DateSpresso. The product page stays the buy URL.",
-    title: "Caffeine-Free Latte at Home: Hot, Iced, No Machine | BAL",
+    title: "Caffeine-Free Latte Recipe: Hot, Iced, No Machine | BAL",
     description:
       "Make a caffeine-free latte at home, hot or iced, with DateSpresso. No coffee beans and no caffeine. No espresso machine? A GrounDate option is included.",
     h1: "How to make a caffeine-free latte at home",
   },
+  giftGuide: {
+    primary: "gifts for decaf coffee lovers",
+    intent:
+      "Help shoppers pick a caffeine-free date seed coffee gift (decaf coffee gifts, gifts for decaf coffee lovers) by how the person brews.",
+    title: "Gifts for Decaf Coffee Lovers: Caffeine-Free Guide | BAL",
+    description:
+      "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
+    h1: "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
+  },
+  ramadan: {
+    primary: "caffeine-free coffee for Ramadan",
+    intent:
+      "Seasonal landing page for people who want a caffeine-free, coffee-style cup at suhoor or iftar, and for Ramadan and Eid gifting. Links to the bags and the sample offer.",
+    title: "Caffeine-Free Coffee for Ramadan: Suhoor & Iftar | BAL",
+    description:
+      "Caffeine-free coffee for Ramadan from 100% roasted date seeds. Brewing tips for suhoor and iftar, serving ideas with dates and cardamom, and Eid gift ideas.",
+    h1: "Caffeine-free coffee for Ramadan: a cup for suhoor and iftar",
+  },
+  coffeeAlternatives: {
+    primary: "caffeine-free coffee alternatives",
+    intent:
+      "Compare caffeine-free coffee alternatives honestly, show where date seed coffee fits, and send shoppers to the matching bag.",
+    title: "Caffeine-Free Coffee Alternatives: Date Seed, Chicory & More",
+    description:
+      "Caffeine-free coffee alternatives compared: date seed coffee, chicory, mushroom blends, dandelion, grains, carob and rooibos. Taste, caffeine and brewing.",
+    h1: "Caffeine-free coffee alternatives: an honest comparison",
+  },
+  dateSeedCoffeeVsDecaf: {
+    primary: "date seed coffee vs decaf",
+    intent:
+      "Head-to-head of date seed coffee and decaf coffee: caffeine, how decaf is made, taste, acidity, brewing and price, then the sample and the bags. /date-seed-coffee-vs-coffee keeps the regular-coffee comparison and the general decaf vs caffeine-free question.",
+    title: "Date Seed Coffee vs Decaf Coffee: How They Differ | BAL",
+    description:
+      "Date seed coffee vs decaf coffee: how decaf is made, why it still has a little caffeine, and how the two compare on taste, brewing and price.",
+    h1: "Date seed coffee vs decaf: what's different",
+  },
+  dateSeedCoffeeVsChicory: {
+    primary: "date seed coffee vs chicory coffee",
+    intent:
+      "Head-to-head of two caffeine-free coffee alternatives, date seed coffee and chicory coffee, then the sample and the bags. /coffee-alternatives keeps the broad alternatives comparison and links here.",
+    title: "Date Seed Coffee vs Chicory Coffee: Taste and Brewing | BAL",
+    description:
+      "Date seed coffee vs chicory coffee: two caffeine-free coffee alternatives compared on taste, how each is made, brewing, acidity and price.",
+    h1: "Date seed coffee vs chicory coffee: how they compare",
+  },
+  // /date-seed-coffee-vs-decaf owns the head-to-head "date seed coffee vs decaf".
+  // /date-seed-coffee-vs-chicory owns "date seed coffee vs chicory coffee".
   products: {
     primary: "buy date seed coffee",
     intent: "Shop the three bags by brew method.",
-    title: "Shop Date Seed Coffee | Espresso, Drip & Cezve, $26.99",
+    title: "Shop Date Seed Coffee: DateSpresso, GrounDate & Eastern Brew",
     description:
-      "Three 12 oz bags of date seed coffee, $26.99 each. Espresso, drip and French press, or Turkish-style. Naturally caffeine-free, acid-free, no additives.",
+      "Shop date seed coffee from BAL: DateSpresso for espresso, GrounDate for drip and French press, Eastern Brew for a Turkish-style cup. $26.99 per 12 oz bag.",
   },
   datespresso: {
     primary: "date seed espresso alternative",
     intent: "Buy the espresso-style bag.",
-    title: "DateSpresso | Caffeine-Free Date Espresso | BAL Coffee",
+    title: "DateSpresso | Date Seed Espresso, Caffeine-Free | BAL Coffee",
     description:
-      "DateSpresso is caffeine-free date espresso roasted from 100% date seeds. Acid-free, no additives, for espresso machines and lattes. 12 oz bag, $26.99.",
+      "DateSpresso is date espresso from 100% roasted date seeds, for espresso machines and lattes. Naturally caffeine-free, acid-free, no additives. 12 oz, $26.99.",
     h1: "DateSpresso: roasted date seed coffee for espresso",
     brewHeading: "How to make DateSpresso",
     brewLink: "DateSpresso, for espresso",
@@ -126,12 +177,12 @@ export const pageSeo = {
       "Judy Ghashim started BAL Coffee in Houston to roast date seed coffee. 100% date seeds, naturally caffeine-free, acid-free, and roasted in small batches.",
   },
   shipping: {
-    primary: "shipping cost at checkout",
+    primary: "US shipping for 12 oz bags",
     intent:
-      "Explain that rates are calculated at checkout and US delivery takes 2–3 business days.",
+      "Explain that US shipping is $9.99 for one bag, $12.99 for 2 or more, and most orders arrive in 2–5 business days.",
     title: "Shipping & Delivery | BAL Coffee",
     description:
-      "How BAL Coffee ships date seed coffee across the US. Rates are calculated at checkout. Delivery takes 2–3 business days. Tracking is sent by email.",
+      "How BAL Coffee ships date seed coffee across the US. US shipping is $9.99 for one bag, $12.99 for 2 or more. Most orders arrive in 2–5 business days. Tracking is sent by email.",
   },
   returns: {
     primary: "all sales are final",
@@ -146,7 +197,7 @@ export const pageSeo = {
     intent: "Reach the company about an order, tracking, or wholesale.",
     title: "Contact BAL Coffee | Orders, Tracking, and Wholesale",
     description:
-      "Email info@balcoffee.com about a BAL Coffee order, tracking, or wholesale. Date seed coffee ships from Houston across the US in 2-3 business days.",
+      "Email info@balcoffee.com about a BAL Coffee order, tracking, or wholesale. Date seed coffee ships from Houston. Most US orders arrive in 2-5 business days.",
   },
 } as const;
 

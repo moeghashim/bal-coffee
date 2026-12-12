@@ -272,14 +272,21 @@ test("product page sends exactly one view_item g/collect hit", async ({
   await expect(page.locator("h1")).toContainText(productName);
 
   // Related-product cards and the sample CTA have their own merchandise
-  // inputs. The bag add-to-cart is the variant sent as item_id.
-  const itemId = page
-    .locator(".bal-product-add-to-cart")
-    .locator('input[name="merchandiseId"]');
-  await expect(itemId).toHaveCount(1);
-  await expect(itemId).not.toHaveValue("");
-  const expectedItemId = await itemId.inputValue();
-  expect(expectedItemId).toMatch(/^gid:\/\/shopify\/ProductVariant\//);
+  // inputs. The bag add-to-cart is the variant used to build item_id.
+  const addToCart = page.locator(".bal-product-add-to-cart");
+  const merchandise = addToCart.locator('input[name="merchandiseId"]');
+  await expect(merchandise).toHaveCount(1);
+  await expect(merchandise).not.toHaveValue("");
+  expect(await merchandise.inputValue()).toMatch(
+    /^gid:\/\/shopify\/ProductVariant\//,
+  );
+  const itemIdAttr = addToCart.locator("form");
+  await expect(itemIdAttr).toHaveAttribute(
+    "data-ga-item-id",
+    /^shopify_US_\d+_\d+$/,
+  );
+  const expectedItemId =
+    (await itemIdAttr.getAttribute("data-ga-item-id")) ?? "";
 
   await expect
     .poll(() => viewItemEvents(collects).length, { timeout: 20_000 })

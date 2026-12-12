@@ -20,6 +20,7 @@ import {
   tasteClose,
   tasteIntro,
   whatIs,
+  whereToBuy,
 } from "./date-seed-coffee.ts";
 import {
   breadcrumbJsonLd,
@@ -39,16 +40,16 @@ const pageSeo = {
   },
   dateSeedCoffee: {
     primary: "date seed coffee",
-    title: "Date Pit Coffee & Date Seed Coffee, Caffeine-Free | BAL",
+    title: "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
     description:
-      "Date pit coffee and date seed coffee are the same drink: roasted date seeds, naturally caffeine-free and acid-free. A 12 oz bag is $26.99. Three grinds.",
-    h1: "Date seed coffee: a caffeine-free cup roasted from date seeds",
+      "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
+    h1: "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
   },
   products: {
     primary: "buy date seed coffee",
-    title: "Shop Date Seed Coffee | Espresso, Drip & Cezve, $26.99",
+    title: "Shop Date Seed Coffee: DateSpresso, GrounDate & Eastern Brew",
     description:
-      "Three 12 oz bags of date seed coffee, $26.99 each. Espresso, drip and French press, or Turkish-style. Naturally caffeine-free, acid-free, no additives.",
+      "Shop date seed coffee from BAL: DateSpresso for espresso, GrounDate for drip and French press, Eastern Brew for a Turkish-style cup. $26.99 per 12 oz bag.",
   },
   faq: {
     title: "BAL Coffee FAQ: Orders, Shipping, Caffeine & Brewing",
@@ -57,13 +58,20 @@ const pageSeo = {
     h1: "BAL Coffee FAQ",
   },
   datespresso: {
-    title: "DateSpresso | Caffeine-Free Date Espresso | BAL Coffee",
+    title: "DateSpresso | Date Seed Espresso, Caffeine-Free | BAL Coffee",
   },
   groundate: {
     title: "GrounDate | Caffeine-Free Drip Date Seed Coffee | BAL",
   },
   "eastern-brew": {
     title: "Eastern Brew | Turkish-Style Coffee, Caffeine-Free | BAL",
+  },
+  giftGuide: {
+    primary: "gifts for decaf coffee lovers",
+    title: "Gifts for Decaf Coffee Lovers: Caffeine-Free Guide | BAL",
+    description:
+      "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
+    h1: "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
   },
 } as const;
 
@@ -74,6 +82,7 @@ test("landing page copy stays inside the allowed claims", () => {
   const copy = JSON.stringify({
     intro,
     whatIs,
+    whereToBuy,
     tasteIntro,
     tasteBullets,
     tasteClose,
@@ -102,6 +111,19 @@ test("landing page copy stays inside the allowed claims", () => {
   assert.match(brewRows[2].brief, /heaping teaspoon/);
   assert.match(brewRows[2].brief, /2 oz/);
   assert.equal(brewRows[2].slug, "eastern-brew");
+  assert.match(
+    priceBody,
+    /Ships in 1–2 business days; most orders arrive in 2–5 business days\./,
+  );
+  assert.match(
+    priceBody,
+    /International shipping is charged at the carrier's actual cost at checkout/,
+  );
+  assert.match(JSON.stringify(whereToBuy), /#sample/);
+  assert.match(
+    JSON.stringify(whereToBuy),
+    /how-to-make-date-seed-coffee#roast-date-seeds-at-home/,
+  );
 });
 
 test("organization JSON-LD spreads the shared merchant return policy", () => {
@@ -130,6 +152,10 @@ test("approved titles are the strings shipped in lib/seo.ts", () => {
     pageSeo.datespresso.title,
     pageSeo.groundate.title,
     pageSeo["eastern-brew"].title,
+    pageSeo.giftGuide.title,
+    pageSeo.giftGuide.description,
+    pageSeo.giftGuide.h1,
+    pageSeo.giftGuide.primary,
   ]) {
     assert.equal(seoSource.includes(value), true, value);
   }
@@ -138,17 +164,17 @@ test("approved titles are the strings shipped in lib/seo.ts", () => {
 test("date seed coffee metadata matches the approved title and description", () => {
   assert.equal(
     pageSeo.dateSeedCoffee.title,
-    "Date Pit Coffee & Date Seed Coffee, Caffeine-Free | BAL",
+    "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
   );
-  assert.equal(pageSeo.dateSeedCoffee.title.length, 55);
+  assert.equal(pageSeo.dateSeedCoffee.title.length, 59);
   assert.equal(
     pageSeo.dateSeedCoffee.description,
-    "Date pit coffee and date seed coffee are the same drink: roasted date seeds, naturally caffeine-free and acid-free. A 12 oz bag is $26.99. Three grinds.",
+    "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
   );
-  assert.equal(pageSeo.dateSeedCoffee.description.length, 152);
+  assert.equal(pageSeo.dateSeedCoffee.description.length, 159);
   assert.equal(
     pageSeo.dateSeedCoffee.h1,
-    "Date seed coffee: a caffeine-free cup roasted from date seeds",
+    "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
   );
   assert.equal(pageSeo.dateSeedCoffee.primary, "date seed coffee");
 });
@@ -171,14 +197,14 @@ test("home, shop, and faq titles are retargeted and product titles stay", () => 
 
   assert.equal(
     pageSeo.products.title,
-    "Shop Date Seed Coffee | Espresso, Drip & Cezve, $26.99",
+    "Shop Date Seed Coffee: DateSpresso, GrounDate & Eastern Brew",
   );
-  assert.equal(pageSeo.products.title.length, 54);
+  assert.equal(pageSeo.products.title.length, 60);
   assert.equal(
     pageSeo.products.description,
-    "Three 12 oz bags of date seed coffee, $26.99 each. Espresso, drip and French press, or Turkish-style. Naturally caffeine-free, acid-free, no additives.",
+    "Shop date seed coffee from BAL: DateSpresso for espresso, GrounDate for drip and French press, Eastern Brew for a Turkish-style cup. $26.99 per 12 oz bag.",
   );
-  assert.equal(pageSeo.products.description.length, 151);
+  assert.equal(pageSeo.products.description.length, 154);
   assert.equal(pageSeo.products.primary, "buy date seed coffee");
 
   assert.equal(
@@ -195,7 +221,7 @@ test("home, shop, and faq titles are retargeted and product titles stay", () => 
 
   assert.equal(
     pageSeo.datespresso.title,
-    "DateSpresso | Caffeine-Free Date Espresso | BAL Coffee",
+    "DateSpresso | Date Seed Espresso, Caffeine-Free | BAL Coffee",
   );
   assert.equal(
     pageSeo.groundate.title,
@@ -267,4 +293,22 @@ test("landing JSON-LD is WebPage, breadcrumb, item list, and FAQ only", () => {
   assert.equal(serialized.includes("aggregateRating"), false);
   assert.equal(serialized.includes('"@type":"Product"'), false);
   assert.equal(serialized.includes('"@type":"Review"'), false);
+});
+
+test("gift guide title and description stay within snippet limits", () => {
+  assert.equal(
+    pageSeo.giftGuide.title,
+    "Gifts for Decaf Coffee Lovers: Caffeine-Free Guide | BAL",
+  );
+  assert.equal(pageSeo.giftGuide.title.length, 56);
+  assert.equal(
+    pageSeo.giftGuide.description,
+    "Gift ideas for decaf coffee lovers: caffeine-free date seed coffee for espresso, drip or a Turkish-style cup. 100% date seeds, $26.99 a bag. Ships from Houston.",
+  );
+  assert.equal(pageSeo.giftGuide.description.length, 160);
+  assert.equal(
+    pageSeo.giftGuide.h1,
+    "Gifts for decaf coffee lovers: a caffeine-free date seed coffee gift guide",
+  );
+  assert.equal(pageSeo.giftGuide.primary, "gifts for decaf coffee lovers");
 });

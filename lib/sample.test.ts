@@ -3,8 +3,10 @@ import test from "node:test";
 import { cartLinesToGaItems } from "./ga.ts";
 import {
   SAMPLE_GRINDS,
+  SAMPLE_LIMIT_NOTE,
   SAMPLE_MAX_PER_ORDER,
   SAMPLE_TERMS,
+  SAMPLE_TERMS_SHORT,
   bagHandleForBlend,
   cartExceedsSampleLimit,
   cartHasSample,
@@ -142,7 +144,11 @@ test("GA4 tags sample cart lines with item_category sample", () => {
       merchandise: {
         id: "gid://shopify/ProductVariant/1",
         title: "DateSpresso",
-        product: { title: "BAL Coffee Sample, 20g", handle: "sample" },
+        product: {
+          id: "gid://shopify/Product/10",
+          title: "BAL Coffee Sample, 20g",
+          handle: "sample",
+        },
       },
       cost: { amountPerQuantity: { amount: "0.0" } },
     },
@@ -151,13 +157,19 @@ test("GA4 tags sample cart lines with item_category sample", () => {
       merchandise: {
         id: "gid://shopify/ProductVariant/2",
         title: "12oz",
-        product: { title: "GrounDate", handle: "groundate" },
+        product: {
+          id: "gid://shopify/Product/20",
+          title: "GrounDate",
+          handle: "groundate",
+        },
       },
       cost: { amountPerQuantity: { amount: "26.99" } },
     },
   ]);
+  assert.equal(items[0]?.item_id, "shopify_US_10_1");
   assert.equal(items[0]?.item_category, "sample");
   assert.equal(items[0]?.price, 0);
+  assert.equal(items[1]?.item_id, "shopify_US_20_2");
   assert.equal(items[1]?.item_category, undefined);
 });
 
@@ -165,6 +177,16 @@ test("sample copy never promises free shipping or uses banned claims", () => {
   assert.match(SAMPLE_TERMS, /USPS Ground Advantage/);
   assert.match(SAMPLE_TERMS, /20g, enough for one cup/);
   assert.match(SAMPLE_TERMS, /only difference is the grind size/);
-  assert.match(SAMPLE_TERMS, /One of each blend per order/);
+  assert.match(SAMPLE_TERMS, /One sample of each blend per customer\./);
   assert.doesNotMatch(SAMPLE_TERMS, /free shipping|ships free|organic/i);
+});
+
+test("homepage sample terms stay short and within claim rules", () => {
+  assert.match(SAMPLE_TERMS_SHORT, /Enough for one cup/);
+  assert.match(SAMPLE_TERMS_SHORT, /\$0/);
+  assert.match(SAMPLE_TERMS_SHORT, /you pay shipping at checkout/);
+  assert.match(SAMPLE_TERMS_SHORT, /One sample of each blend per customer\./);
+  assert.equal(SAMPLE_LIMIT_NOTE, "One sample of each blend per customer.");
+  assert.doesNotMatch(SAMPLE_TERMS, /per order/i);
+  assert.doesNotMatch(SAMPLE_TERMS_SHORT, /free shipping|ships free|organic/i);
 });

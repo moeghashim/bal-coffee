@@ -8,6 +8,7 @@ import {
   Paragraphs,
   Prose,
 } from "components/bal/content-page";
+import { SamplePageCta } from "components/bal/sample-page-cta";
 import { Footer } from "components/bal/footer";
 import { Grain } from "components/bal/grain";
 import { JsonLd } from "components/bal/json-ld";
@@ -115,6 +116,8 @@ export default function CaffeineFreeLattePage() {
         <Prose title="What it tastes like">
           <Paragraphs blocks={taste} />
         </Prose>
+
+        <SamplePageCta />
 
         <Prose title="About BAL">
           <Paragraphs blocks={about} />

@@ -289,7 +289,7 @@ test("handleNewsletterRequest hides Shopify failures from the visitor", async ()
 
 test("footer form no longer promises exclusive offers and posts to the API", () => {
   assert.equal(footerSource.includes("exclusive offers"), false);
-  assert.match(footerSource, /Get brewing tips and new roast news/);
+  assert.match(footerSource, /Brewing tips and new roast news\. No spam\./);
   assert.match(footerSource, /NewsletterForm/);
   assert.match(formSource, /\/api\/newsletter/);
   assert.match(formSource, /htmlFor="newsletter-email"/);
