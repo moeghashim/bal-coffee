@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { organizationCommerceFields } from "lib/merchant-listing";
+import { ORGANIZATION_SAME_AS } from "lib/social";
 
 export {
   articleJsonLd,
@@ -220,7 +221,7 @@ export function brewLinkLabel(slug: string) {
 
 const DEFAULT_SHARE_IMAGE = {
   url: "/opengraph-image",
-  alt: "BAL Coffee roasted date seed coffee",
+  alt: "BAL Coffee roasted date seed coffee bags from Houston",
 };
 
 export function pageMetadata({
@@ -262,6 +263,9 @@ export function pageMetadata({
   };
 }
 
+/** High-resolution BAL Coffee wordmark for Organization JSON-LD. */
+export const ORGANIZATION_LOGO_PATH = "/brand/bal-coffee-logo.png";
+
 export function organizationJsonLd(url: string) {
   return {
     "@context": "https://schema.org",
@@ -270,7 +274,13 @@ export function organizationJsonLd(url: string) {
     name: "BAL Coffee",
     url,
     email: "info@balcoffee.com",
-    logo: `${url}/favicon.ico`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${url}${ORGANIZATION_LOGO_PATH}`,
+      contentUrl: `${url}${ORGANIZATION_LOGO_PATH}`,
+      caption: "BAL Coffee",
+    },
+    sameAs: [...ORGANIZATION_SAME_AS],
     description:
       "BAL Coffee makes roasted date seed coffee, a caffeine-free coffee alternative, and ships across the United States from Houston, Texas.",
     founder: {

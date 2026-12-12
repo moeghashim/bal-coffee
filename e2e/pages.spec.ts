@@ -120,9 +120,18 @@ test("footer points at real pages and hides unknown socials", async ({
     "href",
     "mailto:info@balcoffee.com",
   );
-  await expect(page.getByRole("link", { name: "Instagram" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "TikTok" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Facebook" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Instagram" })).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/bal_coffeee/",
+  );
+  await expect(page.getByRole("link", { name: "TikTok" })).toHaveAttribute(
+    "href",
+    "https://www.tiktok.com/@balcoffee",
+  );
+  await expect(page.getByRole("link", { name: "Facebook" })).toHaveAttribute(
+    "href",
+    "https://www.facebook.com/profile.php?id=100093281075873",
+  );
   await expect(page.getByRole("link", { name: "Drinks" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Café drinks" })).toHaveCount(0);
   await expect(page.getByText(/© \d{4} BAL Coffee/)).toBeVisible();
