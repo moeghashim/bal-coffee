@@ -53,4 +53,13 @@ pnpm start
 pnpm test
 pnpm prettier
 pnpm prettier:check
+pnpm indexnow --dry-run   # preview IndexNow payload for www.balcoffee.com
+pnpm indexnow             # submit sitemap URLs to IndexNow (BAL host only)
 ```
+
+### IndexNow
+
+BAL Coffee uses a dedicated IndexNow key (not shared with any other site). The
+verification file is served at `/4472c8cba2d18a55810f4059cc34036c.txt`. Run
+`pnpm indexnow --dry-run` to inspect the payload, then `pnpm indexnow` to
+submit URLs for `www.balcoffee.com` only.

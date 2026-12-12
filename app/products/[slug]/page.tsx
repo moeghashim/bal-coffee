@@ -219,7 +219,7 @@ function StoryBand() {
         <div style={{ height: 190, overflow: "hidden" }}>
           <img
             src="/product-ritual.svg"
-            alt="Illustrated kraft coffee bag beside a filled mug and whole dates"
+            alt="Illustrated BAL Coffee kraft bag beside a filled mug and whole dates"
             style={{
               display: "block",
               width: "100%",
@@ -552,7 +552,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   color: "var(--ink-2)",
                 }}
               >
-                <a href="/faq#decaf">How it differs from decaf</a>.
+                Learn what <a href="/date-seed-coffee">date seed coffee</a>{" "}
+                (also called dates seeds coffee) is, then see{" "}
+                <a href="/faq#decaf">how it differs from decaf</a>.
               </p>
             </div>
 

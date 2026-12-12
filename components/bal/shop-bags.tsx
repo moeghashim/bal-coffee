@@ -14,8 +14,9 @@ export async function ShopBags() {
         <p className="mono bal-kicker">The bags</p>
         <h2 className="serif bal-shop-title">Same seeds. Three grinds.</h2>
         <p className="bal-shop-lead">
-          All three are 100% date seeds. Pick the grind that matches how you
-          brew.
+          All three are 100% date seeds — the same{" "}
+          <a href="/date-seed-coffee">date seed coffee</a> roasted three ways.
+          Pick the grind that matches how you brew.
         </p>
       </div>
       <div className="bal-shop-grid">

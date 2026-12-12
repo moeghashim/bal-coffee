@@ -2,7 +2,7 @@ function CoffeeBookArt() {
   return (
     <img
       src="/evening-ritual.svg"
-      alt="A warm evening scene with a glass mug beside an open book under soft lamplight."
+      alt="Illustrated evening cup of BAL date seed coffee beside an open book under soft lamplight"
       style={{
         display: "block",
         width: "100%",
@@ -194,8 +194,9 @@ export function EndOfDay() {
               maxWidth: 380,
             }}
           >
-            No coffee beans, so the cup has no caffeine. A warm cup for the end
-            of the day.
+            No coffee beans, so the cup has no caffeine.{" "}
+            <a href="/date-seed-coffee">Date seed coffee</a> is a warm cup for
+            the end of the day.
           </p>
           <div
             className="bal-endofday-perks"
