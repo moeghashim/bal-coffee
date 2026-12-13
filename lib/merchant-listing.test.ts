@@ -319,7 +319,12 @@ test("sitemap entries always have lastModified and skip noindex paths", () => {
   assert.equal(
     entries.find((entry) => entry.url.endsWith("/how-to-make-date-seed-coffee"))
       ?.lastModified,
-    "2026-11-30",
+    "2026-12-13",
+  );
+  assert.equal(
+    entries.find((entry) => entry.url.endsWith("/coffee-alternatives"))
+      ?.lastModified,
+    "2026-12-13",
   );
   assert.equal(
     entries.find((entry) =>

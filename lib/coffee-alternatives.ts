@@ -28,7 +28,15 @@ export const SHIPPING_INTERNATIONAL =
 
 export const PUBLIC_EMAIL = "info@balcoffee.com";
 
-export const intro =
+export const intro: RichText = [
+  "BAL date seed coffee is a caffeine-free coffee alternative made from 100% roasted date seeds. It is naturally caffeine-free and acid-free, and you brew it like regular coffee. A 12 oz bag is $26.99 and ships from Houston. Read about ",
+  { href: "/date-seed-coffee", label: "date seed coffee" },
+  ", or ",
+  { href: "/products", label: "shop the 12 oz bags" },
+  ".",
+];
+
+const comparisonIntro =
   "People search for a coffee alternative for different reasons. Some want a cup that still brews like coffee, without caffeine. Some want a lower-acid cup. Some want a shot that works in an espresso machine, or a Turkish-style brew in a cezve. This page compares the caffeine-free options that are actually used as coffee stand-ins — date seed coffee, chicory, dandelion, mushroom blends, roasted grains, carob and rooibos — and includes decaf as a reference, because decaf is still coffee. Date seed coffee is the one BAL makes: 100% roasted date seeds, naturally caffeine-free and acid-free, ground for espresso, for drip and French press, or for a Turkish-style cup.";
 
 export const heroActions = [
@@ -61,6 +69,7 @@ export const brewPhoto = {
 export const whatPeopleMeanTitle = "What people mean by coffee alternative";
 
 export const whatPeopleMean: RichText[] = [
+  [comparisonIntro],
   [
     "The phrase covers more than one job. A tea, a turmeric latte or a cacao drink can replace the morning ritual, but they don't taste or brew like coffee. This guide focuses on drinks that are used as a coffee stand-in: roasted and brewed, or meant to stand in for a coffee-style cup, and usually sold as caffeine-free. Decaf sits to the side, because it starts with coffee beans.",
   ],

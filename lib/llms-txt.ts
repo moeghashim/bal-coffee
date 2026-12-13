@@ -30,11 +30,11 @@ Three 12 oz bags, $26.99 each. Every bag is 100% date seeds, acid-free, naturall
 ## Guides
 
 - [Buy date seed coffee](${LLMS_ORIGIN}/date-seed-coffee): where to buy date seed coffee (date pit coffee) in the US
-- [How to make date seed coffee](${LLMS_ORIGIN}/how-to-make-date-seed-coffee): roast date pits at home, or brew a bag
+- [How to make date seed coffee](${LLMS_ORIGIN}/how-to-make-date-seed-coffee): step-by-step ratios for drip, French press, espresso, and a Turkish cezve
 - [How to make a caffeine-free latte](${LLMS_ORIGIN}/caffeine-free-latte)
 - [Date seed coffee vs coffee](${LLMS_ORIGIN}/date-seed-coffee-vs-coffee)
 - [Caffeine-free gift guide](${LLMS_ORIGIN}/caffeine-free-coffee-gift-guide)
-- [Caffeine-free coffee alternatives](${LLMS_ORIGIN}/coffee-alternatives)
+- [Caffeine-free coffee alternatives](${LLMS_ORIGIN}/coffee-alternatives): caffeine-free coffee alternatives to buy, including BAL date seed coffee at $26.99 per 12 oz bag
 - [Date seed coffee vs decaf](${LLMS_ORIGIN}/date-seed-coffee-vs-decaf)
 - [Date seed coffee vs chicory coffee](${LLMS_ORIGIN}/date-seed-coffee-vs-chicory)
 - [Caffeine-free coffee for Ramadan](${LLMS_ORIGIN}/caffeine-free-coffee-for-ramadan): date seed coffee for suhoor and iftar, serving ideas, and Eid gifts

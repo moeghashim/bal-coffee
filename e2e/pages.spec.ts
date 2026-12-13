@@ -262,8 +262,11 @@ test("how-to page answers roasting at home and links out to sources", async ({
   const response = await page.goto("/how-to-make-date-seed-coffee");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "How to Make Coffee from Date Seeds: Roast or Brew | BAL",
+    "How to Make Date Seed Coffee: Step-by-Step Ratios",
   );
+  await expect(
+    page.getByRole("link", { name: "date seed coffee", exact: true }),
+  ).toHaveAttribute("href", "/date-seed-coffee");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "How to make coffee from date seeds, step by step",
   );
@@ -437,19 +440,30 @@ test("coffee alternatives page is indexable and uses approved shipping copy", as
   const response = await page.goto("/coffee-alternatives");
   expect(response?.ok()).toBeTruthy();
   await expect(page).toHaveTitle(
-    "Caffeine-Free Coffee Alternatives: Date Seed, Chicory & More",
+    "Caffeine-Free Coffee Alternatives to Buy | BAL",
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Caffeine-free coffee alternatives compared: date seed coffee, chicory, mushroom blends, dandelion, grains, carob and rooibos. Taste, caffeine and brewing.",
+    "Buy a caffeine-free coffee alternative made from 100% roasted date seeds. Acid-free, brewed like coffee. $26.99 per 12 oz bag. Ships from Houston.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     /\/coffee-alternatives$/,
   );
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Caffeine-free coffee alternatives: an honest comparison",
+    "Caffeine-free coffee alternatives you can buy",
   );
+  await expect(
+    page.getByText(
+      "BAL date seed coffee is a caffeine-free coffee alternative made from 100% roasted date seeds.",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "date seed coffee", exact: true }),
+  ).toHaveAttribute("href", "/date-seed-coffee");
+  await expect(
+    page.getByRole("link", { name: "shop the 12 oz bags", exact: true }),
+  ).toHaveAttribute("href", "/products");
   await expect(
     page
       .getByText(
@@ -507,6 +521,14 @@ test("coffee alternatives page is indexable and uses approved shipping copy", as
       .locator("footer")
       .getByRole("link", { name: "Coffee alternatives", exact: true }),
   ).toHaveAttribute("href", "/coffee-alternatives");
+});
+
+test("Bing site verification file is served", async ({ request }) => {
+  const response = await request.get("/BingSiteAuth.xml");
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toBe(
+    '<?xml version="1.0"?>\n<users>\n\t<user>6F96F76FD609A410CE8E8B7AF7F271D3</user>\n</users>\n',
+  );
 });
 
 test("llms.txt is plain text with approved claims and no judy@", async ({
