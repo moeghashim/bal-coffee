@@ -47,9 +47,9 @@ export const pageSeo = {
     primary: "date seed coffee vs coffee",
     intent:
       "Compare date seed coffee with regular coffee and decaf, then send readers back to the explainer and the bags.",
-    title: "Date Seed Coffee Taste & Caffeine: vs Regular Coffee | BAL",
+    title: "Does Date Seed Coffee Have Caffeine? Taste vs Coffee | BAL",
     description:
-      "What does date seed coffee taste like? Roasted, smooth and earthy, not a copy of coffee. Compare taste, caffeine and acidity with regular coffee and decaf.",
+      "No, date seed coffee is naturally caffeine-free. Compare taste and acidity with regular coffee and decaf. 100% date seeds, acid-free, brewed like coffee.",
     h1: "Date seed vs regular coffee: what's actually different",
   },
   howToMakeDateSeedCoffee: {
