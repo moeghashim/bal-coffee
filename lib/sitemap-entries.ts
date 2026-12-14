@@ -28,7 +28,7 @@ const CONTENT_LAST_MODIFIED: Record<(typeof CONTENT_PATHS)[number], string> = {
   "": "2026-11-24",
   "/products": "2026-11-29",
   "/date-seed-coffee": "2026-11-30",
-  "/date-seed-coffee-vs-coffee": "2026-11-30",
+  "/date-seed-coffee-vs-coffee": "2026-12-14",
   "/how-to-make-date-seed-coffee": "2026-12-13",
   "/caffeine-free-latte": "2026-11-30",
   "/caffeine-free-coffee-gift-guide": "2026-11-29",

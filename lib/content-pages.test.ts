@@ -27,15 +27,15 @@ const forbidden =
   /\borganic\b|free shipping|best seller|prebiotic|digestion|\bdigest\b|\bgut\b|pregnan|blood sugar|antioxidant|\bvegan\b|weight loss|cholesterol|reflux|\breviews?\b|\[CONFIRM\]|1-2 tsp|1 to 2 teaspoons?|18 to 20 grams|6 oz|\$\d/i;
 
 const titles = [
-  ["Date Seed Coffee Taste & Caffeine: vs Regular Coffee | BAL", 58],
+  ["Does Date Seed Coffee Have Caffeine? Taste vs Coffee | BAL", 58],
   ["How to Make Date Seed Coffee: Step-by-Step Ratios", 49],
   ["Caffeine-Free Latte Recipe: Hot, Iced, No Machine | BAL", 55],
 ] as const;
 
 const descriptions = [
   [
-    "What does date seed coffee taste like? Roasted, smooth and earthy, not a copy of coffee. Compare taste, caffeine and acidity with regular coffee and decaf.",
-    155,
+    "No, date seed coffee is naturally caffeine-free. Compare taste and acidity with regular coffee and decaf. 100% date seeds, acid-free, brewed like coffee.",
+    153,
   ],
   [
     "Step-by-step ratios for drip, French press, espresso, and Turkish cezve. Naturally caffeine-free date seed coffee, brewed like regular coffee.",
@@ -110,6 +110,7 @@ test("new page titles and meta stay within the snippet limits", () => {
     assert.equal(description.length <= 160, true);
     assert.equal(seoSource.includes(description), true, description);
   }
+  assert.equal(descriptions[0][0].length <= 155, true);
   assert.equal(descriptions[1][0].length <= 155, true);
 });
 
