@@ -29,9 +29,9 @@ export const crumbs = [
 ] as const;
 
 export const intro = [
-  "You can make coffee from date seeds at home two ways: roast and grind date pits yourself, or brew a bag of roasted, ground date seeds the same way you brew coffee, using the grind made for your method. Use an espresso grind (DateSpresso) in an espresso machine, a drip grind (GrounDate) in a traditional coffee machine, pour-over or as cold brew, and a fine grind (Eastern Brew) in a cezve or dallah. It brews a little lighter in color than coffee, so judge it by taste. Want it ready to brew? Buy ",
+  "Brew ",
   { href: "/date-seed-coffee", label: "date seed coffee" },
-  " in the grind for your brewer.",
+  " with step-by-step ratios for drip, French press, espresso, and a Turkish cezve. It is naturally caffeine-free. You can roast and grind date pits yourself, or brew a bag of roasted, ground date seeds the same way you brew coffee, using the grind made for your method. Use an espresso grind (DateSpresso) in an espresso machine, a drip grind (GrounDate) in a traditional coffee machine, pour-over or as cold brew, and a fine grind (Eastern Brew) in a cezve or dallah. It brews a little lighter in color than coffee, so judge it by taste.",
 ] as const;
 
 export const heroActions = [

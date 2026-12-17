@@ -15,7 +15,8 @@
     "e2e": "playwright test",
     "e2e:ga": "playwright test -c playwright.ga.config.ts",
     "e2e:report": "playwright show-report",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",

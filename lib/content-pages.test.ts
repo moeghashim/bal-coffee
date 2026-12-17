@@ -27,19 +27,19 @@ const forbidden =
   /\borganic\b|free shipping|best seller|prebiotic|digestion|\bdigest\b|\bgut\b|pregnan|blood sugar|antioxidant|\bvegan\b|weight loss|cholesterol|reflux|\breviews?\b|\[CONFIRM\]|1-2 tsp|1 to 2 teaspoons?|18 to 20 grams|6 oz|\$\d/i;
 
 const titles = [
-  ["Date Seed Coffee Taste & Caffeine: vs Regular Coffee | BAL", 58],
-  ["How to Make Coffee from Date Seeds: Roast or Brew | BAL", 55],
+  ["Does Date Seed Coffee Have Caffeine? Taste vs Coffee | BAL", 58],
+  ["How to Make Date Seed Coffee: Step-by-Step Ratios", 49],
   ["Caffeine-Free Latte Recipe: Hot, Iced, No Machine | BAL", 55],
 ] as const;
 
 const descriptions = [
   [
-    "What does date seed coffee taste like? Roasted, smooth and earthy, not a copy of coffee. Compare taste, caffeine and acidity with regular coffee and decaf.",
-    155,
+    "No, date seed coffee is naturally caffeine-free. Compare taste and acidity with regular coffee and decaf. 100% date seeds, acid-free, brewed like coffee.",
+    153,
   ],
   [
-    "Make coffee from date seeds two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
-    149,
+    "Step-by-step ratios for drip, French press, espresso, and Turkish cezve. Naturally caffeine-free date seed coffee, brewed like regular coffee.",
+    142,
   ],
   [
     "Make a caffeine-free latte at home, hot or iced, with DateSpresso. No coffee beans and no caffeine. No espresso machine? A GrounDate option is included.",
@@ -110,6 +110,8 @@ test("new page titles and meta stay within the snippet limits", () => {
     assert.equal(description.length <= 160, true);
     assert.equal(seoSource.includes(description), true, description);
   }
+  assert.equal(descriptions[0][0].length <= 155, true);
+  assert.equal(descriptions[1][0].length <= 155, true);
 });
 
 test("new page copy avoids banned claims and unconfirmed amounts", () => {
@@ -500,19 +502,17 @@ test("gift guide page renders the same copy the schema is built from", () => {
 
 test("coffee alternatives titles and meta stay within the snippet limits", () => {
   const seoSource = read("./seo.ts");
-  const title = "Caffeine-Free Coffee Alternatives: Date Seed, Chicory & More";
+  const title = "Caffeine-Free Coffee Alternatives to Buy | BAL";
   const description =
-    "Caffeine-free coffee alternatives compared: date seed coffee, chicory, mushroom blends, dandelion, grains, carob and rooibos. Taste, caffeine and brewing.";
-  assert.equal(title.length, 60);
+    "Buy a caffeine-free coffee alternative made from 100% roasted date seeds. Acid-free, brewed like coffee. $26.99 per 12 oz bag. Ships from Houston.";
+  assert.equal(title.length, 46);
   assert.equal(title.length <= 60, true);
-  assert.equal(description.length, 154);
-  assert.equal(description.length <= 160, true);
+  assert.equal(description.length, 146);
+  assert.equal(description.length <= 155, true);
   assert.equal(seoSource.includes(title), true);
   assert.equal(seoSource.includes(description), true);
   assert.equal(
-    seoSource.includes(
-      "Caffeine-free coffee alternatives: an honest comparison",
-    ),
+    seoSource.includes("Caffeine-free coffee alternatives you can buy"),
     true,
   );
 });
@@ -559,11 +559,17 @@ test("coffee alternatives copy uses approved claims, contact, and shipping wordi
   assert.match(serialized, /acid-free/i);
   assert.match(serialized, /small-batch roasted|roasted in small batches/i);
   assert.match(serialized, /no additives or preservatives/i);
+  assert.match(serialized, /\$26\.99/);
+  assert.match(serialized, /ships from Houston/);
+  assert.match(serialized, /"href":"\/date-seed-coffee"/);
+  assert.match(serialized, /"label":"date seed coffee"/);
+  assert.match(serialized, /"href":"\/products"/);
+  assert.match(serialized, /shop the 12 oz bags/);
 });
 
 test("coffee alternatives schema is article, webpage, breadcrumb, and FAQ", () => {
   const page = {
-    name: "Caffeine-free coffee alternatives: an honest comparison",
+    name: "Caffeine-free coffee alternatives you can buy",
     description:
       "Caffeine-free coffee alternatives compared: date seed coffee, chicory, dandelion, grains, carob and rooibos. See caffeine, taste, brew methods and acidity.",
     path: alternatives.path,
@@ -706,10 +712,20 @@ test("home-roast steps are credited to published recipes and hide BAL roast sett
   assert.match(howPage, /id=\{roastId\}/);
   assert.match(howPage, /roastSources/);
   assert.match(howPage, /roastCompareTitle/);
-  assert.equal(
-    JSON.stringify(howTo.intro).includes('"/date-seed-coffee"'),
-    true,
+  const pillarLink = howTo.intro.find(
+    (part) => typeof part !== "string" && part.href === "/date-seed-coffee",
   );
+  assert.ok(pillarLink && typeof pillarLink !== "string");
+  assert.equal(pillarLink.label, "date seed coffee");
+  assert.equal(howTo.intro.indexOf(pillarLink) <= 1, true);
   assert.equal(howTo.closeHref, "/date-seed-coffee");
   assert.equal(howTo.fromScratchCta.href, "/date-seed-coffee");
+});
+
+test("BingSiteAuth.xml is the exact Webmaster Tools verification file", () => {
+  const xml = read("../public/BingSiteAuth.xml");
+  assert.equal(
+    xml,
+    '<?xml version="1.0"?>\n<users>\n\t<user>6F96F76FD609A410CE8E8B7AF7F271D3</user>\n</users>\n',
+  );
 });

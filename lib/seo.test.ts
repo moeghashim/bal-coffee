@@ -134,6 +134,19 @@ test("organization JSON-LD spreads the shared merchant return policy", () => {
   );
 });
 
+test("organization JSON-LD uses the brand logo asset and sameAs profiles", async () => {
+  const { ORGANIZATION_SAME_AS } = await import("./social.ts");
+  assert.match(
+    seoSource,
+    /ORGANIZATION_LOGO_PATH = "\/brand\/bal-coffee-logo\.png"/,
+  );
+  assert.match(seoSource, /sameAs:\s*\[\.\.\.ORGANIZATION_SAME_AS\]/);
+  assert.match(seoSource, /from "lib\/social"/);
+  assert.doesNotMatch(seoSource, /logo:\s*`\$\{url\}\/favicon\.ico`/);
+  assert.equal(ORGANIZATION_SAME_AS.length >= 3, true);
+  assert.ok(ORGANIZATION_SAME_AS.every((href) => href.startsWith("https://")));
+});
+
 test("approved titles are the strings shipped in lib/seo.ts", () => {
   for (const value of [
     pageSeo.home.title,

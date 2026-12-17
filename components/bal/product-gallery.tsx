@@ -110,6 +110,7 @@ export function ProductGallery({
                 {slide.kind === "pack" ? (
                   <Image
                     src={slide.src}
+                    // Decorative: the button already exposes `label` via aria-label.
                     alt=""
                     width={slide.width}
                     height={slide.height}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { organizationCommerceFields } from "lib/merchant-listing";
+import { ORGANIZATION_SAME_AS } from "lib/social";
 
 export {
   articleJsonLd,
@@ -17,9 +18,10 @@ export { productJsonLd } from "./product-json-ld";
  * /date-seed-coffee owns "date seed coffee", "date pit coffee" and buying
  * intent. /how-to-make-date-seed-coffee owns recipe and how-to intent (make
  * coffee from date seeds, roast date seeds) and links to the buy page with the
- * "date seed coffee" anchor. /date-seed-coffee-vs-coffee owns the comparison
- * with regular coffee and decaf. /coffee-alternatives owns the
- * comparison of caffeine-free coffee alternatives. The homepage is the brand
+ * "date seed coffee" anchor near the top of the page.
+ * /date-seed-coffee-vs-coffee owns the comparison with regular coffee and
+ * decaf. /coffee-alternatives owns buying intent for a caffeine-free coffee
+ * alternative and the broader comparison. The homepage is the brand
  * page. /products is the shop page. /faq is support. Each coffee title starts
  * with DateSpresso, GrounDate, or Eastern Brew and then names the brew method.
  */
@@ -45,18 +47,18 @@ export const pageSeo = {
     primary: "date seed coffee vs coffee",
     intent:
       "Compare date seed coffee with regular coffee and decaf, then send readers back to the explainer and the bags.",
-    title: "Date Seed Coffee Taste & Caffeine: vs Regular Coffee | BAL",
+    title: "Does Date Seed Coffee Have Caffeine? Taste vs Coffee | BAL",
     description:
-      "What does date seed coffee taste like? Roasted, smooth and earthy, not a copy of coffee. Compare taste, caffeine and acidity with regular coffee and decaf.",
+      "No, date seed coffee is naturally caffeine-free. Compare taste and acidity with regular coffee and decaf. 100% date seeds, acid-free, brewed like coffee.",
     h1: "Date seed vs regular coffee: what's actually different",
   },
   howToMakeDateSeedCoffee: {
     primary: "how to make coffee from date seeds",
     intent:
-      "Two ways to make coffee from date seeds: roast date pits at home from published recipes, or brew a bag. Amounts that are not printed on the bag stay as adjust to taste. BAL's own roast settings are not disclosed.",
-    title: "How to Make Coffee from Date Seeds: Roast or Brew | BAL",
+      "Recipe page: step-by-step ratios for drip, French press, espresso, and a Turkish cezve, plus roasting date pits at home from published recipes. Amounts that are not printed on the bag stay as adjust to taste. BAL's own roast settings are not disclosed. The intro links to /date-seed-coffee with the exact anchor date seed coffee.",
+    title: "How to Make Date Seed Coffee: Step-by-Step Ratios",
     description:
-      "Make coffee from date seeds two ways: roast and grind date pits yourself, or brew roasted date seed grounds by espresso, drip, French press or cezve.",
+      "Step-by-step ratios for drip, French press, espresso, and Turkish cezve. Naturally caffeine-free date seed coffee, brewed like regular coffee.",
     h1: "How to make coffee from date seeds, step by step",
   },
   caffeineFreeLatte: {
@@ -89,11 +91,11 @@ export const pageSeo = {
   coffeeAlternatives: {
     primary: "caffeine-free coffee alternatives",
     intent:
-      "Compare caffeine-free coffee alternatives honestly, show where date seed coffee fits, and send shoppers to the matching bag.",
-    title: "Caffeine-Free Coffee Alternatives: Date Seed, Chicory & More",
+      "Buying page for a caffeine-free coffee alternative and caffeine-free coffee alternatives. The opening answer states what BAL date seed coffee is, the price, and that it ships from Houston, then links to /date-seed-coffee and /products. The rest of the page compares the other options.",
+    title: "Caffeine-Free Coffee Alternatives to Buy | BAL",
     description:
-      "Caffeine-free coffee alternatives compared: date seed coffee, chicory, mushroom blends, dandelion, grains, carob and rooibos. Taste, caffeine and brewing.",
-    h1: "Caffeine-free coffee alternatives: an honest comparison",
+      "Buy a caffeine-free coffee alternative made from 100% roasted date seeds. Acid-free, brewed like coffee. $26.99 per 12 oz bag. Ships from Houston.",
+    h1: "Caffeine-free coffee alternatives you can buy",
   },
   dateSeedCoffeeVsDecaf: {
     primary: "date seed coffee vs decaf",
@@ -220,7 +222,7 @@ export function brewLinkLabel(slug: string) {
 
 const DEFAULT_SHARE_IMAGE = {
   url: "/opengraph-image",
-  alt: "BAL Coffee roasted date seed coffee",
+  alt: "BAL Coffee roasted date seed coffee bags from Houston",
 };
 
 export function pageMetadata({
@@ -262,6 +264,9 @@ export function pageMetadata({
   };
 }
 
+/** High-resolution BAL Coffee wordmark for Organization JSON-LD. */
+export const ORGANIZATION_LOGO_PATH = "/brand/bal-coffee-logo.png";
+
 export function organizationJsonLd(url: string) {
   return {
     "@context": "https://schema.org",
@@ -270,7 +275,13 @@ export function organizationJsonLd(url: string) {
     name: "BAL Coffee",
     url,
     email: "info@balcoffee.com",
-    logo: `${url}/favicon.ico`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${url}${ORGANIZATION_LOGO_PATH}`,
+      contentUrl: `${url}${ORGANIZATION_LOGO_PATH}`,
+      caption: "BAL Coffee",
+    },
+    sameAs: [...ORGANIZATION_SAME_AS],
     description:
       "BAL Coffee makes roasted date seed coffee, a caffeine-free coffee alternative, and ships across the United States from Houston, Texas.",
     founder: {

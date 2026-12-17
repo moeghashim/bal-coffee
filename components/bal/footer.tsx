@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import { SOCIAL_PROFILES } from "lib/social";
 
 import { NewsletterForm } from "./newsletter-form";
 
@@ -163,17 +164,26 @@ function LeafMark() {
   );
 }
 
-// TODO(owner): Instagram, TikTok, and Facebook profile URLs are not in the
-// repo or Shopify config. Leave href null until a real URL is known — null
-// entries are not rendered. Do not invent handles.
+const socialIcons: Record<string, ReactNode> = {
+  Instagram: <InstagramIcon />,
+  Facebook: <FacebookIcon />,
+  TikTok: <TikTokIcon />,
+};
+
+// Profile URLs from lib/social.ts (Shopify theme settings). Footer shows the
+// icon set we have; YouTube is still included in Organization sameAs.
 const socialLinks: {
   label: string;
   href: string | null;
   icon: ReactNode;
 }[] = [
-  { label: "Instagram", href: null, icon: <InstagramIcon /> },
-  { label: "Facebook", href: null, icon: <FacebookIcon /> },
-  { label: "TikTok", href: null, icon: <TikTokIcon /> },
+  ...SOCIAL_PROFILES.filter((profile) => socialIcons[profile.label]).map(
+    (profile) => ({
+      label: profile.label,
+      href: profile.href,
+      icon: socialIcons[profile.label],
+    }),
+  ),
   {
     label: "Email",
     href: "mailto:info@balcoffee.com",

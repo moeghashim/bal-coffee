@@ -111,6 +111,7 @@ export function Nav() {
 
   const links = [
     { href: "/products", label: "Shop" },
+    { href: "/date-seed-coffee", label: "Date seed coffee" },
     { href: "/#sample", label: "Try a sample" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
