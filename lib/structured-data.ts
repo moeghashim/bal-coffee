@@ -78,17 +78,56 @@ export function howToJsonLd(
   };
 }
 
-/** Name + URL only. Same ListItem shape as collectionJsonLd, with no Product. */
-export function itemListJsonLd(items: { name: string; url: string }[]) {
+/**
+ * ItemList of the three bags. Optional Offer details (price, currency,
+ * availability, url) may sit on each ListItem. Product and AggregateRating
+ * stay off the date seed coffee page.
+ */
+export function itemListJsonLd(
+  items: {
+    name: string;
+    url: string;
+    offer?: {
+      price: string;
+      priceCurrency: string;
+      availability: string;
+      url?: string;
+    };
+  }[],
+) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      url: item.url,
-    })),
+    itemListElement: items.map((item, index) => {
+      const entry: {
+        "@type": "ListItem";
+        position: number;
+        name: string;
+        url: string;
+        offers?: {
+          "@type": "Offer";
+          price: string;
+          priceCurrency: string;
+          availability: string;
+          url: string;
+        };
+      } = {
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: item.url,
+      };
+      if (item.offer) {
+        entry.offers = {
+          "@type": "Offer",
+          price: item.offer.price,
+          priceCurrency: item.offer.priceCurrency,
+          availability: item.offer.availability,
+          url: item.offer.url ?? item.url,
+        };
+      }
+      return entry;
+    }),
   };
 }
 

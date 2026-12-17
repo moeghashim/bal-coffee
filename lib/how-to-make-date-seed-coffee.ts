@@ -79,7 +79,7 @@ export const brewerRows = [
 export const methodSections: readonly MethodSection[] = [
   {
     id: "espresso",
-    title: "How to make date seed coffee in an espresso machine (DateSpresso)",
+    title: "DateSpresso in an espresso machine",
     steps: [
       {
         lead: "Use",
@@ -109,7 +109,7 @@ export const methodSections: readonly MethodSection[] = [
   },
   {
     id: "drip",
-    title: "How to make date seed coffee in a drip machine (GrounDate)",
+    title: "Brewing coffee from date seeds in a drip machine (GrounDate)",
     steps: [
       {
         text: "Use your BAL Coffee grounds in any traditional coffee machine, the same way you'd use regular ground coffee. Enjoy!",
@@ -126,7 +126,7 @@ export const methodSections: readonly MethodSection[] = [
   },
   {
     id: "french-press",
-    title: "How to make date seed coffee in a French press (GrounDate)",
+    title: "Brewing GrounDate in a French press",
     steps: [
       {
         text: "Use GrounDate in a French press the same way you'd use regular ground coffee. Press and pour. Enjoy!",

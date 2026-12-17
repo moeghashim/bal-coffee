@@ -24,10 +24,6 @@ import {
   ingredientsLine,
   intro,
   makeSteps,
-  pitCoffee,
-  pitCoffeeTitle,
-  priceBody,
-  priceTitle,
   shopLink,
   tasteBullets,
   tasteClose,
@@ -36,6 +32,7 @@ import {
   whereToBuy,
   whereToBuyTitle,
 } from "lib/date-seed-coffee";
+import { availabilityUrl, schemaPrice } from "lib/merchant-listing";
 import { getProduct } from "lib/products";
 import {
   breadcrumbJsonLd,
@@ -141,9 +138,22 @@ export default async function DateSeedCoffeePage() {
   });
   const listItems = coffeeSlugs.map((slug) => {
     const product = live.find((item) => item.slug === slug) ?? getProduct(slug);
+    const url = `${baseUrl}/products/${slug}`;
+    const price =
+      schemaPrice(product?.priceAmount, product?.price) ??
+      (product?.price ? product.price.replace(/[^0-9.]/g, "") : undefined);
     return {
       name: product?.name ?? slug,
-      url: `${baseUrl}/products/${slug}`,
+      url,
+      offer:
+        price !== undefined && price !== ""
+          ? {
+              price,
+              priceCurrency: product?.currencyCode || "USD",
+              availability: availabilityUrl(product?.availableForSale ?? true),
+              url,
+            }
+          : undefined,
     };
   });
 
@@ -231,7 +241,7 @@ export default async function DateSeedCoffeePage() {
               }}
             >
               <a
-                href="#where-to-buy"
+                href="#choose-your-brew"
                 className="mono"
                 style={{
                   padding: "14px 24px",
@@ -246,11 +256,11 @@ export default async function DateSeedCoffeePage() {
                   gap: 8,
                 }}
               >
-                Where to buy
+                Choose your brew
                 <span aria-hidden="true">↓</span>
               </a>
               <a
-                href="#choose-your-brew"
+                href="#where-to-buy"
                 className="mono"
                 style={{
                   padding: "14px 22px",
@@ -264,7 +274,7 @@ export default async function DateSeedCoffeePage() {
                   alignItems: "center",
                 }}
               >
-                Choose your brew
+                Where to buy
               </a>
               <a
                 href="/products"
@@ -316,12 +326,45 @@ export default async function DateSeedCoffeePage() {
           </div>
         </section>
 
-        <Prose title="What is date seed coffee?">
-          <Paragraphs text={whatIs} />
+        <Prose id="choose-your-brew" title="Choose your brew" wide band>
+          <p>{chooseIntro}</p>
+          {cards.length > 0 ? (
+            <div
+              className="bal-products-grid"
+              style={{
+                marginTop: 22,
+                display: "grid",
+                gridTemplateColumns: "repeat(3, 1fr)",
+                gap: 18,
+              }}
+            >
+              {cards.map((product) => (
+                <ProductCard
+                  key={product.slug}
+                  product={product}
+                  showBrewLink
+                  summary={
+                    cardSummaries[product.slug as keyof typeof cardSummaries]
+                  }
+                />
+              ))}
+            </div>
+          ) : (
+            <ul style={{ marginTop: 18, paddingLeft: "1.2em" }}>
+              {coffeeSlugs.map((slug) => (
+                <li key={slug} style={{ marginTop: 8 }}>
+                  <a href={`/products/${slug}`} style={linkStyle}>
+                    {brewLinkLabel(slug)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p style={{ marginTop: 18 }}>{chooseNote}</p>
         </Prose>
 
-        <Prose title={pitCoffeeTitle}>
-          <Paragraphs text={pitCoffee} />
+        <Prose title="What is date seed coffee?">
+          <Paragraphs text={whatIs} />
         </Prose>
 
         <Prose
@@ -330,29 +373,6 @@ export default async function DateSeedCoffeePage() {
           headingId="where-to-buy-heading"
         >
           <RichParagraphs blocks={[...whereToBuy]} />
-        </Prose>
-
-        <Prose title={priceTitle}>
-          <p>{priceBody}</p>
-          <p style={{ marginTop: 16 }}>
-            Choose{" "}
-            <a href="/products/datespresso" style={linkStyle}>
-              DateSpresso for date espresso
-            </a>
-            ,{" "}
-            <a href="/products/groundate" style={linkStyle}>
-              GrounDate for drip and French press
-            </a>
-            , or{" "}
-            <a href="/products/eastern-brew" style={linkStyle}>
-              Eastern Brew for Turkish-style coffee
-            </a>
-            . Brewing steps for each bag are in{" "}
-            <a href="/how-to-make-date-seed-coffee" style={linkStyle}>
-              how to make coffee from date seeds
-            </a>
-            .
-          </p>
         </Prose>
 
         <SamplePageCta />
@@ -415,43 +435,6 @@ export default async function DateSeedCoffeePage() {
             </a>
             .
           </p>
-        </Prose>
-
-        <Prose id="choose-your-brew" title="Choose your brew" wide band>
-          <p>{chooseIntro}</p>
-          {cards.length > 0 ? (
-            <div
-              className="bal-products-grid"
-              style={{
-                marginTop: 22,
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 18,
-              }}
-            >
-              {cards.map((product) => (
-                <ProductCard
-                  key={product.slug}
-                  product={product}
-                  showBrewLink
-                  summary={
-                    cardSummaries[product.slug as keyof typeof cardSummaries]
-                  }
-                />
-              ))}
-            </div>
-          ) : (
-            <ul style={{ marginTop: 18, paddingLeft: "1.2em" }}>
-              {coffeeSlugs.map((slug) => (
-                <li key={slug} style={{ marginTop: 8 }}>
-                  <a href={`/products/${slug}`} style={linkStyle}>
-                    {brewLinkLabel(slug)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p style={{ marginTop: 18 }}>{chooseNote}</p>
         </Prose>
 
         <Prose title="Brew your bag at home" wide headingId="brew-heading">
