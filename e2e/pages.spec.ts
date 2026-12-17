@@ -182,14 +182,14 @@ test("date seed coffee landing page is indexable", async ({
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
+    "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped across the US.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     /\/date-seed-coffee$/,
   );
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
+    "Date seed coffee: what it is, and where to buy it in the US",
   );
   await expect(
     page.getByRole("link", { name: "DateSpresso, for espresso" }).first(),
@@ -214,9 +214,34 @@ test("date seed coffee landing page is indexable", async ({
   await expect(
     page.getByRole("heading", {
       level: 2,
-      name: "Where to buy date seed coffee in the US",
+      name: "Choose your brew",
     }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "Where to buy date seed coffee in the US, and the price",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "What does date seed coffee taste like?",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "Date pit coffee is date seed coffee",
+    }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "Date seed coffee price",
+      exact: true,
+    }),
+  ).toHaveCount(0);
   await expect(
     page
       .getByText(
@@ -244,6 +269,8 @@ test("date seed coffee landing page is indexable", async ({
   expect(jsonLd).toContain('"@type":"BreadcrumbList"');
   expect(jsonLd).toContain('"@type":"ItemList"');
   expect(jsonLd).toContain('"@type":"FAQPage"');
+  expect(jsonLd).toContain('"@type":"Offer"');
+  expect(jsonLd).toContain('"priceCurrency":"USD"');
   expect(jsonLd).toContain("/date-seed-coffee#webpage");
   expect(jsonLd).toContain("/products/datespresso");
   expect(jsonLd).toContain("/products/groundate");

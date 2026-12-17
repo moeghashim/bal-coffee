@@ -32,25 +32,15 @@ export const facts = [
 ] as const;
 
 export const intro =
-  "Buy date seed coffee, also called date pit coffee, from BAL. It is a coffee-style drink made by roasting and grinding the seed inside a date. There are no coffee beans in it, so it is naturally caffeine-free. BAL roasts 100% date seeds in small batches and grinds them three ways, for espresso, for drip and French press, and for a Turkish-style cezve. Three 12 oz bags, $26.99 each, shipped across the US.";
+  "Date seed coffee, also called date pit coffee, is a coffee-style drink made by roasting and grinding the seed inside a date. There are no coffee beans in it, so it is naturally caffeine-free and acid-free. BAL roasts 100% date seeds in small batches and grinds them three ways, for espresso, for drip and French press, and for a Turkish-style cezve. Three 12 oz bags, $26.99 each, shipped across the US.";
 
 export const whatIs = [
-  "Every date has one long, hard seed at its center. Most get thrown away. Roast that seed, grind it, and brew it like coffee, and you get a warm, dark cup with a roasted aroma. That cup is date seed coffee, also known as date pit coffee.",
-  "It isn't new. Date seeds have been roasted and brewed for generations in the Middle East and North Africa, where nothing from the date palm went to waste. BAL brings that tradition to a modern kitchen, with no coffee beans, no blends and nothing added. The only ingredient in every bag is roasted date seeds.",
+  "Every date has one long, hard seed at its center. Most get thrown away. Roast that seed, grind it, and brew it like coffee, and you get a warm, dark cup with a roasted aroma. That cup is date seed coffee, also known as date pit coffee — two names for the same drink, because the pit is the seed.",
+  "It isn't new. Date seeds have been roasted and brewed for generations in the Middle East and North Africa, where nothing from the date palm went to waste. BAL brings that tradition to a modern kitchen, with no coffee beans, no blends and nothing added. The only ingredient in every bag is roasted date seeds: naturally caffeine-free and acid-free, with no additives or preservatives.",
 ] as const;
 
-export const pitCoffeeTitle = "Date pit coffee is date seed coffee";
-
-export const pitCoffee = [
-  "Date pit coffee and date seed coffee are two names for the same drink. The pit is the seed: the hard center of a date. Roast it, grind it, and brew it, and the cup is date pit coffee. BAL's bags are 100% roasted date seeds, naturally caffeine-free and acid-free, with no additives or preservatives.",
-] as const;
-
-export const priceTitle = "Date seed coffee price";
-
-export const priceBody =
-  "A 12 oz bag is $26.99. You get one grind of 100% roasted date seeds, naturally caffeine-free and acid-free, roasted in small batches, with no additives or preservatives. US shipping is $9.99 for one bag, $12.99 for 2 or more. Ships in 1–2 business days; most orders arrive in 2–5 business days. International shipping is charged at the carrier's actual cost at checkout; there is no flat or free international rate.";
-
-export const whereToBuyTitle = "Where to buy date seed coffee in the US";
+export const whereToBuyTitle =
+  "Where to buy date seed coffee in the US, and the price";
 
 export const whereToBuy = [
   [
@@ -60,7 +50,7 @@ export const whereToBuy = [
     { href: "/products/groundate", label: "GrounDate" },
     " for drip and French press, and ",
     { href: "/products/eastern-brew", label: "Eastern Brew" },
-    " for a Turkish-style cup.",
+    " for a Turkish-style cup. Each bag is one grind of 100% roasted date seeds, naturally caffeine-free and acid-free, roasted in small batches, with no additives or preservatives.",
   ],
   [
     "US shipping is $9.99 for one bag, $12.99 for 2 or more. Ships in 1–2 business days; most orders arrive in 2–5 business days. International shipping is charged at the carrier's actual cost at checkout; there is no flat or free international rate.",

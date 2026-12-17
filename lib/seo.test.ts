@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { IN_STOCK } from "./merchant-listing.ts";
 import {
   brewRows,
   brewTip,
@@ -14,13 +15,12 @@ import {
   ingredientsLine,
   intro,
   makeSteps,
-  pitCoffee,
-  priceBody,
   tasteBullets,
   tasteClose,
   tasteIntro,
   whatIs,
   whereToBuy,
+  whereToBuyTitle,
 } from "./date-seed-coffee.ts";
 import {
   breadcrumbJsonLd,
@@ -42,8 +42,8 @@ const pageSeo = {
     primary: "date seed coffee",
     title: "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
     description:
-      "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
-    h1: "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
+      "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped across the US.",
+    h1: "Date seed coffee: what it is, and where to buy it in the US",
   },
   products: {
     primary: "buy date seed coffee",
@@ -83,13 +83,12 @@ test("landing page copy stays inside the allowed claims", () => {
     intro,
     whatIs,
     whereToBuy,
+    whereToBuyTitle,
     tasteIntro,
     tasteBullets,
     tasteClose,
     makeSteps,
     ingredientsLine,
-    pitCoffee,
-    priceBody,
     caffeine,
     chooseIntro,
     chooseNote,
@@ -103,6 +102,12 @@ test("landing page copy stays inside the allowed claims", () => {
   assert.equal(forbidden.test(copy), false);
   assert.equal(facts.includes("Acid-free"), true);
   assert.equal(facts.includes("100% date seeds"), true);
+  assert.match(intro, /^Date seed coffee, also called date pit coffee/);
+  assert.match(intro, /naturally caffeine-free and acid-free/);
+  assert.match(intro, /Three 12 oz bags, \$26\.99 each/);
+  assert.match(JSON.stringify(whatIs), /date pit coffee/);
+  assert.match(whereToBuyTitle, /Where to buy date seed coffee/);
+  assert.match(whereToBuyTitle, /price/);
   assert.doesNotMatch(brewRows[0].brief, /18 to 20 grams/);
   assert.match(brewRows[0].brief, /dual-wall/);
   assert.match(brewRows[1].brief, /1:4/);
@@ -112,11 +117,11 @@ test("landing page copy stays inside the allowed claims", () => {
   assert.match(brewRows[2].brief, /2 oz/);
   assert.equal(brewRows[2].slug, "eastern-brew");
   assert.match(
-    priceBody,
+    JSON.stringify(whereToBuy),
     /Ships in 1–2 business days; most orders arrive in 2–5 business days\./,
   );
   assert.match(
-    priceBody,
+    JSON.stringify(whereToBuy),
     /International shipping is charged at the carrier's actual cost at checkout/,
   );
   assert.match(JSON.stringify(whereToBuy), /#sample/);
@@ -182,12 +187,12 @@ test("date seed coffee metadata matches the approved title and description", () 
   assert.equal(pageSeo.dateSeedCoffee.title.length, 59);
   assert.equal(
     pageSeo.dateSeedCoffee.description,
-    "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
+    "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped across the US.",
   );
-  assert.equal(pageSeo.dateSeedCoffee.description.length, 159);
+  assert.equal(pageSeo.dateSeedCoffee.description.length, 155);
   assert.equal(
     pageSeo.dateSeedCoffee.h1,
-    "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
+    "Date seed coffee: what it is, and where to buy it in the US",
   );
   assert.equal(pageSeo.dateSeedCoffee.primary, "date seed coffee");
 });
@@ -276,13 +281,47 @@ test("landing JSON-LD is WebPage, breadcrumb, item list, and FAQ only", () => {
   assert.equal(crumbs.itemListElement[1].name, "Date seed coffee");
 
   const list = itemListJsonLd([
-    { name: "DateSpresso", url: `${url}/products/datespresso` },
-    { name: "GrounDate", url: `${url}/products/groundate` },
-    { name: "Eastern Brew", url: `${url}/products/eastern-brew` },
+    {
+      name: "DateSpresso",
+      url: `${url}/products/datespresso`,
+      offer: {
+        price: "26.99",
+        priceCurrency: "USD",
+        availability: IN_STOCK,
+        url: `${url}/products/datespresso`,
+      },
+    },
+    {
+      name: "GrounDate",
+      url: `${url}/products/groundate`,
+      offer: {
+        price: "26.99",
+        priceCurrency: "USD",
+        availability: IN_STOCK,
+        url: `${url}/products/groundate`,
+      },
+    },
+    {
+      name: "Eastern Brew",
+      url: `${url}/products/eastern-brew`,
+      offer: {
+        price: "26.99",
+        priceCurrency: "USD",
+        availability: IN_STOCK,
+        url: `${url}/products/eastern-brew`,
+      },
+    },
   ]);
   assert.equal(list["@type"], "ItemList");
   assert.equal(list.itemListElement.length, 3);
   assert.equal(list.itemListElement[0].url, `${url}/products/datespresso`);
+  assert.deepEqual(list.itemListElement[0].offers, {
+    "@type": "Offer",
+    price: "26.99",
+    priceCurrency: "USD",
+    availability: IN_STOCK,
+    url: `${url}/products/datespresso`,
+  });
   assert.equal(
     list.itemListElement.some((item) =>
       JSON.stringify(item).includes("Product"),

@@ -103,10 +103,10 @@ export const sections: readonly CompareSection[] = [
     title: "How each one is made",
     body: [
       [
-        "Date seed coffee starts with the hard pit inside a date. The seeds are roasted, ground and brewed the way coffee is. BAL's bags have one ingredient, roasted date seeds, roasted in small batches with no additives or preservatives. ",
+        "Date seed coffee starts with the hard pit inside a date. The seeds are roasted, ground and brewed the way coffee is. BAL's bags have one ingredient, roasted date seeds, roasted in small batches with no additives or preservatives. Read more about ",
         {
           href: "/date-seed-coffee",
-          label: "Read more about what date seed coffee is",
+          label: "date seed coffee",
         },
         ".",
       ],
