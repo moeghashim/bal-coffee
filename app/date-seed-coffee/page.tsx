@@ -137,20 +137,23 @@ export default async function DateSeedCoffeePage() {
     return product ? [product] : [];
   });
   const listItems = coffeeSlugs.map((slug) => {
-    const product = live.find((item) => item.slug === slug) ?? getProduct(slug);
+    const liveProduct = live.find((item) => item.slug === slug);
+    const product = liveProduct ?? getProduct(slug);
     const url = `${baseUrl}/products/${slug}`;
-    const price =
-      schemaPrice(product?.priceAmount, product?.price) ??
-      (product?.price ? product.price.replace(/[^0-9.]/g, "") : undefined);
+    const price = liveProduct
+      ? schemaPrice(liveProduct.priceAmount, liveProduct.price)
+      : undefined;
     return {
       name: product?.name ?? slug,
       url,
+      // Offer only when Shopify returned the bag — editorial fallbacks have
+      // stale prices and the product page 404s without a live catalog hit.
       offer:
-        price !== undefined && price !== ""
+        liveProduct && price
           ? {
               price,
-              priceCurrency: product?.currencyCode || "USD",
-              availability: availabilityUrl(product?.availableForSale ?? true),
+              priceCurrency: liveProduct.currencyCode || "USD",
+              availability: availabilityUrl(liveProduct.availableForSale),
               url,
             }
           : undefined,
