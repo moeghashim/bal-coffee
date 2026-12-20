@@ -35,10 +35,14 @@ export default function AboutPage() {
           discarded, and puts no coffee beans in the bag.
         </p>
         <p style={{ marginTop: 16 }}>
-          Roasting date seeds is how BAL makes a naturally caffeine-free cup.
-          Judy wanted something her family could drink any time of day, one that
-          honors that heritage. BAL is online-only. There is no café or store to
-          visit. Orders ship across the United States.
+          Roasting date seeds is how BAL makes{" "}
+          <a href="/date-seed-coffee" style={{ color: "var(--terra-deep)" }}>
+            date seed coffee
+          </a>
+          , a naturally caffeine-free cup. Judy wanted something her family
+          could drink any time of day, one that honors that heritage. BAL is
+          online-only. There is no café or store to visit. Orders ship across
+          the United States.
         </p>
         <h2
           className="serif"

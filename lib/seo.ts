@@ -37,11 +37,11 @@ export const pageSeo = {
   dateSeedCoffee: {
     primary: "date seed coffee",
     intent:
-      "The where-to-buy page for date seed coffee in the US: the three bags, price, shipping, and the sample, plus what the drink is.",
+      "Owns the head term date seed coffee and date pit coffee, plus buying intent: what it is, the three bags, price, shipping, and the sample.",
     title: "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
     description:
-      "Buy date seed coffee (date pit coffee) online: 100% roasted date seeds, naturally caffeine-free, acid-free. Three 12 oz bags, $26.99 each. Ships across the US.",
-    h1: "Buy date seed coffee: 100% roasted date seeds, naturally caffeine-free",
+      "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped across the US.",
+    h1: "Date seed coffee: what it is, and where to buy it in the US",
   },
   dateSeedCoffeeVsCoffee: {
     primary: "date seed coffee vs coffee",
