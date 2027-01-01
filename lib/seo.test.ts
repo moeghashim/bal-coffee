@@ -42,7 +42,7 @@ const pageSeo = {
     primary: "date seed coffee",
     title: "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
     description:
-      "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped across the US.",
+      "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped internationally.",
     h1: "Date seed coffee: what it is, and where to buy it in the US",
   },
   products: {
@@ -187,9 +187,9 @@ test("date seed coffee metadata matches the approved title and description", () 
   assert.equal(pageSeo.dateSeedCoffee.title.length, 59);
   assert.equal(
     pageSeo.dateSeedCoffee.description,
-    "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped across the US.",
+    "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped internationally.",
   );
-  assert.equal(pageSeo.dateSeedCoffee.description.length, 155);
+  assert.equal(pageSeo.dateSeedCoffee.description.length, 157);
   assert.equal(
     pageSeo.dateSeedCoffee.h1,
     "Date seed coffee: what it is, and where to buy it in the US",

@@ -32,7 +32,7 @@ export const facts = [
 ] as const;
 
 export const intro =
-  "Date seed coffee, also called date pit coffee, is a coffee-style drink made by roasting and grinding the seed inside a date. There are no coffee beans in it, so it is naturally caffeine-free and acid-free. BAL roasts 100% date seeds in small batches and grinds them three ways, for espresso, for drip and French press, and for a Turkish-style cezve. Three 12 oz bags, $26.99 each, shipped across the US.";
+  "Date seed coffee, also called date pit coffee, is a coffee-style drink made by roasting and grinding the seed inside a date. There are no coffee beans in it, so it is naturally caffeine-free and acid-free. BAL roasts 100% date seeds in small batches and grinds them three ways, for espresso, for drip and French press, and for a Turkish-style cezve. Three 12 oz bags, $26.99 each, shipped across the US and internationally.";
 
 export const whatIs = [
   "Every date has one long, hard seed at its center. Most get thrown away. Roast that seed, grind it, and brew it like coffee, and you get a warm, dark cup with a roasted aroma. That cup is date seed coffee, also known as date pit coffee — two names for the same drink, because the pit is the seed.",
@@ -121,7 +121,7 @@ export const makeSteps = [
   },
   {
     title: "Bag",
-    body: "sealed in 12 oz resealable bags and shipped from Houston to addresses across the US.",
+    body: "sealed in 12 oz resealable bags and shipped from Houston to addresses across the US and internationally.",
   },
 ] as const;
 
@@ -217,7 +217,7 @@ export const faqs: { id: string; question: string; answer: string }[] = [
     id: "faq-where",
     question: "Where can I buy date seed coffee in the US?",
     answer:
-      "BAL sells its three date seed coffees online and ships from Houston to addresses across the United States. A 12 oz bag is $26.99. US shipping is $9.99 for one bag, $12.99 for 2 or more. Ships in 1–2 business days; most orders arrive in 2–5 business days. International shipping is charged at the carrier's actual cost at checkout; there is no flat or free international rate. A free 20g sample is available; you pay shipping only. Shop date seed coffee.",
+      "BAL sells its three date seed coffees online and ships from Houston to addresses across the United States and internationally. A 12 oz bag is $26.99. US shipping is $9.99 for one bag, $12.99 for 2 or more. Ships in 1–2 business days; most orders arrive in 2–5 business days. International shipping is charged at the carrier's actual cost at checkout; there is no flat or free international rate. A free 20g sample is available; you pay shipping only. Shop date seed coffee.",
   },
 ];
 

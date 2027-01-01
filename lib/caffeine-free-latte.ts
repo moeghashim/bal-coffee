@@ -162,7 +162,7 @@ export const taste: RichText[] = [
 
 export const about: RichText[] = [
   [
-    "BAL is based in Houston and roasts 100% date seeds in small batches. It's acid-free, naturally caffeine-free and sold in 12 oz bags, shipped to addresses across the US. ",
+    "BAL is based in Houston and roasts 100% date seeds in small batches. It's acid-free, naturally caffeine-free and sold in 12 oz bags, shipped to addresses across the US and internationally. ",
     {
       href: "/shipping",
       label: "See US shipping rates for 12 oz bags",
@@ -224,5 +224,5 @@ export const closeSecondary = {
   label: "See all three bags",
 } as const;
 export const closeBody: RichText = [
-  "It's acid-free, naturally caffeine-free and sold in 12 oz bags, shipped to addresses across the US.",
+  "It's acid-free, naturally caffeine-free and sold in 12 oz bags, shipped to addresses across the US and internationally.",
 ];

@@ -182,7 +182,7 @@ test("date seed coffee landing page is indexable", async ({
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped across the US.",
+    "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped internationally.",
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
