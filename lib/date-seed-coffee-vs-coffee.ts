@@ -197,7 +197,7 @@ export const whereToStart: RichText[] = [
       href: "/products/eastern-brew",
       label: "Eastern Brew for Turkish-style coffee",
     },
-    ". Every bag is 12 oz of 100% roasted date seeds, shipped from Houston to addresses across the US. ",
+    ". Every bag is 12 oz of 100% roasted date seeds, shipped from Houston to addresses across the US and internationally. ",
     {
       href: "/shipping",
       label: "See US shipping rates for 12 oz bags",
@@ -256,5 +256,5 @@ export const closeTitle = "Shop all three";
 export const closeLabel = "Shop all three";
 export const closeHref = "/products";
 export const closeBody: RichText = [
-  "Every bag is 12 oz of 100% roasted date seeds, shipped from Houston to addresses across the US.",
+  "Every bag is 12 oz of 100% roasted date seeds, shipped from Houston to addresses across the US and internationally.",
 ];

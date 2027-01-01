@@ -40,7 +40,7 @@ export const pageSeo = {
       "Owns the head term date seed coffee and date pit coffee, plus buying intent: what it is, the three bags, price, shipping, and the sample.",
     title: "Date Seed Coffee (Date Pit Coffee): Buy Caffeine-Free | BAL",
     description:
-      "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped across the US.",
+      "Date seed coffee (date pit coffee): roasted date seeds brewed like coffee, caffeine-free and acid-free. BAL 12 oz bags, $26.99 each, shipped internationally.",
     h1: "Date seed coffee: what it is, and where to buy it in the US",
   },
   dateSeedCoffeeVsCoffee: {
@@ -184,7 +184,7 @@ export const pageSeo = {
       "Explain that US shipping is $9.99 for one bag, $12.99 for 2 or more, and most orders arrive in 2–5 business days.",
     title: "Shipping & Delivery | BAL Coffee",
     description:
-      "How BAL Coffee ships date seed coffee across the US. US shipping is $9.99 for one bag, $12.99 for 2 or more. Most orders arrive in 2–5 business days. Tracking is sent by email.",
+      "How BAL Coffee ships date seed coffee across the US and internationally. US shipping is $9.99 for one bag, $12.99 for 2 or more. International shipping is at the carrier's cost.",
   },
   returns: {
     primary: "all sales are final",
@@ -283,7 +283,7 @@ export function organizationJsonLd(url: string) {
     },
     sameAs: [...ORGANIZATION_SAME_AS],
     description:
-      "BAL Coffee makes roasted date seed coffee, a caffeine-free coffee alternative, and ships across the United States from Houston, Texas.",
+      "BAL Coffee makes roasted date seed coffee, a caffeine-free coffee alternative, and ships across the United States and internationally from Houston, Texas.",
     founder: {
       "@type": "Person",
       name: "Judy Ghashim",
@@ -295,8 +295,8 @@ export function organizationJsonLd(url: string) {
       addressCountry: "US",
     },
     areaServed: {
-      "@type": "Country",
-      name: "United States",
+      "@type": "Place",
+      name: "Worldwide",
     },
     contactPoint: {
       "@type": "ContactPoint",

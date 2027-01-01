@@ -16,7 +16,7 @@ export default function AboutPage() {
       <PageShell
         eyebrow="Our story"
         title="Rooted in heritage, crafted with heart"
-        intro="Meet Judy, the heart and soul behind BAL Coffee. Based in Houston, Texas, shipping across the United States."
+        intro="Meet Judy, the heart and soul behind BAL Coffee. Based in Houston, Texas, shipping across the United States and internationally."
       >
         <p>
           Judy Ghashim started BAL Coffee in Houston so her family could share a
@@ -42,7 +42,7 @@ export default function AboutPage() {
           , a naturally caffeine-free cup. Judy wanted something her family
           could drink any time of day, one that honors that heritage. BAL is
           online-only. There is no café or store to visit. Orders ship across
-          the United States.
+          the United States and internationally.
         </p>
         <h2
           className="serif"

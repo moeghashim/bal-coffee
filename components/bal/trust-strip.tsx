@@ -10,7 +10,7 @@ const items = [
   { title: "Acid-free", body: "A smooth cup, roasted from date seeds." },
   {
     title: "Small-batch in Houston",
-    body: "Roasted in small batches, then shipped across the US.",
+    body: "Roasted in small batches, then shipped across the US and internationally.",
   },
 ];
 
